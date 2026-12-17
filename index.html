@@ -3974,9 +3974,9 @@ const ctryName=c=>S.lang==='ar'?c[4]:c[3];
 const flagImg=cc=>cc==='XX'?`<i class="cz-flag w">${I.globe}</i>`:`<img class="cz-flag" src="https://flagcdn.com/w40/${cc.toLowerCase()}.png" alt="" loading="lazy">`;
 const CSYM={ar:{EGP:'ج.م',AED:'د.إ',KWD:'د.ك',QAR:'ر.ق',BHD:'د.ب',OMR:'ر.ع',JOD:'د.أ',MAD:'د.م',IQD:'د.ع'},en:{EGP:'EGP',AED:'AED',KWD:'KWD',QAR:'QAR',BHD:'BHD',OMR:'OMR',JOD:'JOD',MAD:'MAD',IQD:'IQD'}};
 function fmtP(n,cur){const num=(+n).toLocaleString('en-US',{maximumFractionDigits:n%1?2:0});
-  if(cur==='USD')return `<span class="cp-n" dir="ltr">$${num}</span>`;if(cur==='SAR')return `<span class="cp-n" dir="ltr">${num} <i class="riyal" role="img" aria-label="SAR"></i></span>`;
+  if(cur==='USD')return `<span class="cp-n" dir="ltr">$${num}</span>`;if(cur==='SAR')return `<span class="cp-n" dir="ltr"><i class="riyal" role="img" aria-label="SAR"></i> ${num}</span>`;
   if(cur==='GBP')return `<span class="cp-n" dir="ltr">£${num}</span>`;if(cur==='EUR')return `<span class="cp-n" dir="ltr">€${num}</span>`;
-  const sy=(CSYM[S.lang]||CSYM.en)[cur]||cur;return `<span class="cp-n" dir="ltr">${S.lang==='ar'?num+' '+sy:sy+' '+num}</span>`}
+  const sy=(CSYM[S.lang]||CSYM.en)[cur]||cur;return `<span class="cp-n" dir="ltr">${sy} ${num}</span>`}
 function niceRound(v,cur){if(['KWD','BHD','OMR','JOD'].includes(cur))return Math.round(v*2)/2;if(v>=1000)return Math.round(v/10)*10;if(v>=100)return Math.round(v/5)*5;return Math.round(v)}
 function discOn(c,disc,until){if(!disc)return 0;if(until){const e=new Date(until+'T23:59:59');if(Date.now()>e)return 0}return Math.min(95,Math.max(0,+disc))}
 function coursePrice(c,cc){if(c.free)return{free:true};cc=cc||visitorCC();const C=ctry(cc);const reg=(c.regions||[]).find(r=>r.cc===cc)||(cc!=='XX'?null:null);
