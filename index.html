@@ -1228,7 +1228,7 @@ async function api(payload,tries=3){let last;
     try{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload),redirect:'follow'});
       if(!r.ok)throw Object.assign(new Error('http'),{code:'net'});
       let j;try{j=await r.json()}catch(e){throw Object.assign(new Error('bad response'),{code:'net'})}
-      if(j&&j.error)throw Object.assign(new Error(j.error),{code:j.error});return j}
+      if(j&&j.error){if(j.error==='bad_action'&&admin&&!window.__srvOld){window.__srvOld=1;toast(S.lang==='ar'?'كود السيرفر قديم':'Server code is outdated',S.lang==='ar'?'الصق Code.gs الجديد في Apps Script ثم Deploy ← New version':'Paste the new Code.gs in Apps Script, then Deploy → New version','warn')}throw Object.assign(new Error(j.error),{code:j.error})}return j}
     catch(e){last=e;if(NORETRY.includes(e.code))throw e;if(i<tries-1)await new Promise(r=>setTimeout(r,700*(i+1)))}}
   throw last}
 const MEDIA=new Map(),PIXEL='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
