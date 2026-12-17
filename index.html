@@ -1024,6 +1024,172 @@ body.pub #app>*:not(.pn):not(.pwa){position:relative;z-index:1}
 .bk-stage.zoomed:has(.bk-zb.grid) .bk-zoom{position:relative;inset:auto;overflow:visible}
 .bk-stage.zoomed:has(.bk-zb.grid) .bk-wheel{visibility:hidden}
 
+/* ================= blog / courses ================= */
+.pn-menu{display:none}
+.pn-links a.on{background:var(--surface);color:var(--ink)}
+.pf-n{display:flex;gap:16px;flex-wrap:wrap}.pf-n a{color:var(--muted);text-decoration:none}.pf-n a:hover{color:var(--ink)}
+.pg-head{padding-top:140px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pg-head h1{margin:16px 0 12px;font-size:calc(clamp(38px,6vw,84px) * var(--fz));line-height:1.02;letter-spacing:-.04em;font-weight:800;max-width:980px;text-wrap:balance}
+[dir="rtl"] .pg-head h1{letter-spacing:0;line-height:1.25}
+.pg-head>p{margin:0 auto;max-width:620px;color:var(--ink-2);font-size:calc(17px * var(--fz));line-height:1.65}
+.pg-head .pw-filters{margin-top:26px}
+.pg-body{padding-top:50px}
+.pg-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:70px 20px;border:1.5px dashed var(--line-2);border-radius:30px;color:var(--muted);text-align:center}.pg-empty svg{width:36px;height:36px}
+.pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pp-card{position:relative;display:flex;flex-direction:column;border-radius:26px;background:var(--surface);border:1px solid var(--line);overflow:hidden;color:inherit;text-decoration:none;transition:box-shadow .5s var(--ease),border-color .5s,transform .5s var(--ease);--mx:50%;--my:30%}
+.pp-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cc) 45%,transparent);box-shadow:0 40px 80px -40px var(--cc)}
+.pp-card.big{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr}
+.pp-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--panel)}
+.pp-card.big .pp-media{aspect-ratio:auto;min-height:340px}
+.pp-media>img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pp-card:hover .pp-media>img{transform:scale(1.05)}
+.pp-gen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;overflow:hidden;background:radial-gradient(110% 90% at 15% 0%,color-mix(in srgb,var(--cc) 70%,transparent),transparent 62%),radial-gradient(90% 80% at 100% 100%,color-mix(in srgb,var(--cc) 30%,#000),transparent 70%),#0B0C10}
+.pp-gi{position:absolute;top:14%;inset-inline-end:12%;width:30%;aspect-ratio:1;color:color-mix(in srgb,var(--cc) 70%,#fff);filter:drop-shadow(0 0 30px var(--cc));opacity:.9}.pp-gi svg{width:100%;height:100%}
+.pp-gt{position:relative;color:#fff;font-weight:800;font-size:clamp(20px,2.2vw,30px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pp-gen.lg .pp-gt{font-size:clamp(28px,4vw,54px)}
+.pp-info{display:flex;flex-direction:column;gap:8px;padding:18px 20px 22px;flex:1}
+.pp-card.big .pp-info{padding:34px;justify-content:center}
+.pp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:calc(12.5px * var(--fz))}
+.pp-meta i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.pp-pdf{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2)}.pp-pdf svg{width:13px;height:13px}
+.pp-info h3{margin:0;font-size:calc(20px * var(--fz));line-height:1.3;font-weight:var(--fwh);letter-spacing:-.01em}
+.pp-card.big .pp-info h3{font-size:calc(clamp(24px,2.8vw,36px) * var(--fz));line-height:1.15}
+.pp-info p{margin:0;color:var(--ink-2);font-size:calc(14.5px * var(--fz));line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pp-more{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:calc(14px * var(--fz))}
+.pp-more span{display:inline-grid;transition:transform .3s}.pp-more svg{width:16px;height:16px}[dir="rtl"] .pp-more span{transform:scaleX(-1)}
+.pp-card:hover .pp-more span{transform:translate(3px,-3px)}[dir="rtl"] .pp-card:hover .pp-more span{transform:scaleX(-1) translate(3px,-3px)}
+/* article */
+.pa-wrap{padding-top:120px;max-width:1100px}
+.pa-load{display:grid;place-items:center;min-height:50vh}
+.pa-head{max-width:820px;margin:0 auto 34px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pa-back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px 7px 10px;border-radius:99px;border:1px solid var(--line-2);color:var(--ink-2);text-decoration:none;font-size:calc(13.5px * var(--fz));background:var(--surface)}
+[dir="rtl"] .pa-back{padding:7px 10px 7px 14px}.pa-back svg{width:16px;height:16px}.pa-back:hover{color:var(--ink)}
+.pa-head h1{margin:6px 0 0;font-size:calc(clamp(34px,5.2vw,64px) * var(--fz));line-height:1.06;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.pa-head[dir="rtl"] h1{letter-spacing:0;line-height:1.3}
+.pa-ex{margin:0;color:var(--ink-2);font-size:calc(19px * var(--fz));line-height:1.6}
+.pa-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.pa-draft{padding:6px 12px;border-radius:99px;background:#3A2E10;color:#F5D27A;font-size:12.5px}
+:root[data-theme="light"] .pa-draft{background:#FFF4D6;color:#8A5A00}
+.pa-cover{position:relative;margin:0 0 44px;border-radius:30px;overflow:hidden;aspect-ratio:16/8;background:var(--panel)}
+.pa-cover>img{width:100%;height:100%;object-fit:cover}
+.pa{max-width:760px;margin:0 auto;font-size:calc(18px * var(--fz));line-height:1.85;color:var(--ink-2)}
+.pa>*{margin:0 0 1.15em}
+.pa h2{color:var(--ink);font-size:calc(clamp(24px,2.8vw,32px) * var(--fz));line-height:1.3;margin:1.8em 0 .6em;letter-spacing:-.015em}
+.pa[dir="rtl"] h2{letter-spacing:0}
+.pa b{color:var(--ink)}.pa a{color:var(--ink);text-decoration-color:#AEDF22;text-decoration-thickness:2px;text-underline-offset:3px}
+.pa blockquote{border-inline-start:4px solid #AEDF22;padding:6px 22px;color:var(--ink);font-size:1.12em;font-weight:500}
+.pa ul{padding-inline-start:1.3em}.pa li{margin:.3em 0}.pa li::marker{color:#AEDF22}
+.pa figure{margin:1.6em 0}.pa figure img{width:100%;border-radius:20px;display:block}
+.pa figcaption{margin-top:10px;font-size:.8em;color:var(--muted);text-align:center}
+.pa hr{border:0;height:1px;background:var(--line-2);margin:2.2em 0}
+.pa-video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}.pa-video iframe,.pa-video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pa-prompt{border-radius:18px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.pa-ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.pa-ph button{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:var(--surface);border:1px solid var(--line-2);font-size:12.5px;color:var(--ink-2)}
+.pa-ph button svg{width:14px;height:14px}.pa-ph button.ok{border-color:#AEDF22;color:var(--ink)}
+.pa-prompt pre{margin:0;padding:16px;white-space:pre-wrap;word-break:break-word;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);max-height:420px;overflow:auto;text-align:left}
+.pa-frame-wrap{border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 40px 100px -50px rgba(0,0,0,.6)}
+.pa-frame{display:block;width:100%;min-height:70vh;border:0;background:#fff}
+.pa-cta{max-width:820px;margin:44px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 26px;border-radius:26px;background:radial-gradient(80% 140% at 0% 100%,rgba(151,235,49,.2),transparent 60%),var(--surface);border:1px solid var(--line)}
+.pa-cta b{display:block;font-size:calc(19px * var(--fz))}.pa-cta span{color:var(--ink-2)}
+
+.pa-head h1{line-height:1.15}
+.pa-head.sm{max-width:1100px;margin-bottom:22px}.pa-head.sm h1{font-size:calc(clamp(22px,2.6vw,32px) * var(--fz));line-height:1.3}
+/* courses */
+.pcz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pcz{position:relative;display:flex;flex-direction:column;border-radius:26px;background:var(--surface);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s,border-color .5s;outline-offset:4px}
+.pcz:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cc) 45%,transparent);box-shadow:0 40px 80px -40px var(--cc)}
+.pcz-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--panel)}
+.pcz-media>img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.pcz:hover .pcz-media>img{transform:scale(1.05)}
+.pcz-st{position:absolute;top:14px;inset-inline-start:14px;z-index:2;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#1C2600;background:linear-gradient(180deg,#E9FD9C,#AEDF22);box-shadow:0 6px 20px -6px rgba(174,223,34,.7)}
+.pcz-st.soon{color:#fff;background:linear-gradient(180deg,#A58BFF,#7A5CFA);box-shadow:0 6px 20px -6px rgba(139,108,255,.7)}
+.cz-info .pcz-st{position:static;align-self:flex-start}
+.pcz-play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#0A0B0E;z-index:2}.pcz-play svg{width:20px;height:20px;margin-inline-start:2px}
+.pcz-info{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1}
+.pcz-tags{display:flex;flex-wrap:wrap;gap:6px}.pcz-tags span{padding:4px 10px;border-radius:99px;background:var(--panel);font-size:12px;color:var(--ink-2)}
+.pcz-info h3{margin:2px 0 0;font-size:calc(20px * var(--fz));font-weight:var(--fwh);line-height:1.3}
+.pcz-info p{margin:0;color:var(--ink-2);font-size:calc(14.5px * var(--fz));line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcz-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pcz-foot b{font-size:calc(18px * var(--fz))}.pcz-foot .pbtn span{display:inline-grid}[dir="rtl"] .pcz-foot .pbtn span svg{transform:scaleX(-1)}
+.cz-info{gap:12px}
+.cz-cur{width:100%;margin-top:6px}.cz-cur h3{margin:0 0 10px;font-size:calc(17px * var(--fz))}
+.cz-cur ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cz-cur li{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:14px;background:var(--panel);font-size:calc(14.5px * var(--fz))}
+.cz-cur li span{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;font-weight:700}
+.cz-cur li.mod{background:none;padding:12px 2px 2px;font-weight:700;color:var(--ink)}
+.cz-buy{width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
+.cz-price{font-size:calc(26px * var(--fz));letter-spacing:-.02em}.cz-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cz-btns .pbtn span{display:inline-grid}
+/* lead modal */
+.lm{z-index:70}
+.lm-box{position:relative;width:min(440px,100%);display:flex;flex-direction:column;gap:12px;padding:30px 26px 22px;border-radius:30px;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 120px -30px rgba(0,0,0,.8);text-align:start}
+.lm-ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#1C2600;background:linear-gradient(180deg,#E9FD9C,#AEDF22);box-shadow:0 0 34px -6px rgba(174,223,34,.8)}.lm-ic svg{width:26px;height:26px}
+.lm-box h2{margin:4px 0 0;font-size:calc(26px * var(--fz));letter-spacing:-.02em}
+.lm-box>p{margin:0;color:var(--ink-2);font-size:calc(14px * var(--fz))}
+.lm-box label{display:flex;flex-direction:column;gap:6px;font-size:calc(13.5px * var(--fz));color:var(--ink-2)}
+.lm-box input{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--panel);color:var(--ink);font:inherit;font-size:calc(15px * var(--fz));outline:0}
+.lm-box input:focus{border-color:#AEDF22;background:var(--surface)}
+.lm-box .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.lm-box .pbtn{width:100%}.lm-box small{color:var(--muted);text-align:center}
+/* admin */
+.dtabs{overflow-x:auto;scrollbar-width:none;padding:2px}.dtabs::-webkit-scrollbar{display:none}
+.adm-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bl-list{display:flex;flex-direction:column;gap:8px}
+.bl-row{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:10px;border-radius:18px;background:var(--panel)}
+.bl-th{position:relative;width:96px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--panel-2)}.bl-th img{width:100%;height:100%;object-fit:cover}
+.bl-th .pp-gen{padding:0}
+.bl-i{display:flex;flex-direction:column;gap:4px;min-width:0}.bl-i b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bl-i span{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bl-st{font-style:normal;padding:2px 9px;border-radius:99px;background:var(--panel-2);font-size:11.5px;color:var(--ink-2)}.bl-st.on{background:#1E3A10;color:#B9EE5C}
+:root[data-theme="light"] .bl-st.on{background:#EAF8CF;color:#3E6B00}
+.bl-a{display:flex;gap:4px;align-items:center}.bl-a .btn-ghost.arm,.bl-a .icon-btn.arm,.bl-danger .btn-ghost.arm{background:var(--danger);color:#fff;border-color:var(--danger)}
+.bl-empty{padding:30px;text-align:center;border:1.5px dashed var(--line-2);border-radius:18px}
+.bl-cover{width:180px;flex:none}
+.bl-tg{display:flex;flex-direction:column;gap:2px;margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.bl-html{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;border-radius:18px;background:var(--panel)}
+.bl-hic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;background:linear-gradient(145deg,#FF8A3D,#E5531A)}
+.bl-html>div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:160px}.bl-html span{color:var(--muted);font-size:13px}
+.bl-danger{display:flex;justify-content:flex-end;padding:14px 20px}
+.blks{display:flex;flex-direction:column;gap:10px}
+.blk{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:start;padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.blk-t{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding-top:9px}
+.blk-t i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface);font-style:normal;font-weight:700;font-size:11px;color:var(--ink)}
+.blk-f{display:flex;flex-direction:column;gap:8px;min-width:0}.blk-f hr{border:0;height:1px;background:var(--line-2);margin:14px 0}
+.blk-h{font-size:18px!important;font-weight:700}
+.afi.mono{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.blk-img{width:220px;max-width:100%}
+.blk-tools{display:flex;flex-direction:column;gap:2px}.blk-tools .icon-btn[disabled]{opacity:.3}
+.blk-add{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line-2)}
+.blk-add>span{font-size:13px;color:var(--muted);margin-inline-end:4px}
+.chip-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line-2);font-size:13px;color:var(--ink);transition:border-color .2s}
+.chip-btn:hover{border-color:#AEDF22}.chip-btn i{font-style:normal;font-weight:700;font-size:11px;color:var(--muted)}
+.we-r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ld-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+.ld{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+.ld th{text-align:start;padding:10px 12px;background:var(--panel);color:var(--muted);font-weight:600;font-size:12px}
+.ld td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}.ld td a{color:inherit}
+.ld-k{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:99px;background:#2A2340;color:#CFC2FF;font-size:11px}.ld-k.c{background:#123524;color:#7EE2AE}
+:root[data-theme="light"] .ld-k{background:#EEE9FF;color:#5B3FD6}:root[data-theme="light"] .ld-k.c{background:#E3F7EC;color:#167A48}
+@media (max-width:900px){.pp-grid,.pcz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-card.big{grid-template-columns:1fr}.pp-card.big .pp-media{min-height:0;aspect-ratio:16/9}}
+@media (max-width:720px){
+  .pn-menu{display:inline-grid}
+  .pn.open .pn-links{display:flex;position:absolute;top:calc(100% + 8px);inset-inline:0;flex-direction:column;padding:8px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+  .pn.open .pn-links a{padding:12px 16px}
+  .pp-grid,.pcz-grid{grid-template-columns:1fr}.pg-head{padding-top:120px}.pa-wrap{padding-top:104px}
+  .bl-row{grid-template-columns:72px 1fr}.bl-th{width:72px}.bl-a{grid-column:1/-1;justify-content:flex-end}
+  .blk{grid-template-columns:1fr}.blk-t{padding-top:0}.blk-tools{flex-direction:row;justify-content:flex-end}
+  .we-r3{grid-template-columns:1fr 1fr}.bl-cover{width:100%}
+  .pa{font-size:calc(17px * var(--fz))}.pa-cover{border-radius:22px;aspect-ratio:16/10}.pa-frame-wrap{border-radius:18px;margin:0 -6px}
+}
+@media print{
+  body.pub .pn,body.pub .pf,body.pub .pwa,body.pub .pa-acts,body.pub .pa-back,body.pub .pa-cta,body.pub .toasts,body.pub #bg,body.pub::after,body.pub .ps:not(.pa-wrap){display:none!important}
+  body.pub{background:#fff!important}
+  body.pub .pa-wrap{padding:0!important;max-width:none}
+  body.pub .pa-head h1,body.pub .pa h2,body.pub .pa b,body.pub .pa blockquote{color:#111!important}
+  body.pub .pa,body.pub .pa-ex,body.pub .pp-meta{color:#333!important}
+  body.pub .pa-prompt{background:#f5f5f5!important;border-color:#ddd!important}body.pub .pa-prompt pre{max-height:none;color:#111!important}
+  body.pub .pa figure,body.pub .pa-prompt{break-inside:avoid}
+}
+
 /* toasts */
 #toasts{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:0 18px 40px -16px rgba(16,24,40,.35)}
@@ -2742,15 +2908,19 @@ function defaultSite(){return{v:1,lang:'en',
     {id:uid(),cat:'ai',title:L('The Green Bowl','The Green Bowl'),desc:L('An AI short film made in 48 hours for the Higgsfield Runtime hackathon.','فيلم قصير بالذكاء الاصطناعي صُنع خلال 48 ساعة لهاكاثون Higgsfield Runtime.'),client:L('Higgsfield Runtime','Higgsfield Runtime'),year:'2026',cover:'',video:'',link:'',images:[],featured:false,hidden:false},
     {id:uid(),cat:'directing',title:L('Nasib Memes','نصيب ميمس'),desc:L('A 3D CG animated short film, written and directed end to end.','فيلم قصير ثلاثي الأبعاد، من الكتابة حتى الإخراج.'),client:L('Short film','فيلم قصير'),year:'2026',cover:'',video:'',link:'',images:[],featured:false,hidden:false},
     {id:uid(),cat:'ai',title:L('Prompt Battle: The Fight','Prompt Battle: النزال'),desc:L('A boxing match between two construction workers, generated with AI for the Higgsfield Arena Prompt Battle.','نزال ملاكمة بين عاملي بناء، مولّد بالذكاء الاصطناعي لمسابقة Higgsfield Arena Prompt Battle.'),client:L('Higgsfield Arena','Higgsfield Arena'),year:'2026',cover:'',video:'',link:'',images:[],featured:false,hidden:false}],
+  blog:{title:L('Notes, prompts and behind the scenes','ملاحظات وبرومبتات وكواليس'),desc:L('How I build ads and AI films — prompts, workflows and lessons you can use.','كيف أصنع الإعلانات وأفلام الذكاء الاصطناعي — برومبتات وطرق عمل ودروس تقدر تستخدمها.')},posts:[],
+  coursesPage:{title:L('Learn with me','اتعلّم معايا'),desc:L('Practical courses in AI video, motion and creative direction.','كورسات عملية في فيديو الذكاء الاصطناعي والموشن والإدارة الإبداعية.')},courses:[],
   booking:{enabled:true,title:L('Free 30-minute call','مكالمة مجانية لمدة 30 دقيقة'),desc:L('Tell me about your project. We’ll talk ideas, scope and a fair budget on Google Meet.','حدّثني عن مشروعك، وسنناقش الأفكار والنطاق والميزانية المناسبة عبر Google Meet.'),duration:30,buffer:15,notice:12,ahead:30,tz:'Africa/Cairo',week:JSON.parse(JSON.stringify(DEF_WEEK)),blocked:[]}};}
 function migrateSite(x){const d=defaultSite();if(!x||typeof x!=='object')return d;
   const o=Object.assign({},d,x);o.profile=Object.assign({},d.profile,x.profile||{});['name','role','badge','headline','intro'].forEach(k=>o.profile[k]=toL(o.profile[k]));
   o.contact=Object.assign({},d.contact,x.contact||{});
   o.booking=Object.assign({},d.booking,x.booking||{});o.booking.title=toL(o.booking.title);o.booking.desc=toL(o.booking.desc);if(!o.booking.week||typeof o.booking.week!=='object')o.booking.week=d.booking.week;if(!Array.isArray(o.booking.blocked))o.booking.blocked=[];
+  o.blog=Object.assign({},d.blog,x.blog||{});o.blog.title=toL(o.blog.title);o.blog.desc=toL(o.blog.desc);o.posts=Array.isArray(x.posts)?x.posts:[];
+  o.coursesPage=Object.assign({},d.coursesPage,x.coursesPage||{});o.coursesPage.title=toL(o.coursesPage.title);o.coursesPage.desc=toL(o.coursesPage.desc);o.courses=Array.isArray(x.courses)?x.courses:[];o.courses.forEach(c=>{['title','desc','about','level','duration','curriculum'].forEach(k=>c[k]=toL(c[k]))});
   o.works=Array.isArray(x.works)?x.works:d.works;o.works.forEach(w=>{w.id=w.id||uid();w.title=toL(w.title);w.desc=toL(w.desc);w.client=toL(w.client);w.images=Array.isArray(w.images)?w.images:[];if(!WCATS.includes(w.cat))w.cat='design'});return o}
 let SITE=migrateSite(lsGet('qt-site')),SITE_SYNC='',siteT=null,siteBusy=false,siteAgain=false;
 const BOOKS={list:null,loading:false,err:''};
-const pubView=()=>VIEW==='home'||VIEW==='book';
+const pubView=()=>['home','book','blog','post','courses'].includes(VIEW);
 const sp=(p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],SITE);
 function spSet(p,v){const k=p.split('.');const last=k.pop();const o=k.reduce((a,x)=>a[x],SITE);o[last]=v}
 function themeNow(){return document.documentElement.dataset.theme==='dark'?'dark':'light'}
@@ -2779,8 +2949,8 @@ function headlineHTML(s){let k=0;return String(s||'').split(/(\*[^*]+\*)/g).map(
   return p.split(/(\s+)/).map(x=>/^\s+$/.test(x)||!x?x:`<span class="w">${esc(x)}</span>`).join('')}).join('')}
 /* ---------- public markup ---------- */
 function pubNav(){const P=SITE.profile;return `<header class="pn"><a class="pn-brand" href="${basePath()}">${P.avatar?`<span class="pn-av">${imgTag(P.avatar,'','',200,1)}</span>`:`<span class="logo-sm">${LOGO}</span>`}<b>${esc(gl(P.name,true))}</b></a>
-  <nav class="pn-links">${VIEW==='home'?`<a href="#work" data-act="jump" data-to="work">${t('pNavWork')}</a>${SITE.reel?`<a href="#reel" data-act="jump" data-to="reel">${t('pNavReel')}</a>`:''}<a href="#contact" data-act="jump" data-to="contact">${t('pNavContact')}</a>`:`<a href="${basePath()}">${t('pNavHome')}</a><a href="${basePath()}#work">${t('pNavWork')}</a>`}</nav>
-  <div class="pn-r">${seg('lang',[['en','EN'],['ar','ع']],S.lang,'seg-sm')}<button class="icon-btn" data-act="theme" aria-label="${t('pTheme')}" title="${t('pTheme')}">${themeIcon()}</button>${SITE.booking.enabled!==false&&VIEW!=='book'?`<a class="pbtn pbtn-main sm mag" href="?book">${I.cal}<span>${t('pBookShort')}</span></a>`:''}</div></header>`}
+  <nav class="pn-links">${VIEW==='home'?`<a href="#work" data-act="jump" data-to="work">${t('pNavWork')}</a>`:`<a href="${basePath()}">${t('pNavHome')}</a><a href="${basePath()}#work">${t('pNavWork')}</a>`}${pubPosts().length?`<a href="?blog" class="${VIEW==='blog'||VIEW==='post'?'on':''}">${tx('Blog','المدونة')}</a>`:''}${pubCourses().length?`<a href="?courses" class="${VIEW==='courses'?'on':''}">${tx('Courses','الكورسات')}</a>`:''}${VIEW==='home'?`<a href="#contact" data-act="jump" data-to="contact">${t('pNavContact')}</a>`:''}</nav>
+  <div class="pn-r">${seg('lang',[['en','EN'],['ar','ع']],S.lang,'seg-sm')}<button class="icon-btn" data-act="theme" aria-label="${t('pTheme')}" title="${t('pTheme')}">${themeIcon()}</button><button class="icon-btn pn-menu" data-act="pnMenu" aria-label="Menu">${I.menu||'☰'}</button>${SITE.booking.enabled!==false&&VIEW!=='book'?`<a class="pbtn pbtn-main sm mag" href="?book">${I.cal}<span>${t('pBookShort')}</span></a>`:''}</div></header>`}
 function tileHTML(w,i){const c=WCAT_C[w.cat];const cv=coverOf(w);return `<button class="ph-tile" style="--tc:${c}" data-act="openWork" data-id="${w.id}" aria-label="${esc(gl(w.title,true))}" tabindex="-1">${cv?imgTag(cv,'','',400):`<span class="ph-tg">${WCAT_I[w.cat]}</span>`}</button>`}
 function genCover(w){const c=WCAT_C[w.cat];return `<div class="pw-gen" style="--cc:${c}"><span class="pw-gi">${WCAT_I[w.cat]}</span><span class="pw-gt">${esc(gl(w.title,true))}</span></div>`}
 function workCard(w){const v=vidInfo(w.video),cv=coverOf(w);return `<article class="pw-card ${w.featured?'big':''}" style="--cc:${WCAT_C[w.cat]}" data-act="openWork" data-id="${w.id}" data-cat="${w.cat}" tabindex="0" role="button" aria-label="${esc(gl(w.title,true))}">
@@ -2802,12 +2972,16 @@ function homeHTML(){const P=SITE.profile,B=SITE.booking,ws=visWorks();const cats
     <div class="pw-grid" id="pwGrid">${ws.map(workCard).join('')}</div></section>
   ${SITE.reel&&vidInfo(SITE.reel)?`<section class="ps" id="reel"><div class="pr" data-act="playReel" role="button" tabindex="0" aria-label="${t('pPlayReel')}">${imgTag(vidInfo(SITE.reel).thumb||'','','',1600)}<span class="pr-shade"></span><span class="pr-play">${I.play}</span><span class="pr-lbl">${t('pReel')}</span></div></section>`:''}
   <section class="ps"><div class="ps-h"><div><h2>${t('pDiscT')}</h2></div></div><div class="pd-grid">${WCATS.map(c=>{const n=ws.filter(w=>w.cat===c).length;return `<button class="pd-card" style="--cc:${WCAT_C[c]}" data-act="discPick" data-cat="${c}" ${n?'':'disabled'}><span class="pd-ic">${WCAT_I[c]}</span><b>${t('cat_'+c)}</b><span>${t('catd_'+c)}</span><small>${n?t('pWorksN',n):''}</small></button>`}).join('')}</div></section>
+  ${pubPosts().length?`<section class="ps" id="blog"><div class="ps-h"><div><h2>${tx('Latest articles','أحدث المقالات')}</h2><p>${esc(gl(SITE.blog.desc,true))}</p></div><a class="pbtn pbtn-ghost sm" href="?blog">${tx('All articles','كل المقالات')}<span>${I.ne}</span></a></div><div class="pp-grid">${pubPosts().slice(0,3).map(p=>postCard(p)).join('')}</div></section>`:''}
+  ${pubCourses().length?`<section class="ps" id="courses"><div class="ps-h"><div><h2>${tx('Courses','الكورسات')}</h2><p>${esc(gl(SITE.coursesPage.desc,true))}</p></div><a class="pbtn pbtn-ghost sm" href="?courses">${tx('All courses','كل الكورسات')}<span>${I.ne}</span></a></div><div class="pcz-grid">${pubCourses().slice(0,3).map(courseCard).join('')}</div></section>`:''}
   ${B.enabled!==false?`<section class="ps"><a class="pb-card" href="?book"><div class="pb-deco">${decoWheel()}</div><div class="pb-txt"><span class="pb-pill">${t('pFree')}</span><h2>${esc(gl(B.title,true))}</h2><p>${esc(gl(B.desc,true))}</p><span class="pbtn pbtn-main">${I.cal}<span>${t('pPick')}</span></span></div></a></section>`:''}
   <section class="ps" id="contact"><div class="pc"><h2>${t('pContactT')}</h2><p>${t('pContactS')}</p><div class="pc-grid">${contactLinks().map(l=>`<a class="pc-l" style="--bc:${l.c}" href="${esc(l.href)}" target="_blank" rel="noopener"><span class="pc-ic">${l.ic}</span><span class="pc-tx"><b>${t('c_'+l.k)}</b><small dir="ltr">${esc(l.sub)}</small></span><span class="pc-ar">${I.ne}</span></a>`).join('')}</div></div></section>`}
-function pubFoot(){const P=SITE.profile;return `<footer class="pf"><span class="pf-l"><span class="logo-sm">${LOGO}</span>© ${new Date().getFullYear()} ${esc(gl(P.name,true))}. ${t('pRights')}</span><span class="pf-r">${contactLinks().filter(l=>l.k!=='whatsapp'&&l.k!=='email').map(l=>`<a class="icon-btn" href="${esc(l.href)}" target="_blank" rel="noopener" aria-label="${t('c_'+l.k)}">${l.ic}</a>`).join('')}<button class="icon-btn" data-act="openLogin" aria-label="${t('adminT')}" title="${t('adminT')}">${I.lock}</button></span></footer>
+function pubFoot(){const P=SITE.profile;return `<footer class="pf"><span class="pf-l"><span class="logo-sm">${LOGO}</span>© ${new Date().getFullYear()} ${esc(gl(P.name,true))}. ${t('pRights')}</span><nav class="pf-n">${pubPosts().length?`<a href="?blog">${tx('Blog','المدونة')}</a>`:''}${pubCourses().length?`<a href="?courses">${tx('Courses','الكورسات')}</a>`:''}${SITE.booking.enabled!==false?`<a href="?book">${t('pBookShort')}</a>`:''}</nav><span class="pf-r">${contactLinks().filter(l=>l.k!=='whatsapp'&&l.k!=='email').map(l=>`<a class="icon-btn" href="${esc(l.href)}" target="_blank" rel="noopener" aria-label="${t('c_'+l.k)}">${l.ic}</a>`).join('')}<button class="icon-btn" data-act="openLogin" aria-label="${t('adminT')}" title="${t('adminT')}">${I.lock}</button></span></footer>
   ${waLink()?`<a class="pwa" href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>`:''}`}
-function renderPublic(){document.body.classList.add('pub');document.title=gl(SITE.profile.name,true)+' — '+(VIEW==='book'?gl(SITE.booking.title,true):gl(SITE.profile.role,true));
-  app.innerHTML=pubNav()+(VIEW==='home'?homeHTML():bookHTML())+pubFoot();$$('.seg',app).forEach(s=>positionSeg(s,false));resolveMedia(app)}
+function renderPublic(){document.body.classList.add('pub');const nm=gl(SITE.profile.name,true);
+  document.title=VIEW==='book'?gl(SITE.booking.title,true)+' — '+nm:VIEW==='blog'?tx('Blog','المدونة')+' — '+nm:VIEW==='courses'?tx('Courses','الكورسات')+' — '+nm:VIEW==='post'&&POST_VIEW&&POST_VIEW.p?POST_VIEW.p.title+' — '+nm:nm+' — '+gl(SITE.profile.role,true);
+  const main=VIEW==='home'?homeHTML():VIEW==='book'?bookHTML():VIEW==='blog'?blogHTML():VIEW==='courses'?coursesHTML():postHTML();
+  app.innerHTML=pubNav()+main+pubFoot();$$('.seg',app).forEach(s=>positionSeg(s,false));resolveMedia(app);if(VIEW==='post')mountPost()}
 /* ---------- public behaviour ---------- */
 let ST_OK=null;function ensureST(){if(!ST_OK)ST_OK=loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js').then(()=>{gsap.registerPlugin(window.ScrollTrigger)}).catch(()=>{});return ST_OK}
 const ORB={phase:0,speed:.0016,boost:0,tick:null,vis:true};
@@ -2832,6 +3006,7 @@ async function homeIntro(){killPublicFx();initOrbit();$$('.pw-card').forEach(bin
     .from('.ph-glow',{scale:.6,autoAlpha:0,stagger:.1,duration:1.6,ease:'power2.out'},0);
   if(!window.ScrollTrigger)return;
   gsap.set('.pw-card',{autoAlpha:0,y:50});
+  ScrollTrigger.batch('.pp-card,.pcz',{start:'top 92%',once:true,onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,stagger:.08,duration:1,ease:'expo.out',overwrite:true})});gsap.set('.pp-card,.pcz',{autoAlpha:0,y:50});
   ScrollTrigger.batch('.pw-card',{start:'top 92%',once:true,onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,stagger:.08,duration:1,ease:'expo.out',overwrite:true})});
   gsap.utils.toArray('.ps-h,.pd-card,.pb-card,.pc,.pr').forEach(el=>gsap.from(el,{y:46,autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
   gsap.to('.ph-center',{yPercent:-12,autoAlpha:.2,ease:'none',scrollTrigger:{trigger:'.ph-hero',start:'top top',end:'bottom top',scrub:true}});
@@ -2975,11 +3150,12 @@ function burst(){const d=$('.bk-dial');if(!d)return;const r=d.getBoundingClientR
   for(let i=0;i<26;i++){const s=document.createElement('i');s.className='spark';s.style.background=cols[i%5];s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';document.body.appendChild(s);
     const a=Math.random()*Math.PI*2,R=r.width*.6+Math.random()*160;gsap.to(s,{x:Math.cos(a)*R,y:Math.sin(a)*R,rotate:Math.random()*360,autoAlpha:0,scale:.4,duration:1.1+Math.random()*.6,ease:'expo.out',onComplete:()=>s.remove()})}}
 /* ---------- site loading ---------- */
-async function loadSite(){applyPubLang();if(pubView()){applyTheme();renderAll();VIEW==='home'?homeIntro():bookInit()}
-  try{const j=await api({action:'site'},2);if(j&&j.site){const s=JSON.stringify(j.site);if(s!==JSON.stringify(lsGet('qt-site'))){lsSet('qt-site',j.site);SITE=migrateSite(j.site);
+async function loadSite(){applyPubLang();if(pubView()){applyTheme();renderAll();viewInit()}
+  try{const j=await api({action:'site'},2);if(j&&j.site){const s=JSON.stringify(j.site);const ch=s!==JSON.stringify(lsGet('qt-site'));if(VIEW==='post'&&!ch&&POST_VIEW&&(POST_VIEW.loading||POST_VIEW.missing))blogInit(true);if(ch){lsSet('qt-site',j.site);SITE=migrateSite(j.site);
+    if(VIEW==='post'){blogInit(true)}else if(VIEW==='blog'||VIEW==='courses'){renderAll();blogInit()}else
     if(VIEW==='home'){const y=scrollY;renderAll();$$('.pw-card').forEach(bindCard);initOrbit();scrollTo(0,y);if(window.ScrollTrigger)ScrollTrigger.refresh()}
     else if(VIEW==='book'){$('.bk-head h1')&&($('.bk-head h1').textContent=gl(SITE.booking.title,true))}
-    else if(VIEW==='dash'&&DASH.tab!=='docs')renderAll()}}}catch(e){}}
+    else if(VIEW==='dash'&&DASH.tab!=='docs')renderAll()}}}catch(e){if(VIEW==='post'&&POST_VIEW&&POST_VIEW.loading)blogInit(true)}}
 function applyPubLang(){if(!pubView())return;const l=lsGet('qt-lang');S.lang=(l==='ar'||l==='en')?l:(SITE.lang==='ar'?'ar':'en')}
 /* ---------- admin: website + bookings ---------- */
 function setSiteSync(st){SITE_SYNC=st;$$('.site-sync').forEach(el=>{el.dataset.st=st;el.textContent=st?t('sync_'+st):''})}
@@ -3039,6 +3215,7 @@ async function loadBookings(){BOOKS.loading=true;BOOKS.err='';const l=$('#bkList
 let ADM_UP=null;
 function rerenderAdm(){const y=scrollY;renderAll();scrollTo(0,y)}
 function admInput(el){
+  if(blogInput(el))return true;
   if(el.dataset.sp){const p=el.dataset.sp;if(el.hasAttribute('data-l')){const o=p.split('.');const last=o.pop();const par=o.reduce((a,k)=>a[k],SITE);setL(par,last,el.value)}else spSet(p,el.value.trim());scheduleSite();return true}
   if(el.dataset.wf){const w=SITE.works.find(x=>x.id===el.closest('[data-wid]').dataset.wid);if(!w)return true;const f=el.dataset.wf;if(el.hasAttribute('data-l'))setL(w,f,el.value);else w[f]=el.value.trim();
     if(f==='cat'){el.closest('.we').style.setProperty('--cc',WCAT_C[w.cat])}if(f==='video'){const v=vidInfo(w.video),s=el.parentElement.querySelector('.we-vd');if(s)s.textContent=w.video?(v?(v.kind==='file'?'':t('aDetected',v.kind)):t('aBadVideo')):''}scheduleSite();return true}
@@ -3046,12 +3223,12 @@ function admInput(el){
   if(el.hasAttribute&&el.hasAttribute('data-wkt')){const d=el.closest('[data-wd]').dataset.wd;SITE.booking.week[d]=el.checked?[['17:00','20:00']]:[];scheduleSite();rerenderAdm();return true}
   if(el.dataset.wk!==undefined){const row=el.closest('[data-wd]'),d=row.dataset.wd,j=+el.closest('[data-j]').dataset.j;const rs=SITE.booking.week[d]=(SITE.booking.week[d]||[]).map(x=>x.slice());if(rs[j]){rs[j][+el.dataset.wk]=el.value;scheduleSite()}return true}
   return false}
-async function admFiles(files){if(!ADM_UP||!files.length)return;const {target,wid}=ADM_UP;ADM_UP=null;toast(t('aUploading'),'');
+async function admFiles(files){if(!ADM_UP||!files.length)return;if(ADM_UP.ext)return blogFiles(files);const {target,wid}=ADM_UP;ADM_UP=null;toast(t('aUploading'),'');
   for(const f of files){try{const d=await readImage(f,target==='avatar'?600:1800);const ref=await apiUploadPublic(dataToBlob(d),f.name);
     if(target==='avatar')SITE.profile.avatar=ref;else{const w=SITE.works.find(x=>x.id===wid);if(!w)continue;if(target==='cover')w.cover=ref;else w.images.push(ref)}
     if(target!=='images')break}catch(e){toast(t('aUploadFail'),f.name,'warn')}}
   scheduleSite();rerenderAdm()}
-function pubAct(a,e){const act=a.dataset.act;const wid=a.closest&&a.closest('[data-wid]')?a.closest('[data-wid]').dataset.wid:null;const W=wid?SITE.works.find(x=>x.id===wid):null;
+function pubAct(a,e){if(blogAct(a,e))return true;const act=a.dataset.act;const wid=a.closest&&a.closest('[data-wid]')?a.closest('[data-wid]').dataset.wid:null;const W=wid?SITE.works.find(x=>x.id===wid):null;
   switch(act){
   case 'theme':toggleTheme(a);return true;
   case 'jump':{const el=document.getElementById(a.dataset.to);if(el){e.preventDefault();el.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'})}return true}
@@ -3078,9 +3255,10 @@ function pubAct(a,e){const act=a.dataset.act;const wid=a.closest&&a.closest('[da
     const id=a.closest('[data-bid]').dataset.bid;a.disabled=true;api({action:'cancelBooking',pin:getPin(),id},1).then(()=>{const b=(BOOKS.list||[]).find(x=>x.id===id);if(b)b.status='cancelled';$('#bkList').innerHTML=bookListHTML();toast(t('aCancelDone'),'')}).catch(()=>{a.disabled=false;toast(t('netErr'),'','warn')});return true}
   }return false}
 function pubSeg(name,v){
-  if(name==='lang'&&pubView()){S.lang=v;lsSet('qt-lang',v);const y=scrollY;renderAll();if(VIEW==='home'){homeIntro();scrollTo(0,y)}else bookInit();return true}
+  if(blogSeg(name,v))return true;
+  if(name==='lang'&&pubView()){S.lang=v;lsSet('qt-lang',v);const y=scrollY;renderAll();viewInit();scrollTo(0,y);return true}
   if(name==='wcat'){filterWorks(v);return true}
-  if(name==='dtab'){DASH.tab=v;try{sessionStorage.setItem('qt-dtab',v)}catch(e){}if(v!=='docs'&&!SITE_SYNC)loadSite();if(v==='book')loadBookings();renderAll();if(!REDUCE)gsap.from('.adm,.dash-h,.dash-tools,.dash-grid',{y:16,autoAlpha:0,duration:.5,ease:'expo.out',stagger:.05});return true}
+  if(name==='dtab'){DASH.tab=v;DASH.post=null;if(v==='leads')loadLeads();try{sessionStorage.setItem('qt-dtab',v)}catch(e){}if(v!=='docs'&&!SITE_SYNC)loadSite();if(v==='book')loadBookings();renderAll();if(!REDUCE)gsap.from('.adm,.dash-h,.dash-tools,.dash-grid',{y:16,autoAlpha:0,duration:.5,ease:'expo.out',stagger:.05});return true}
   if(name==='sdlang'){SITE.lang=v;scheduleSite();return true}
   if(name==='bdur'){SITE.booking.duration=+v;scheduleSite();return true}
   if(name==='bbuf'){SITE.booking.buffer=+v;scheduleSite();return true}
@@ -3090,8 +3268,291 @@ document.addEventListener('keydown',e=>{const wv=$('#wv');if(wv&&wv.style.displa
 document.addEventListener('submit',e=>{if(e.target.id==='bkF'){e.preventDefault();bkSubmit(e.target)}});
 document.addEventListener('change',e=>{if(e.target.id==='admFile'){const f=[...e.target.files];e.target.value='';admFiles(f)}});
 
-function dashHTML(){if(!admin)return docsDashHTML();const tabs=`<div class="dtabs">${seg('dtab',[['docs',t('aTabDocs')],['site',t('aTabSite')],['book',t('aTabBook')]],DASH.tab||'docs')}</div>`;
-  return tabs+(DASH.tab==='site'?siteAdminHTML():DASH.tab==='book'?bookAdminHTML():docsDashHTML())}
+/* =================== blog · courses · leads =================== */
+Object.assign(I,{menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>'});
+const tx=(en,ar)=>S.lang==='ar'?ar:en;
+const POSTC=new Map();
+const LEADS={list:null,loading:false,err:'',sheet:''};
+let POST_VIEW=null,POST_T=null,POST_BUSY=false,POST_AGAIN=false,BL_FILE_MODE='new';
+const PCOLS=['#FF4D8D','#8B6CFF','#22D3EE','#FFB020','#AEDF22'];
+const hashC=s=>{let h=0;String(s).split('').forEach(c=>h=(h*31+c.charCodeAt(0))|0);return PCOLS[Math.abs(h)%PCOLS.length]};
+const pubPosts=()=>(SITE.posts||[]).filter(p=>p.published).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+const pubCourses=()=>(SITE.courses||[]).filter(c=>c.published!==false);
+function slugify(s){return String(s||'').trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,70)}
+const postUrl=p=>basePath()+'?post='+encodeURIComponent(p.slug||p.id);
+const fmtDay=d=>{try{return new Date(d+'T00:00:00').toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}catch(e){return d||''}};
+const isArText=s=>/[\u0600-\u06FF]/.test(String(s||''));
+const postDir=p=>p.lang==='ar'||(p.lang!=='en'&&isArText(p.title))?'rtl':'ltr';
+const minsTxt=n=>n?tx(n+' min read',n+' دقائق قراءة'):'';
+const getLead=()=>{const l=lsGet('qt-lead');return l&&l.email?l:null};
+function mdLite(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\n/g,'<br>')}
+function wordsOf(s){return (String(s||'').match(/[\p{L}\p{N}]+/gu)||[]).length}
+function genArt(title,c,cls){return `<div class="pp-gen ${cls||''}" style="--cc:${c}"><span class="pp-gi">${I.sparkle||I.star}</span><span class="pp-gt" dir="auto">${esc(title||'')}</span></div>`}
+/* ---------- public: blog list ---------- */
+function postCard(p,big){const c=hashC(p.id);return `<a class="pp-card ${big?'big':''}" href="${postUrl(p)}" style="--cc:${c}" data-tag="${esc(p.tags||'')}">
+  <div class="pp-media">${p.cover?imgTag(p.cover,'','',big?1600:900):genArt(p.title,c)}<span class="pw-glow"></span></div>
+  <div class="pp-info" dir="${postDir(p)}"><div class="pp-meta"><span dir="${dir()}">${esc(fmtDay(p.date))}</span>${p.mins?`<i></i><span dir="${dir()}">${minsTxt(p.mins)}</span>`:''}${p.pdf||p.kind?`<i></i><span class="pp-pdf">${I.download||''}PDF</span>`:''}</div>
+  <h3>${esc(p.title||tx('Untitled','بدون عنوان'))}</h3>${p.excerpt?`<p>${esc(p.excerpt)}</p>`:''}<span class="pp-more">${tx('Read article','اقرأ المقال')}<span>${I.ne}</span></span></div></a>`}
+function tagsOf(list){const s=new Set();list.forEach(p=>String(p.tags||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>s.add(x)));return [...s].slice(0,8)}
+function blogHTML(){const B=SITE.blog,ps=pubPosts(),tags=tagsOf(ps);
+  return `<section class="ps pg-head"><span class="pb-pill">${tx('Blog','المدونة')}</span><h1>${esc(gl(B.title,true))}</h1>${gl(B.desc,true)?`<p>${esc(gl(B.desc,true))}</p>`:''}
+  ${tags.length>1?`<div class="pw-filters">${seg('ptag',[['all',t('pAll')]].concat(tags.map(x=>[x,esc(x)])),'all')}</div>`:''}</section>
+  <section class="ps pg-body">${ps.length?`<div class="pp-grid" id="ppGrid">${ps.map((p,i)=>postCard(p,i===0&&ps.length>2)).join('')}</div>`:`<div class="pg-empty">${I.doc||''}<p>${tx('Articles are coming soon.','المقالات قادمة قريبًا.')}</p></div>`}</section>`}
+/* ---------- public: post ---------- */
+function postHTML(){const V=POST_VIEW;
+  if(!V||V.loading&&!V.p)return `<section class="ps pa-load"><div class="spinner"></div></section>`;
+  if(V.missing)return `<section class="ps pg-head"><h1>${tx('Article not found','المقال غير موجود')}</h1><p><a class="pbtn pbtn-ghost" href="?blog">${tx('All articles','كل المقالات')}</a></p></section>`;
+  const p=V.p,dr=postDir(p),c=hashC(p.id),C=POSTC.get(p.id);
+  const sm=p.kind==='html';const head=`<header class="pa-head ${sm?'sm':''}" dir="${dr}"><a class="pa-back" href="?blog">${dr==='rtl'?I.chevR:I.chevL}<span>${tx('All articles','كل المقالات')}</span></a>
+    <div class="pp-meta"><span dir="${dir()}">${esc(fmtDay(p.date))}</span>${p.mins?`<i></i><span dir="${dir()}">${minsTxt(p.mins)}</span>`:''}${p.tags?`<i></i><span>${esc(p.tags)}</span>`:''}</div>
+    <h1>${esc(p.title)}</h1>${p.excerpt&&!sm?`<p class="pa-ex">${esc(p.excerpt)}</p>`:''}
+    <div class="pa-acts"><button class="pbtn pbtn-main" data-act="postPdf">${I.download}<span>${tx('Download PDF','تحميل PDF')}</span></button><button class="pbtn pbtn-ghost" data-act="postShare">${I.share||I.link}<span>${tx('Share','مشاركة')}</span></button>${!p.published?`<span class="pa-draft">${tx('Draft — only you can see it','مسودة — تظهر لك فقط')}</span>`:''}</div></header>`;
+  let body;
+  if(!C)body=`<div class="pa-load"><div class="spinner"></div></div>`;
+  else if(C.kind==='html')body=`<div class="pa-frame-wrap"><iframe id="paFrame" class="pa-frame" title="${esc(p.title)}" scrolling="no"></iframe></div>`;
+  else body=`${p.cover?`<figure class="pa-cover">${imgTag(p.cover,p.title,'',1800,1)}</figure>`:`<div class="pa-cover">${genArt(p.title,c,'lg')}</div>`}<article class="pa" dir="${dr}">${(C.blocks||[]).map(blockHTML).join('')}</article>`;
+  const cta=`<section class="pa-cta" dir="${dr}"><div><b>${tx('Keep a copy of this article','احتفظ بنسخة من المقال')}</b><span>${tx('Download it as a PDF to read later.','حمّله PDF واقرأه في أي وقت.')}</span></div><button class="pbtn pbtn-main" data-act="postPdf">${I.download}<span>${tx('Download PDF','تحميل PDF')}</span></button></section>`;
+  const more=pubPosts().filter(x=>x.id!==p.id).slice(0,3);
+  return `<section class="ps pa-wrap">${head}${body}${C?cta:''}</section>${more.length?`<section class="ps"><div class="ps-h"><div><h2>${tx('More articles','مقالات أخرى')}</h2></div></div><div class="pp-grid">${more.map(x=>postCard(x)).join('')}</div></section>`:''}`}
+function blockHTML(b){const v=b.v||'';switch(b.type){
+  case 'h':return v?`<h2>${esc(v)}</h2>`:'';
+  case 'p':return v?`<p>${mdLite(v)}</p>`:'';
+  case 'quote':return v?`<blockquote>${mdLite(v)}</blockquote>`:'';
+  case 'list':return v?`<ul>${v.split('\n').filter(x=>x.trim()).map(x=>`<li>${mdLite(x.replace(/^[-•*]\s*/,''))}</li>`).join('')}</ul>`:'';
+  case 'prompt':return v?`<div class="pa-prompt"><div class="pa-ph"><span>${esc(b.label||tx('Prompt','البرومبت'))}</span><button data-act="copyPrompt">${I.copy}<span>${tx('Copy','نسخ')}</span></button></div><pre dir="ltr">${esc(v)}</pre></div>`:'';
+  case 'img':return b.src?`<figure>${imgTag(b.src,b.cap||'','',1800)}${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:''}</figure>`:'';
+  case 'video':{const vi=vidInfo(v);return vi&&vi.embed?`<div class="pa-video"><iframe src="${esc(vi.embed)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy" title="video"></iframe></div>`:vi&&vi.src?`<div class="pa-video"><video src="${esc(vi.src)}" controls playsinline></video></div>`:''}
+  case 'hr':return '<hr>';
+  }return ''}
+function mountPost(){const V=POST_VIEW;if(!V||!V.p)return;const C=POSTC.get(V.p.id);if(!C||C.kind!=='html')return;const fr=$('#paFrame');if(!fr)return;
+  let h=C.html||'';if(!/<base\s/i.test(h))h=h.replace(/<head([^>]*)>/i,'<head$1><base target="_blank">');
+  fr.addEventListener('load',()=>{try{const d=fr.contentDocument;const fit=()=>{fr.style.height=Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0)+'px'};fit();
+    try{new ResizeObserver(fit).observe(d.body)}catch(e){}$$('img',d).forEach(i=>i.addEventListener('load',fit));setTimeout(fit,600);setTimeout(fit,2000)}catch(e){fr.style.height='80vh';fr.removeAttribute('scrolling')}},{once:true});
+  fr.srcdoc=h}
+async function loadPostContent(p){if(POSTC.has(p.id))return POSTC.get(p.id);
+  const j=await api(Object.assign({action:'post',id:p.id},admin?{pin:getPin()}:{}),2);
+  const C=j.kind==='html'?{kind:'html',html:j.content||''}:{kind:'blocks',blocks:(()=>{try{return JSON.parse(j.content||'[]')}catch(e){return[]}})()};POSTC.set(p.id,C);return C}
+/* ---------- public: courses ---------- */
+function courseCard(c){const col=hashC(c.id),v=vidInfo(c.video),cv=c.cover||(v&&v.thumb)||'';return `<article class="pcz" style="--cc:${col}" data-act="openCourse" data-id="${c.id}" tabindex="0" role="button">
+  <div class="pcz-media">${cv?imgTag(cv,'','',1000):genArt(gl(c.title,true),col)}<span class="pcz-st ${c.status==='soon'?'soon':''}">${c.status==='soon'?tx('Coming soon','قريبًا'):tx('Open now','متاح الآن')}</span>${v?`<span class="pcz-play">${I.play}</span>`:''}</div>
+  <div class="pcz-info"><div class="pcz-tags">${[gl(c.level,true),gl(c.duration,true),c.lessons?tx(c.lessons+' lessons',c.lessons+' درس'):''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  <h3>${esc(gl(c.title,true)||tx('Untitled course','كورس بدون عنوان'))}</h3>${gl(c.desc,true)?`<p>${esc(gl(c.desc,true))}</p>`:''}
+  <div class="pcz-foot"><b>${esc(c.price||'')}</b><span class="pbtn pbtn-main sm">${tx('Details','التفاصيل')}<span>${I.ne}</span></span></div></div></article>`}
+function coursesHTML(){const P=SITE.coursesPage,cs=pubCourses();
+  return `<section class="ps pg-head"><span class="pb-pill">${tx('Courses','الكورسات')}</span><h1>${esc(gl(P.title,true))}</h1>${gl(P.desc,true)?`<p>${esc(gl(P.desc,true))}</p>`:''}</section>
+  <section class="ps pg-body">${cs.length?`<div class="pcz-grid">${cs.map(courseCard).join('')}</div>`:`<div class="pg-empty">${I.play}<p>${tx('Courses are coming soon.','الكورسات قادمة قريبًا.')}</p></div>`}</section>`}
+function curriculumHTML(txt){const lines=String(txt||'').split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)return '';let n=0;
+  return `<div class="cz-cur"><h3>${tx('What you will learn','محتوى الكورس')}</h3><ol>${lines.map(l=>l.startsWith('#')?`<li class="mod">${esc(l.replace(/^#+\s*/,''))}</li>`:`<li><span>${String(++n).padStart(2,'0')}</span>${esc(l.replace(/^[-•*]\s*/,''))}</li>`).join('')}</ol></div>`}
+function openCourse(id,from){const c=(SITE.courses||[]).find(x=>x.id===id);if(!c)return;let el=$('#wv');
+  if(!el){el=document.createElement('div');el.id='wv';el.className='wv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+  const v=vidInfo(c.video),cv=c.cover||(v&&v.thumb)||'';
+  const media=v&&v.embed?`<div class="wv-frame"><iframe src="${esc(v.embed)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="video"></iframe></div>`:cv?`<div class="wv-frame">${imgTag(cv,'','',1800)}</div>`:`<div class="wv-frame">${genArt(gl(c.title,true),hashC(c.id))}</div>`;
+  el.innerHTML=`<div class="wv-bg" data-act="wvClose"></div><div class="wv-box"><button class="icon-btn wv-x" data-act="wvClose" aria-label="${t('pClose')}">${I.x}</button><div class="wv-body">
+    <div class="wv-media">${media}</div><div class="wv-info cz-info"><span class="pcz-st ${c.status==='soon'?'soon':''}">${c.status==='soon'?tx('Coming soon','قريبًا'):tx('Open now','متاح الآن')}</span><h2>${esc(gl(c.title,true))}</h2>
+    <div class="pcz-tags">${[gl(c.level,true),gl(c.duration,true),c.lessons?tx(c.lessons+' lessons',c.lessons+' درس'):''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+    ${gl(c.about,true)||gl(c.desc,true)?`<p class="wv-desc">${mdLite(gl(c.about,true)||gl(c.desc,true))}</p>`:''}${curriculumHTML(gl(c.curriculum,true))}
+    <div class="cz-buy">${c.price?`<b class="cz-price">${esc(c.price)}</b>`:''}<div class="cz-btns">${c.link&&c.status!=='soon'?`<a class="pbtn pbtn-main" href="${esc(c.link)}" target="_blank" rel="noopener">${tx('Enroll now','سجّل الآن')}<span>${I.ne}</span></a>`:''}<button class="pbtn ${c.link&&c.status!=='soon'?'pbtn-ghost':'pbtn-main'}" data-act="courseLead" data-id="${c.id}">${I.mail}<span>${c.status==='soon'?tx('Notify me when it opens','بلّغني عند الإطلاق'):tx('Register interest','سجّل اهتمامك')}</span></button></div></div>
+    </div></div></div>`;
+  el.style.display='grid';document.body.style.overflow='hidden';resolveMedia(el);
+  if(!REDUCE){gsap.fromTo('.wv-bg',{autoAlpha:0},{autoAlpha:1,duration:.35});gsap.fromTo('.wv-box',{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:'expo.out'})}
+  setTimeout(()=>{const x=$('.wv-x');x&&x.focus({preventScroll:true})},60)}
+/* ---------- lead capture ---------- */
+let LEAD_CB=null;
+function openLead(opts,cb){LEAD_CB=cb;const L0=getLead()||{};let el=$('#lm');if(!el){el=document.createElement('div');el.id='lm';el.className='wv lm';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+  el.innerHTML=`<div class="wv-bg" data-act="lmClose"></div><form class="lm-box" id="lmF" novalidate><button type="button" class="icon-btn wv-x" data-act="lmClose" aria-label="${t('pClose')}">${I.x}</button>
+    <span class="lm-ic">${opts.type==='post'?I.download:I.mail}</span><h2>${opts.type==='post'?tx('Get the PDF','حمّل المقال PDF'):tx('Stay in the loop','سجّل اهتمامك')}</h2>
+    <p>${esc(opts.title||'')}</p>
+    <label><span>${tx('Name','الاسم')}</span><input name="name" autocomplete="name" maxlength="80" value="${esc(L0.name||'')}"></label>
+    <label><span>${tx('Email','البريد الإلكتروني')} *</span><input name="email" type="email" required autocomplete="email" dir="ltr" maxlength="120" value="${esc(L0.email||'')}"></label>
+    <label><span>${tx('WhatsApp number','رقم واتساب')} *</span><input name="phone" type="tel" required autocomplete="tel" dir="ltr" placeholder="+20 10…" maxlength="30" value="${esc(L0.phone||'')}"></label>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="bk-err" aria-live="polite"></p>
+    <button class="pbtn pbtn-main" type="submit">${opts.type==='post'?I.download:I.check}<span>${opts.type==='post'?tx('Download now','حمّل الآن'):tx('Send','إرسال')}</span></button>
+    <small>${tx('No spam. Only useful updates, now and then.','بدون إزعاج. تحديثات مفيدة فقط من وقت لآخر.')}</small></form>`;
+  el.dataset.type=opts.type;el.dataset.item=opts.title||'';el.dataset.iid=opts.id||'';
+  el.style.display='grid';document.body.style.overflow='hidden';
+  if(!REDUCE){gsap.fromTo('#lm .wv-bg',{autoAlpha:0},{autoAlpha:1,duration:.3});gsap.fromTo('.lm-box',{y:30,scale:.96,autoAlpha:0},{y:0,scale:1,autoAlpha:1,duration:.5,ease:'expo.out'})}
+  setTimeout(()=>{const i=$(L0.email?'#lmF [name=phone]':'#lmF [name=email]');i&&i.focus()},80)}
+function closeLead(){const el=$('#lm');if(!el)return;el.style.display='none';el.innerHTML='';if(!$('#wv')||$('#wv').style.display!=='grid')document.body.style.overflow=''}
+async function submitLead(f){const el=$('#lm'),err=$('.bk-err',f),btn=$('button[type=submit]',f);const v=k=>(f.elements[k].value||'').trim();
+  const name=v('name'),email=v('email'),phone=v('phone');err.textContent='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent=tx('Please enter a valid email.','اكتب بريدًا إلكترونيًا صحيحًا.');f.elements.email.focus();return}
+  if(phone.replace(/\D/g,'').length<8){err.textContent=tx('Please enter your WhatsApp number with the country code.','اكتب رقم واتساب مع كود الدولة.');f.elements.phone.focus();return}
+  btn.disabled=true;const type=el.dataset.type,item=el.dataset.item,itemId=el.dataset.iid;
+  try{await api({action:'lead',name,email,phone,type,item,itemId,lang:S.lang,page:location.href.slice(0,300),website:v('website')},2);lsSet('qt-lead',{name,email,phone});const cb=LEAD_CB;LEAD_CB=null;closeLead();
+    if(cb)cb();else toast(tx('Thanks! You are on the list.','شكرًا! تم تسجيلك.'),'')}
+  catch(e){btn.disabled=false;err.textContent=tx('Could not send. Check your connection and try again.','تعذّر الإرسال. تحقق من الاتصال وحاول مرة أخرى.')}}
+function logLead(type,item,itemId){const L0=getLead();if(!L0)return;api({action:'lead',name:L0.name||'',email:L0.email,phone:L0.phone||'',type,item,itemId,lang:S.lang,page:location.href.slice(0,300),repeat:1},1).catch(()=>{})}
+/* ---------- PDF ---------- */
+function postPdf(){const V=POST_VIEW;if(!V||!V.p)return;const p=V.p;
+  const go=()=>doPdf(p);
+  if(p.gate===false||admin)return go();
+  if(getLead()){logLead('post',p.title,p.id);return go()}
+  openLead({type:'post',title:p.title,id:p.id},go)}
+async function doPdf(p){
+  if(p.pdf){toast(tx('Preparing your PDF…','جارِ تجهيز الملف…'),'');try{const j=await api({action:'media',id:p.pdf},2);const blob=new Blob([b64ab('data:'+(j.mime||'application/pdf')+';base64,'+j.data)],{type:j.mime||'application/pdf'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(slugify(p.title)||'article')+'.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return}catch(e){toast(t('netErr'),'','warn');return}}
+  toast(tx('Choose “Save as PDF” in the print window','اختر «حفظ كـ PDF» في نافذة الطباعة'),'');
+  setTimeout(()=>{const fr=$('#paFrame');if(fr&&fr.contentWindow){try{fr.contentWindow.focus();fr.contentWindow.print();return}catch(e){}}window.print()},500)}
+/* ---------- init per view ---------- */
+function viewInit(){if(VIEW==='home')homeIntro();else if(VIEW==='book')bookInit();else blogInit()}
+async function blogInit(fromServer){killPublicFx();
+  if(VIEW==='post'){const key=QS.get('post')||'';const p=(SITE.posts||[]).find(x=>x.slug===key||x.id===key);
+    if(!p){POST_VIEW=fromServer?{missing:true}:{loading:true};renderAll();return}
+    if(!p.published&&!admin){POST_VIEW={missing:true};renderAll();return}
+    POST_VIEW={p};document.title=p.title+' — '+gl(SITE.profile.name,true);renderAll();revealCards();
+    if(!POSTC.has(p.id)){try{await loadPostContent(p)}catch(e){POST_VIEW={missing:true};renderAll();return}if(POST_VIEW&&POST_VIEW.p===p){renderAll();revealCards()}}return}
+  revealCards()}
+async function revealCards(){if(REDUCE)return;gsap.from('.pg-head>*,.pa-head>*',{y:24,autoAlpha:0,stagger:.07,duration:.9,ease:'expo.out'});await ensureST();if(!window.ScrollTrigger)return;
+  const els=$$('.pp-card,.pcz');if(!els.length)return;gsap.set(els,{autoAlpha:0,y:40});ScrollTrigger.batch(els,{start:'top 94%',once:true,onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,stagger:.08,duration:.9,ease:'expo.out',overwrite:true})})}
+/* ---------- admin: blog ---------- */
+const BLK_T=()=>({h:tx('Heading','عنوان'),p:tx('Paragraph','فقرة'),img:tx('Image','صورة'),prompt:tx('Prompt / code','برومبت / كود'),video:tx('Video','فيديو'),quote:tx('Quote','اقتباس'),list:tx('List','قائمة'),hr:tx('Divider','فاصل')});
+const BLK_I={h:'H',p:'¶',img:'▣',prompt:'&lt;/&gt;',video:'▶',quote:'❝',list:'☰',hr:'—'};
+function postSyncHTML(){return `<span class="sync post-sync" data-st=""></span>`}
+function blogAdminHTML(){if(DASH.post){const p=(SITE.posts||[]).find(x=>x.id===DASH.post);if(p)return postEditorHTML(p);DASH.post=null}
+  const ps=(SITE.posts||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  return `<div class="adm" data-adm="blog">${admTop(tx('Blog','المدونة'),tx('Write articles, import HTML pages and collect emails and WhatsApp numbers from PDF downloads.','اكتب مقالات أو استورد صفحات HTML، واجمع الإيميلات وأرقام واتساب من تحميلات PDF.'),basePath()+'?blog',t('aView'),I.globe)}
+  <section class="card adm-card"><h3>${tx('Blog page','صفحة المدونة')}</h3><div class="adm-fields">${afL('blog.title',tx('Title','العنوان'))}${afL('blog.desc',tx('Description','الوصف'),1)}</div></section>
+  <section class="card adm-card"><div class="adm-h"><h3>${tx('Articles','المقالات')} <small class="muted">${ps.length||''}</small></h3><div class="adm-btns"><button class="btn-ghost" data-act="blImport">${I.upload}<span>${tx('Import HTML file','استيراد ملف HTML')}</span></button><button class="btn-lime" data-act="blNew">${I.plus}<span>${tx('New article','مقال جديد')}</span></button></div></div>
+  ${ps.length?`<div class="bl-list">${ps.map(p=>`<div class="bl-row" data-pid="${p.id}"><button class="bl-th" data-act="blEdit" style="--cc:${hashC(p.id)}">${p.cover?imgTag(p.cover,'','',300):genArt('',hashC(p.id))}</button>
+    <div class="bl-i"><b dir="auto">${esc(p.title||tx('Untitled','بدون عنوان'))}</b><span><i class="bl-st ${p.published?'on':''}">${p.published?tx('Published','منشور'):tx('Draft','مسودة')}</i>${esc(fmtDay(p.date))} · ${p.kind==='html'?'HTML':tx('Editor','محرر')}${p.pdf?' · PDF':''}</span></div>
+    <div class="bl-a"><button class="btn-ghost" data-act="blEdit">${I.edit||''}<span>${tx('Edit','تعديل')}</span></button><a class="icon-btn" href="${postUrl(p)}" target="_blank" rel="noopener" title="${tx('Open','فتح')}">${I.ne}</a><button class="icon-btn" data-act="blDel" title="${tx('Delete','حذف')}">${I.trash}</button></div></div>`).join('')}</div>`:`<div class="bl-empty"><p class="muted">${tx('No articles yet. Write one, or import a ready HTML page like your prompts page.','لا توجد مقالات بعد. اكتب مقالًا، أو استورد صفحة HTML جاهزة مثل صفحة البرومبتات.')}</p></div>`}</section>
+  <input type="file" accept=".html,.htm,text/html" hidden id="blFile"><input type="file" accept="application/pdf,.pdf" hidden id="blPdf"><input type="file" accept="image/*" hidden id="admFile"></div>`}
+function postEditorHTML(p){const C=POSTC.get(p.id);
+  const fld=(f,label,opt)=>{opt=opt||{};const v=p[f]??'';return `<label class="af ${opt.full?'full':''}"><span>${label}</span>${opt.ta?`<textarea class="afi" data-pf="${f}" dir="auto" rows="${opt.rows||2}">${esc(v)}</textarea>`:`<input class="afi" data-pf="${f}" ${opt.type?`type="${opt.type}"`:''} dir="${opt.ltr?'ltr':'auto'}" value="${esc(v)}" ${opt.ph?`placeholder="${esc(opt.ph)}"`:''}>`}${opt.hint?`<small>${opt.hint}</small>`:''}</label>`};
+  let content;
+  if(!C)content=`<p class="muted">${tx('Loading content…','جارِ تحميل المحتوى…')}</p>`;
+  else if(C.kind==='html')content=`<div class="bl-html"><span class="bl-hic">HTML</span><div><b>${tx('Imported HTML page','صفحة HTML مستوردة')}</b><span>${((C.html||'').length/1048576).toFixed(2)} MB · ${tx('shown exactly as designed','تُعرض كما صممتها تمامًا')}</span></div><button class="btn-ghost" data-act="blReplace">${I.upload}<span>${tx('Replace file','استبدال الملف')}</span></button></div>`;
+  else content=`<div class="blks">${(C.blocks||[]).map((b,i,a)=>blockEdHTML(b,i,a.length)).join('')}</div><div class="blk-add"><span>${tx('Add','إضافة')}</span>${Object.entries(BLK_T()).map(([k,l])=>`<button class="chip-btn" data-act="blkAdd" data-type="${k}"><i>${BLK_I[k]}</i>${l}</button>`).join('')}</div>`;
+  return `<div class="adm" data-adm="post" data-pid="${p.id}"><div class="adm-top"><div><button class="pa-back" data-act="blBack">${dir()==='rtl'?I.chevR:I.chevL}<span>${tx('Articles','المقالات')}</span></button><h2 dir="auto">${esc(p.title||tx('New article','مقال جديد'))}</h2></div>${postSyncHTML()}<a class="btn-ghost" href="${postUrl(p)}" target="_blank" rel="noopener">${I.ne}<span>${tx('Preview','معاينة')}</span></a></div>
+  <section class="card adm-card"><h3>${tx('Details','التفاصيل')}</h3><div class="adm-prof"><button class="we-cover bl-cover" data-act="blUp" data-target="postCover" style="--cc:${hashC(p.id)}">${p.cover?imgTag(p.cover,'','',600):`<span class="we-ph">${I.image||I.upload}</span>`}<small>${I.upload}${tx('Cover','الغلاف')}</small></button>
+    <div class="adm-fields">${fld('title',tx('Title','العنوان'),{full:1})}${fld('excerpt',tx('Short summary','ملخص قصير'),{full:1,ta:1})}${fld('slug',tx('Link name','اسم الرابط'),{ltr:1,hint:esc(basePath()+'?post='+(p.slug||p.id))})}${fld('date',tx('Date','التاريخ'),{type:'date',ltr:1})}${fld('tags',tx('Tags (comma separated)','وسوم (افصل بينها بفاصلة)'))}
+    <div class="af"><span>${tx('Article language','لغة المقال')}</span>${seg('plang',[['ar','عربي'],['en','English']],p.lang==='en'?'en':'ar','seg-sm')}</div></div></div>
+    <div class="bl-tg"><label class="af-row"><span>${tx('Published','منشور على الموقع')}</span><label class="tgl"><input type="checkbox" data-pf="published" ${p.published?'checked':''}><span></span></label></label>
+    <label class="af-row"><span>${tx('Ask for email + WhatsApp before PDF download','طلب الإيميل ورقم واتساب قبل تحميل PDF')}</span><label class="tgl"><input type="checkbox" data-pf="gate" ${p.gate!==false?'checked':''}><span></span></label></label>
+    <div class="af-row"><span>${tx('PDF file','ملف PDF')}<small class="muted"> — ${p.pdf?tx('your uploaded file','الملف المرفوع'):tx('automatic (print to PDF)','تلقائي (حفظ كـ PDF من الطباعة)')}</small></span><span class="adm-btns">${p.pdf?`<button class="btn-ghost" data-act="blPdfDel">${I.trash}<span>${tx('Remove','إزالة')}</span></button>`:''}<button class="btn-ghost" data-act="blPdfUp">${I.upload}<span>${p.pdf?tx('Replace PDF','استبدال PDF'):tx('Upload PDF','رفع PDF')}</span></button></span></div></div></section>
+  <section class="card adm-card"><h3>${tx('Content','المحتوى')}</h3>${content}</section>
+  <section class="card adm-card bl-danger"><button class="btn-ghost" data-act="blDel">${I.trash}<span>${tx('Delete article','حذف المقال')}</span></button></section>
+  <input type="file" accept=".html,.htm,text/html" hidden id="blFile"><input type="file" accept="application/pdf,.pdf" hidden id="blPdf"><input type="file" accept="image/*" hidden id="admFile"></div>`}
+function blockEdHTML(b,i,n){const T=BLK_T();let f='';
+  if(b.type==='h')f=`<input class="afi blk-h" data-bf="v" dir="auto" value="${esc(b.v||'')}" placeholder="${T.h}">`;
+  else if(b.type==='p'||b.type==='quote'||b.type==='list')f=`<textarea class="afi" data-bf="v" dir="auto" rows="${b.type==='p'?4:3}" placeholder="${b.type==='list'?tx('One item per line','كل عنصر في سطر'):tx('**bold** · [link](https://…)','**عريض** · [رابط](https://…)')}">${esc(b.v||'')}</textarea>`;
+  else if(b.type==='prompt')f=`<input class="afi" data-bf="label" dir="auto" value="${esc(b.label||'')}" placeholder="${tx('Label (e.g. Prompt)','عنوان (مثلاً: البرومبت)')}"><textarea class="afi mono" data-bf="v" dir="ltr" rows="5" placeholder="Prompt…">${esc(b.v||'')}</textarea>`;
+  else if(b.type==='img')f=`<button class="we-cover blk-img" data-act="blUp" data-target="blockImg">${b.src?imgTag(b.src,'','',700):`<span class="we-ph">${I.upload}</span>`}<small>${I.upload}${tx('Image','صورة')}</small></button><input class="afi" data-bf="cap" dir="auto" value="${esc(b.cap||'')}" placeholder="${tx('Caption (optional)','تعليق (اختياري)')}">`;
+  else if(b.type==='video')f=`<input class="afi" data-bf="v" dir="ltr" value="${esc(b.v||'')}" placeholder="https://youtu.be/… · https://vimeo.com/…">`;
+  else f=`<hr>`;
+  return `<div class="blk" data-bid="${b.id}"><span class="blk-t"><i>${BLK_I[b.type]}</i>${T[b.type]}</span><div class="blk-f">${f}</div><div class="blk-tools"><button class="icon-btn" data-act="blkMove" data-d="-1" ${i?'':'disabled'} aria-label="up">${I.up}</button><button class="icon-btn" data-act="blkMove" data-d="1" ${i<n-1?'':'disabled'} aria-label="down">${I.down}</button><button class="icon-btn" data-act="blkDel" aria-label="delete">${I.trash}</button></div></div>`}
+function setPostSync(st){$$('.post-sync').forEach(el=>{el.dataset.st=st;el.textContent=st?t('sync_'+st):''})}
+function curPost(){return DASH.post?(SITE.posts||[]).find(x=>x.id===DASH.post):null}
+function calcMins(C){if(!C)return 0;let w=0;if(C.kind==='html')return 0;else(C.blocks||[]).forEach(b=>w+=wordsOf((b.v||'')+' '+(b.cap||'')));return Math.max(1,Math.round(w/200))}
+function schedulePost(){setPostSync('saving');clearTimeout(POST_T);POST_T=setTimeout(savePostNow,1400)}
+async function savePostNow(pp){const p=pp||curPost();if(!p)return;const C=POSTC.get(p.id);if(!C)return;if(POST_BUSY){POST_AGAIN=true;return}POST_BUSY=true;
+  try{const content=C.kind==='html'?C.html:JSON.stringify(C.blocks||[]);const j=await api({action:'savePost',pin:getPin(),id:p.id,file:p.file||'',kind:C.kind,content},2);p.file=j.file;p.kind=C.kind;p.mins=calcMins(C);scheduleSite();setPostSync('saved')}
+  catch(e){setPostSync('err');if(e&&e.code==='bad_pin')toast(t('wrongPin'),'','warn')}
+  finally{POST_BUSY=false;if(POST_AGAIN){POST_AGAIN=false;savePostNow()}}}
+function newPost(kind){const p={id:uid(),slug:'',title:'',excerpt:'',cover:'',lang:S.lang==='en'?'en':'ar',date:dKey(new Date()),tags:'',kind:kind||'blocks',file:'',pdf:'',gate:true,published:false,mins:0};(SITE.posts=SITE.posts||[]).unshift(p);return p}
+async function openPostEd(id){DASH.post=id;rerenderAdm();scrollTo(0,0);const p=curPost();if(p&&!POSTC.has(p.id)){if(!p.file){POSTC.set(p.id,{kind:p.kind||'blocks',blocks:[],html:''});rerenderAdm();return}
+  try{await loadPostContent(p)}catch(e){POSTC.set(p.id,{kind:p.kind||'blocks',blocks:[],html:''});toast(t('netErr'),'','warn')}if(DASH.post===id)rerenderAdm()}}
+async function importHtml(file,mode){let txt;try{txt=await file.text()}catch(e){return toast(tx('Could not read the file','تعذّرت قراءة الملف'),'','warn')}
+  if(txt.length>45e6)return toast(tx('File is too big (max 45 MB)','الملف كبير جدًا (الحد 45 ميجا)'),'','warn');
+  const d=new DOMParser().parseFromString(txt,'text/html');let p=mode==='replace'?curPost():null;const fresh=!p;
+  if(!p){p=newPost('html');const h1=d.querySelector('h1');p.title=((d.title||'').trim()||(h1?h1.textContent.trim():'')||file.name.replace(/\.html?$/i,'')).slice(0,160);
+    const para=[...d.querySelectorAll('p')].map(x=>x.textContent.trim().replace(/\s+/g,' ')).find(x=>x.length>40);p.excerpt=(para||'').slice(0,240);
+    const lg=(d.documentElement.getAttribute('lang')||'').slice(0,2);p.lang=lg==='en'?'en':lg==='ar'?'ar':(isArText(d.body?d.body.textContent.slice(0,2000):'')?'ar':'en');p.slug=slugify(p.title)||p.id}
+  POSTC.set(p.id,{kind:'html',html:txt});p.kind='html';p.mins=calcMins(POSTC.get(p.id));DASH.post=p.id;rerenderAdm();scrollTo(0,0);toast(tx('Uploading the article…','جارِ رفع المقال…'),'');
+  await savePostNow(p);
+  if(fresh){const im=[...d.querySelectorAll('img')].map(x=>x.getAttribute('src')||'').find(s=>/^data:image\//.test(s)||/^https?:\/\//.test(s));
+    if(im&&/^data:image\//.test(im)){try{const f=new File([dataToBlob(im)],'cover.jpg',{type:im.slice(5,im.indexOf(';'))});const small=await readImage(f,1400);p.cover=await apiUploadPublic(dataToBlob(small),'cover.jpg');scheduleSite();if(DASH.post===p.id)rerenderAdm()}catch(e){}}
+    else if(im){p.cover=im;scheduleSite();rerenderAdm()}}}
+/* ---------- admin: courses ---------- */
+function newCourse(){return{id:uid(),title:L('',''),desc:L('',''),about:L('',''),level:L('',''),duration:L('',''),lessons:'',price:'',status:'open',link:'',video:'',cover:'',curriculum:L('',''),published:true}}
+function coursesAdminHTML(){const cs=SITE.courses||[];
+  return `<div class="adm" data-adm="courses">${admTop(tx('Courses','الكورسات'),tx('Show your courses. Visitors can enroll through your link or leave their email and WhatsApp.','اعرض كورساتك. الزائر يسجّل من رابطك أو يترك إيميله ورقم واتساب.'),basePath()+'?courses',t('aView'),I.globe)}
+  <section class="card adm-card"><h3>${tx('Courses page','صفحة الكورسات')}</h3><div class="adm-fields">${afL('coursesPage.title',tx('Title','العنوان'))}${afL('coursesPage.desc',tx('Description','الوصف'),1)}</div></section>
+  <section class="card adm-card"><div class="adm-h"><h3>${tx('Courses','الكورسات')}</h3><button class="btn-lime" data-act="coAdd">${I.plus}<span>${tx('Add course','إضافة كورس')}</span></button></div>
+  <div class="adm-works">${cs.length?cs.map((c,i)=>courseEdHTML(c,i,cs.length)).join(''):`<p class="muted">${tx('No courses yet.','لا توجد كورسات بعد.')}</p>`}</div></section><input type="file" accept="image/*" hidden id="admFile"></div>`}
+function courseEdHTML(c,i,n){const v=vidInfo(c.video),cv=c.cover||(v&&v.thumb)||'';
+  const l=(f,ph,ta,rows)=>{const val=c[f];const other=(isL(val)&&val[otherLang()])||'';return ta?`<textarea class="afi" data-cf="${f}" data-l dir="auto" rows="${rows||2}" placeholder="${esc(other||ph)}">${esc(gl(val,false))}</textarea>`:`<input class="afi" data-cf="${f}" data-l dir="auto" placeholder="${esc(other||ph)}" value="${esc(gl(val,false))}">`};
+  const r=(f,ph,ltr)=>`<input class="afi" data-cf="${f}" dir="${ltr?'ltr':'auto'}" placeholder="${esc(ph)}" value="${esc(c[f]||'')}">`;
+  return `<div class="we ${c.published===false?'hid':''}" data-cid="${c.id}" style="--cc:${hashC(c.id)}"><button class="we-cover" data-act="blUp" data-target="courseCover">${cv?imgTag(cv,'','',600):`<span class="we-ph">${I.play}</span>`}<small>${I.upload}${tx('Cover','الغلاف')}</small></button>
+  <div class="we-f"><label class="af"><span>${tx('Title','العنوان')}</span>${l('title',tx('Course name','اسم الكورس'))}</label><label class="af"><span>${tx('Short description','وصف قصير')}</span>${l('desc','',1)}</label>
+  <div class="we-r3"><label class="af"><span>${tx('Level','المستوى')}</span>${l('level',tx('Beginner','مبتدئ'))}</label><label class="af"><span>${tx('Duration','المدة')}</span>${l('duration',tx('6 hours','٦ ساعات'))}</label><label class="af"><span>${tx('Lessons','عدد الدروس')}</span>${r('lessons','12',1)}</label></div>
+  <div class="we-r3"><label class="af"><span>${tx('Price','السعر')}</span>${r('price',tx('1,500 EGP · Free','1500 جنيه · مجاني'))}</label><div class="af"><span>${tx('Status','الحالة')}</span>${seg('cost_'+c.id,[['open',tx('Open','متاح')],['soon',tx('Soon','قريبًا')]],c.status==='soon'?'soon':'open','seg-sm')}</div><label class="af"><span>${tx('Enroll link','رابط التسجيل')}</span>${r('link','https://…',1)}</label></div>
+  <label class="af"><span>${tx('Promo video (YouTube / Vimeo)','فيديو تعريفي (يوتيوب / فيميو)')}</span>${r('video','https://youtu.be/…',1)}</label>
+  <label class="af"><span>${tx('About the course','عن الكورس')}</span>${l('about','',1,3)}</label>
+  <label class="af"><span>${tx('Curriculum — one lesson per line, start a line with # for a section title','المحتوى — كل درس في سطر، وابدأ السطر بـ # لعنوان قسم')}</span>${l('curriculum','# Module 1\nLesson…',1,5)}</label></div>
+  <div class="we-tools"><button class="icon-btn" data-act="coHide" title="${tx('Show / hide','إظهار / إخفاء')}">${c.published===false?I.eyeOff||I.eye:I.eye}</button><button class="icon-btn" data-act="coMove" data-d="-1" ${i?'':'disabled'}>${I.up}</button><button class="icon-btn" data-act="coMove" data-d="1" ${i<n-1?'':'disabled'}>${I.down}</button><button class="icon-btn" data-act="coDel" title="${t('aDelConfirm')}">${I.trash}</button></div></div>`}
+/* ---------- admin: leads ---------- */
+function leadsAdminHTML(){return `<div class="adm" data-adm="leads">${admTop(tx('Leads','العملاء المحتملون'),tx('Everyone who downloaded an article or registered for a course. Saved live in your Google Sheet (tab “leads”).','كل من حمّل مقالًا أو سجّل في كورس. تُحفظ مباشرة في Google Sheet (تبويب «leads»).'),LEADS.sheet||'#',tx('Open Google Sheet','فتح Google Sheet'),I.ne)}
+  <section class="card adm-card"><div class="adm-h"><h3>${tx('Leads','القائمة')} <small class="muted">${LEADS.list?LEADS.list.length:''}</small></h3><div class="adm-btns"><button class="icon-btn" data-act="leadsReload" title="${tx('Refresh','تحديث')}">${I.refresh}</button><button class="btn-ghost" data-act="leadsCsv" ${LEADS.list&&LEADS.list.length?'':'disabled'}>${I.download}<span>${tx('Download Excel (CSV)','تحميل Excel (CSV)')}</span></button></div></div>
+  <div id="ldList">${leadsListHTML()}</div></section></div>`}
+function leadsListHTML(){if(LEADS.loading&&!LEADS.list)return `<p class="muted">${tx('Loading…','جارِ التحميل…')}</p>`;if(LEADS.err&&!LEADS.list)return `<p class="muted">${LEADS.err==='bad_action'?tx('Update the server code (Code.gs) first.','حدّث كود السيرفر (Code.gs) أولًا.'):t('netErr')}</p>`;
+  const L=LEADS.list||[];if(!L.length)return `<p class="muted">${tx('No leads yet.','لا يوجد أحد بعد.')}</p>`;
+  return `<div class="ld-wrap"><table class="ld"><thead><tr><th>${tx('Date','التاريخ')}</th><th>${tx('Name','الاسم')}</th><th>${tx('Email','الإيميل')}</th><th>WhatsApp</th><th>${tx('From','المصدر')}</th></tr></thead><tbody>${L.map(r=>{const d=String(r.phone||'').replace(/\D/g,'');return `<tr><td dir="ltr">${esc(r.date?new Date(r.date).toLocaleString(LOC(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'')}</td><td dir="auto">${esc(r.name||'')}</td><td dir="ltr"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></td><td dir="ltr">${d?`<a href="https://wa.me/${d}" target="_blank" rel="noopener">${esc(r.phone)}</a>`:''}</td><td dir="auto"><span class="ld-k ${r.type==='course'?'c':''}">${r.type==='course'?tx('Course','كورس'):tx('Article','مقال')}</span>${esc(r.item||'')}</td></tr>`}).join('')}</tbody></table></div>`}
+async function loadLeads(){LEADS.loading=true;LEADS.err='';try{const j=await api({action:'leads',pin:getPin()},2);LEADS.list=j.leads||[];LEADS.sheet=j.sheet||''}catch(e){LEADS.err=(e&&e.code)||'net'}LEADS.loading=false;if(VIEW==='dash'&&DASH.tab==='leads')rerenderAdm()}
+function leadsCsv(){const L=LEADS.list||[];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[['Date','Name','Email','WhatsApp','Type','Item']].concat(L.map(r=>[r.date?new Date(r.date).toISOString().slice(0,16).replace('T',' '):'',r.name,r.email,r.phone,r.type,r.item]));
+  const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='leads-'+dKey(new Date())+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)}
+/* ---------- admin files ---------- */
+async function blogFiles(files){const U=ADM_UP;ADM_UP=null;const f=files[0];if(!f)return;toast(t('aUploading'),'');
+  try{const d=await readImage(f,1800);const ref=await apiUploadPublic(dataToBlob(d),f.name);
+    if(U.target==='postCover'){const p=curPost();if(p){p.cover=ref;scheduleSite()}}
+    else if(U.target==='blockImg'){const p=curPost(),C=p&&POSTC.get(p.id);const b=C&&(C.blocks||[]).find(x=>x.id===U.bid);if(b){b.src=ref;schedulePost()}}
+    else if(U.target==='courseCover'){const c=(SITE.courses||[]).find(x=>x.id===U.cid);if(c){c.cover=ref;scheduleSite()}}
+    rerenderAdm()}catch(e){toast(t('aUploadFail'),f.name,'warn')}}
+async function uploadPdf(file){const p=curPost();if(!p||!file)return;if(file.size>40e6)return toast(tx('PDF is too big (max 40 MB)','الملف كبير جدًا (الحد 40 ميجا)'),'','warn');toast(t('aUploading'),file.name);
+  try{const data=await blobToB64(file);const j=await api({action:'upload',pin:getPin(),name:file.name,mime:'application/pdf',data},1);p.pdf=j.id;scheduleSite();rerenderAdm();toast(tx('PDF uploaded','تم رفع الملف'),'')}catch(e){toast(t('aUploadFail'),file.name,'warn')}}
+/* ---------- handlers ---------- */
+function blogInput(el){
+  if(el.dataset.pf){const p=curPost();if(!p)return true;const f=el.dataset.pf;
+    if(f==='published'||f==='gate')p[f]=el.checked;else if(f==='slug'){p.slug=slugify(el.value)}else p[f]=el.value;
+    if(f==='title'){if(!p.slugTouched&&!p.file)p.slug=slugify(el.value)||p.id;if(!p.langTouched&&el.value.trim()){p.lang=isArText(el.value)?'ar':'en';const sg=$('.seg[data-seg=plang]');if(sg){$$('button',sg).forEach(b=>{const on=b.dataset.v===p.lang;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});positionSeg(sg,true)}}const h=$('.adm-top h2');if(h)h.textContent=el.value||tx('New article','مقال جديد')}
+    if(f==='slug')p.slugTouched=true;scheduleSite();return true}
+  if(el.dataset.bf){const p=curPost(),C=p&&POSTC.get(p.id);const b=C&&(C.blocks||[]).find(x=>x.id===el.closest('[data-bid]').dataset.bid);if(b){b[el.dataset.bf]=el.value;schedulePost()}return true}
+  if(el.dataset.cf){const c=(SITE.courses||[]).find(x=>x.id===el.closest('[data-cid]').dataset.cid);if(!c)return true;const f=el.dataset.cf;if(el.hasAttribute('data-l'))setL(c,f,el.value);else c[f]=el.value.trim();scheduleSite();return true}
+  return false}
+function blogSeg(name,v){
+  if(name==='ptag'){$$('#ppGrid .pp-card').forEach(c=>{const on=v==='all'||String(c.dataset.tag||'').split(',').map(x=>x.trim()).includes(v);c.style.display=on?'':'none'});if(window.ScrollTrigger)ScrollTrigger.refresh();return true}
+  if(name==='plang'){const p=curPost();if(p){p.lang=v;p.langTouched=true;scheduleSite()}return true}
+  if(name.startsWith('cost_')){const c=(SITE.courses||[]).find(x=>x.id===name.slice(5));if(c){c.status=v;scheduleSite()}return true}
+  return false}
+function blogAct(a,e){const act=a.dataset.act;const pidEl=a.closest&&a.closest('[data-pid]');const cidEl=a.closest&&a.closest('[data-cid]');const C0=cidEl?(SITE.courses||[]).find(x=>x.id===cidEl.dataset.cid):null;
+  switch(act){
+  case 'pnMenu':{const n=$('.pn');n&&n.classList.toggle('open');return true}
+  case 'postPdf':postPdf();return true;
+  case 'postShare':{const u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(()=>{})}else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast(t('copied'),u)).catch(()=>{});return true}
+  case 'copyPrompt':{const pre=a.closest('.pa-prompt').querySelector('pre');(navigator.clipboard?navigator.clipboard.writeText(pre.textContent):Promise.reject()).then(()=>{const s=a.querySelector('span');const o=s.textContent;s.textContent=tx('Copied','تم النسخ');a.classList.add('ok');setTimeout(()=>{s.textContent=o;a.classList.remove('ok')},1600)}).catch(()=>{});return true}
+  case 'openCourse':e.preventDefault();openCourse(a.dataset.id,a);return true;
+  case 'courseLead':{const c=(SITE.courses||[]).find(x=>x.id===a.dataset.id);if(!c)return true;const tt=gl(c.title,true);if(getLead()&&!e.shiftKey){logLead('course',tt,c.id);toast(tx('Thanks! You are on the list.','شكرًا! تم تسجيلك.'),tt);return true}openLead({type:'course',title:tt,id:c.id});return true}
+  case 'lmClose':closeLead();return true;
+  /* admin: blog */
+  case 'blNew':{const p=newPost('blocks');POSTC.set(p.id,{kind:'blocks',blocks:[{id:uid(),type:'p',v:''}]});scheduleSite();openPostEd(p.id).then(()=>{const i=$('[data-pf=title]');i&&i.focus()});return true}
+  case 'blImport':BL_FILE_MODE='new';{const f=$('#blFile');f&&f.click()}return true;
+  case 'blReplace':BL_FILE_MODE='replace';{const f=$('#blFile');f&&f.click()}return true;
+  case 'blEdit':openPostEd(pidEl.dataset.pid);return true;
+  case 'blBack':DASH.post=null;rerenderAdm();scrollTo(0,0);return true;
+  case 'blDel':{const id=pidEl?pidEl.dataset.pid:DASH.post;if(!a.classList.contains('arm')){a.classList.add('arm');a.title=t('aDelConfirm');const s=a.querySelector('span');if(s){a.dataset.o=s.textContent;s.textContent=t('aDelConfirm')}setTimeout(()=>{if(a.isConnected){a.classList.remove('arm');if(s)s.textContent=a.dataset.o}},3000);return true}
+    SITE.posts=(SITE.posts||[]).filter(x=>x.id!==id);POSTC.delete(id);DASH.post=null;scheduleSite();rerenderAdm();return true}
+  case 'blUp':ADM_UP={ext:1,target:a.dataset.target,bid:a.closest('[data-bid]')?a.closest('[data-bid]').dataset.bid:null,cid:cidEl?cidEl.dataset.cid:null};{const fi=$('#admFile');if(fi){fi.multiple=false;fi.click()}}return true;
+  case 'blPdfUp':{const f=$('#blPdf');f&&f.click()}return true;
+  case 'blPdfDel':{const p=curPost();if(p){p.pdf='';scheduleSite();rerenderAdm()}return true}
+  case 'blkAdd':{const p=curPost(),C=p&&POSTC.get(p.id);if(!C)return true;const b={id:uid(),type:a.dataset.type,v:''};C.blocks=C.blocks||[];C.blocks.push(b);schedulePost();rerenderAdm();const n=$(`[data-bid="${b.id}"]`);if(n){n.scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'});const i=$('.afi',n);i&&i.focus({preventScroll:true});if(!REDUCE)gsap.from(n,{y:-10,autoAlpha:0,duration:.4})}return true}
+  case 'blkMove':{const p=curPost(),C=p&&POSTC.get(p.id);const id=a.closest('[data-bid]').dataset.bid;const i=C.blocks.findIndex(x=>x.id===id),j=i+(+a.dataset.d);if(j>=0&&j<C.blocks.length){const [b]=C.blocks.splice(i,1);C.blocks.splice(j,0,b);schedulePost();rerenderAdm()}return true}
+  case 'blkDel':{const p=curPost(),C=p&&POSTC.get(p.id);const id=a.closest('[data-bid]').dataset.bid;C.blocks=C.blocks.filter(x=>x.id!==id);schedulePost();rerenderAdm();return true}
+  /* admin: courses */
+  case 'coAdd':{const c=newCourse();(SITE.courses=SITE.courses||[]).unshift(c);scheduleSite();rerenderAdm();const n=$(`[data-cid="${c.id}"]`);if(n){n.scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'});const f=$('input[data-cf=title]',n);f&&f.focus({preventScroll:true})}return true}
+  case 'coHide':if(C0){C0.published=C0.published===false;scheduleSite();rerenderAdm()}return true;
+  case 'coMove':if(C0){const L0=SITE.courses,i=L0.indexOf(C0),j=i+(+a.dataset.d);if(j>=0&&j<L0.length){L0.splice(i,1);L0.splice(j,0,C0);scheduleSite();rerenderAdm()}}return true;
+  case 'coDel':if(C0){if(!a.classList.contains('arm')){a.classList.add('arm');setTimeout(()=>a.isConnected&&a.classList.remove('arm'),3000);return true}SITE.courses=SITE.courses.filter(x=>x!==C0);scheduleSite();rerenderAdm()}return true;
+  /* admin: leads */
+  case 'leadsReload':loadLeads();return true;
+  case 'leadsCsv':leadsCsv();return true;
+  }return false}
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='lmF'){e.preventDefault();submitLead(e.target)}});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='blFile'&&el.files&&el.files[0]){const f=el.files[0];el.value='';importHtml(f,BL_FILE_MODE)}else if(el.id==='blPdf'&&el.files&&el.files[0]){const f=el.files[0];el.value='';uploadPdf(f)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#lm')&&$('#lm').style.display==='grid')closeLead();if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('pcz')){e.preventDefault();openCourse(e.target.dataset.id,e.target)}});
+
+function dashHTML(){if(!admin)return docsDashHTML();const tabs=`<div class="dtabs">${seg('dtab',[['docs',t('aTabDocs')],['site',t('aTabSite')],['blog',tx('Blog','المدونة')],['courses',tx('Courses','الكورسات')],['book',t('aTabBook')],['leads',tx('Leads','العملاء')]],DASH.tab||'docs')}</div>`;
+  return tabs+(DASH.tab==='site'?siteAdminHTML():DASH.tab==='book'?bookAdminHTML():DASH.tab==='blog'?blogAdminHTML():DASH.tab==='courses'?coursesAdminHTML():DASH.tab==='leads'?leadsAdminHTML():docsDashHTML())}
 /* ---------- access ---------- */
 function refreshBar(anim){
   const old=$('.bar-wrap');if(!old)return;
@@ -3191,7 +3652,7 @@ function checkPin(){
     const box=$('.pins',login);box.style.opacity='.5';
     api({action:'auth',pin:v}).then(()=>{box.style.opacity='';try{sessionStorage.setItem('qt-pin',v);sessionStorage.setItem('qt-admin','1')}catch(e){}admin=true;mode='edit';
       gsap.to('.lock',{scale:1.15,duration:.2,yoyo:true,repeat:1});
-      setTimeout(()=>{closeLogin();if(VIEW==='dash')loadDash();else if(pubView()){VIEW='dash';try{history.replaceState(null,'',basePath())}catch(_){}applyTheme();loadDash();if(DASH.tab!=='docs'){loadSite();if(DASH.tab==='book')loadBookings()}}else swapAll(true);toast(t('signedIn'),'')},280)})
+      setTimeout(()=>{closeLogin();if(VIEW==='dash')loadDash();else if(pubView()){VIEW='dash';try{history.replaceState(null,'',basePath())}catch(_){}applyTheme();loadDash();if(DASH.tab!=='docs'){loadSite();if(DASH.tab==='book')loadBookings();if(DASH.tab==='leads')loadLeads()}}else swapAll(true);toast(t('signedIn'),'')},280)})
     .catch(e=>{box.style.opacity='';box.classList.add('bad');$('.login-err',login).textContent=e.code==='bad_pin'?t('wrongPin'):t('netErr');
       gsap.fromTo(box,{x:-12},{x:0,duration:.6,ease:'elastic.out(1,.25)',onComplete:()=>{box.classList.remove('bad');pins.forEach(p=>p.value='');pins[0].focus()}})});
     return;
@@ -3215,12 +3676,12 @@ login.addEventListener('click',e=>{if(e.target===login)closeLogin()});
 function hashCheck(){if(location.hash==='#admin'&&!admin)openLogin()}
 addEventListener('hashchange',hashCheck);
 
-if(API_MODE&&!DOC_ID){VIEW=QS.has('book')?'book':(admin&&!QS.has('site'))?'dash':'home'}
+if(API_MODE&&!DOC_ID){VIEW=QS.has('book')?'book':QS.has('post')?'post':QS.has('blog')?'blog':QS.has('courses')?'courses':(admin&&!QS.has('site'))?'dash':'home'}
 applyPubLang();applyTheme();
 applyFont();
 (()=>{const c=lsGet('qt-fx');if(c&&c.rates){LIVE=c.rates;LIVE_AT=c.at||0}})();
 if(!pubView()){renderAll();loadLive()}
-if(API_MODE){if(VIEW==='dash'){loadDash();if(DASH.tab!=='docs'){loadSite();if(DASH.tab==='book')loadBookings()}}else if(pubView())loadSite();else{loadDoc();startPoll()}}else intro();
+if(API_MODE){if(VIEW==='dash'){loadDash();if(DASH.tab!=='docs'){loadSite();if(DASH.tab==='book')loadBookings();if(DASH.tab==='leads')loadLeads()}}else if(pubView())loadSite();else{loadDoc();startPoll()}}else intro();
 hashCheck();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{$$('.seg').forEach(s=>positionSeg(s,false));$$('textarea.auto').forEach(autosize)});
 resolveAccess();
