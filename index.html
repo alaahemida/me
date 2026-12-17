@@ -1415,6 +1415,39 @@ body.pub .ph-hero{display:block;place-items:normal;min-height:0;padding:96px 12p
 .we-gold .ph-rib{width:11px;height:18px}.we-gold{opacity:.45}.we-gold.on{opacity:1}
 @media (max-width:999px){body.pub .ph-hero{padding:88px 8px 10px}.fl-prompt .ph-title{font-size:40px}.fl-prompt[dir="rtl"] .ph-title{font-size:38px}.fl-ptxt{font-size:14px}.fl-h .ph-chips{display:none}.fl-soc{grid-template-columns:repeat(3,1fr)}.fl-days{grid-template-columns:repeat(3,1fr)}.fl-days span:nth-child(n+4){display:none}}
 
+/* ===== card customization ===== */
+.fl-n:not(.fl-avatar){border-radius:var(--flr,18px)}
+.fl-n .fl-media,.fl-n .fl-txt,.fl-n .fl-prompt,.fl-n .fl-s,.fl-n .fl-days span,.fl-n .fl-cta,.fl-n .fl-bub{border-radius:max(4px,calc(var(--flr,18px) * .65))}
+.fl-st-glass .fl-n:not(.fl-award){background:color-mix(in srgb,#14171D 55%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-color:rgba(255,255,255,.16)}
+:root[data-theme="light"] .fl-st-glass .fl-n:not(.fl-award){background:rgba(255,255,255,.55)}
+.fl-st-outline .fl-n:not(.fl-award){background:transparent;box-shadow:none;border:1.5px solid rgba(255,255,255,.28)}
+:root[data-theme="light"] .fl-st-outline .fl-n:not(.fl-award){border-color:rgba(0,0,0,.25)}
+.fl-st-outline .fl-txt,.fl-st-outline .fl-prompt{background:transparent}
+.fl-call p{margin:-4px 0 0;font-size:12px;line-height:1.55;opacity:.7}
+.fl-mt{padding:0 12px 4px;font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-pp{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#EEF0F4;color:#0A0B0E;flex:none}
+.fl-pp svg{width:10px;height:10px}.fl-play.real .fl-pp{cursor:pointer}.fl-play.real .fl-pp:hover{background:#FFB020}
+.fl-pp.ld{opacity:.5;animation:pulse 1s infinite}
+.fl-wave.idle i{animation-play-state:paused}
+.fl-play.real em b{animation:none;width:0;transition:width .25s linear}
+/* admin */
+.fa-glob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.fa-glob input[type=range],.fa-c input[type=range]{width:100%;accent-color:#AEDF22}
+.fa-v{font-weight:600;color:var(--ink);margin-inline-start:4px}
+.fa-cards{display:flex;flex-direction:column;gap:8px}
+.fa-c{border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.fa-c summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none}
+.fa-c summary::-webkit-details-marker{display:none}
+.fa-c summary b{flex:1;font-size:14px}
+.fa-c summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-inline-start:6px;transition:transform .2s}
+.fa-c[open] summary::after{transform:rotate(-135deg)}
+.fa-c>.adm-grid{padding:4px 14px 16px}
+.fa-dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.fa-up{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fa-th{width:54px;height:40px;border-radius:8px;overflow:hidden;background:var(--panel-2)}.fa-th img{width:100%;height:100%;object-fit:cover}
+.fa-file{padding:6px 10px;border-radius:8px;background:var(--panel-2);font-size:13px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:720px){.fa-glob{grid-template-columns:1fr}}
+
 /* toasts */
 #toasts{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:0 18px 40px -16px rgba(16,24,40,.35)}
@@ -3162,6 +3195,7 @@ function migrateSite(x){const d=defaultSite();if(!x||typeof x!=='object')return 
   const o=Object.assign({},d,x);o.profile=Object.assign({},d.profile,x.profile||{});['name','role','badge','headline','intro'].forEach(k=>o.profile[k]=toL(o.profile[k]));
   o.contact=Object.assign({},d.contact,x.contact||{});
   o.booking=Object.assign({},d.booking,x.booking||{});o.booking.title=toL(o.booking.title);o.booking.desc=toL(o.booking.desc);if(!o.booking.week||typeof o.booking.week!=='object')o.booking.week=d.booking.week;if(!Array.isArray(o.booking.blocked))o.booking.blocked=[];
+  o.flow=Object.assign({style:'dark',radius:18,scale:100,cards:{}},x.flow||{});if(!o.flow.cards||typeof o.flow.cards!=='object')o.flow.cards={};
   o.award=Object.assign({},d.award,x.award||{});o.award.place=toL(o.award.place);
   o.blog=Object.assign({},d.blog,x.blog||{});o.blog.title=toL(o.blog.title);o.blog.desc=toL(o.blog.desc);o.posts=Array.isArray(x.posts)?x.posts:[];
   o.coursesPage=Object.assign({},d.coursesPage,x.coursesPage||{});o.coursesPage.title=toL(o.coursesPage.title);o.coursesPage.desc=toL(o.coursesPage.desc);o.courses=Array.isArray(x.courses)?x.courses:[];o.courses.forEach(c=>{['title','desc','about','level','duration','curriculum'].forEach(k=>c[k]=toL(c[k]))});
@@ -3439,6 +3473,7 @@ function siteAdminHTML(){const P=SITE.profile;
   <section class="card adm-card"><h3>${t('aContact')}</h3><div class="adm-grid">${afR('contact.whatsapp',t('c_whatsapp'),'+20…','tel')}${afR('contact.email',t('c_email'),'you@email.com','email')}${['linkedin','instagram','behance','youtube','vimeo','tiktok','x'].map(k=>afR('contact.'+k,t('c_'+k),'https://')).join('')}</div></section>
   <section class="card adm-card"><div class="adm-h"><h3>${tx('Award','الجائزة')}</h3><label class="tgl"><input type="checkbox" data-awshow ${SITE.award.show!==false?'checked':''}><span></span></label></div><div class="adm-prof"><button class="we-cover bl-cover" data-act="admUp" data-target="awardImg">${SITE.award.image&&SITE.award.image!==AW_DEF?imgTag(SITE.award.image,'','',600):`<img src="${AW_DEF}" alt="">`}<small>${I.upload}${tx('Image','الصورة')}</small></button>
     <div class="adm-fields">${afL('award.place',tx('Place','المركز'))}${afR('award.org',tx('Competition','المسابقة'),'DA 2026')}${afR('award.category',tx('Category','الفئة'),'AI-Assisted Design · Professionals')}${afR('award.project',tx('Project name','اسم المشروع'),'MiMs - Ai Short Film')}${afR('award.by',tx('By','بواسطة'),'Alaa Hemida')}${afR('award.link',tx('Project link','رابط المشروع'),'https://…')}${afR('award.cert',tx('Certificate link','رابط شهادة الفوز'),'https://…')}</div></div></section>
+  ${flowAdminHTML()}
   <section class="card adm-card"><h3>${t('aReel')}</h3>${afR('reel',t('aReelUrl'),'https://youtu.be/…')}</section>
   <section class="card adm-card"><div class="adm-h"><h3>${t('aWorks')} <small class="muted">${tx('★ = featured on top · link = opens on Behance','★ = مشروع مميز يظهر في الأعلى · الرابط = يفتح في Behance')}</small></h3><button class="btn-lime" data-act="admAddW">${I.plus}<span>${t('aAddWork')}</span></button></div>
     <div class="adm-works">${SITE.works.length?SITE.works.map((w,i)=>workEd(w,i,SITE.works.length)).join(''):`<p class="muted">${t('aEmptyWorks')}</p>`}</div></section>
@@ -3472,6 +3507,7 @@ let ADM_UP=null;
 function rerenderAdm(){const y=scrollY;renderAll();scrollTo(0,y)}
 function admInput(el){
   if(blogInput(el))return true;
+  if(flowInput(el))return true;
   if(el.dataset.sp){const p=el.dataset.sp;if(el.hasAttribute('data-l')){const o=p.split('.');const last=o.pop();const par=o.reduce((a,k)=>a[k],SITE);setL(par,last,el.value)}else spSet(p,el.value.trim());scheduleSite();return true}
   if(el.dataset.wf){const w=SITE.works.find(x=>x.id===el.closest('[data-wid]').dataset.wid);if(!w)return true;const f=el.dataset.wf;if(el.hasAttribute('data-l'))setL(w,f,el.value);else w[f]=el.value.trim();
     if(f==='cat'){el.closest('.we').style.setProperty('--cc',WCAT_C[w.cat])}if(f==='video'){const v=vidInfo(w.video),s=el.parentElement.querySelector('.we-vd');if(s)s.textContent=w.video?(v?(v.kind==='file'?'':t('aDetected',v.kind)):t('aBadVideo')):''}scheduleSite();return true}
@@ -3488,6 +3524,11 @@ async function admFiles(files){if(!ADM_UP||!files.length)return;if(ADM_UP.ext)re
 function pubAct(a,e){if(blogAct(a,e))return true;const act=a.dataset.act;const wid=a.closest&&a.closest('[data-wid]')?a.closest('[data-wid]').dataset.wid:null;const W=wid?SITE.works.find(x=>x.id===wid):null;
   switch(act){
   case 'theme':toggleTheme(a);return true;
+  case 'flPlay':e.preventDefault();flPlay(a);return true;
+  case 'flVideo':e.preventDefault();flVideo();return true;
+  case 'flUp':{FL_UP={id:a.dataset.id,k:a.dataset.k,kind:a.dataset.kind};const fi=$('#flFile');if(fi){fi.accept=a.dataset.kind==='audio'?'audio/*,.mp3,.m4a,.wav':'image/*';fi.click()}return true}
+  case 'flClr':{const c=flCard(a.dataset.id);delete c[a.dataset.k];if(a.dataset.k==='music')delete c.musicName;scheduleSite();rerenderAdm();const det=$(`.fa-c[data-fid="${a.dataset.id}"]`);if(det)det.open=true;return true}
+  case 'flResetAll':toast(tx('Layout reset on the home page','تمت إعادة الترتيب في الصفحة الرئيسية'),'');return true;
   case 'flFocus':e.preventDefault();flFocus(a.dataset.n);return true;
   case 'flReset':flLayout(true);if(!REDUCE)gsap.from('.fl-n',{scale:.92,duration:.5,ease:'back.out(2)',stagger:.03});return true;
   case 'awShare':{const u=SITE.award.link||location.href;const ti=SITE.award.project+' — '+gl(SITE.award.place,true);if(navigator.share)navigator.share({title:ti,url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast(t('copied'),u)).catch(()=>{});return true}
@@ -3520,6 +3561,7 @@ function pubSeg(name,v){
   if(name==='lang'&&pubView()){S.lang=v;lsSet('qt-lang',v);const y=scrollY;renderAll();viewInit();scrollTo(0,y);return true}
   if(name==='wcat'){filterWorks(v);return true}
   if(name==='dtab'){DASH.tab=v;DASH.post=null;if(v==='leads')loadLeads();try{sessionStorage.setItem('qt-dtab',v)}catch(e){}if(v!=='docs'&&!SITE_SYNC)loadSite();if(v==='book')loadBookings();renderAll();if(!REDUCE)gsap.from('.adm,.dash-h,.dash-tools,.dash-grid',{y:16,autoAlpha:0,duration:.5,ease:'expo.out',stagger:.05});return true}
+  if(name==='flstyle'){SITE.flow=SITE.flow||{};SITE.flow.style=v;scheduleSite();return true}
   if(name==='sdlang'){SITE.lang=v;scheduleSite();return true}
   if(name==='bdur'){SITE.booking.duration=+v;scheduleSite();return true}
   if(name==='bbuf'){SITE.booking.buffer=+v;scheduleSite();return true}
@@ -3533,6 +3575,10 @@ document.addEventListener('change',e=>{if(e.target.id==='admFile'){const f=[...e
 const FL={scale:1,mobile:null,drag:null,typeT:null,rs:0};
 const FLC={lime:'#B6F24A',pink:'#FF4D8D',violet:'#8B6CFF',cyan:'#22D3EE',amber:'#FFB020',gold:'#D9C483',green:'#25D366',blue:'#4C93FF'};
 const FL_COL={prompt:FLC.lime,brief:FLC.lime,award:FLC.gold,social:FLC.blue,image:FLC.pink,audio:FLC.amber,video:FLC.violet,call:FLC.cyan,wa:FLC.green};
+const FLCARD=id=>((SITE.flow||{}).cards||{})[id]||{};
+const flT=(id,k,def)=>{const v=FLCARD(id)[k];const g=v==null?'':(typeof v==='object'?gl(v,true):String(v));return g||def};
+const FL_NAMES=()=>({prompt:tx('Prompt','البرومبت'),avatar:tx('My photo','صورتي'),brief:tx('Brief · Idea','الفكرة · البريف'),award:tx('Award','الجائزة'),social:tx('Social','حساباتي'),video:tx('AI Video','فيديو AI'),call:tx('Free call','مكالمة مجانية'),wa:'WhatsApp',image:tx('Image','صورة'),audio:tx('Voice · Audio','الصوت')});
+const FLA={el:null,id:null};
 function flowDefs(){return FL.mobile?{W:400,n:{
     prompt:{x:8,y:8,w:384},avatar:{x:150,y:600,w:100},
     call:{x:8,y:500,w:132},wa:{x:258,y:500,w:134},
@@ -3543,33 +3589,33 @@ function flowDefs(){return FL.mobile?{W:400,n:{
     brief:{x:34,y:40,w:250},award:{x:40,y:350,w:280},social:{x:60,y:730,w:250},
     video:{x:1170,y:20,w:224},call:{x:1130,y:400,w:270},wa:{x:1150,y:690,w:250},
     image:{x:380,y:720,w:230},audio:{x:830,y:740,w:262}}}}
-function flIds(){const ids=['prompt','avatar','brief','award','social','video','call','wa','image','audio'];return ids.filter(id=>(id!=='award'||SITE.award.show!==false)&&(id!=='call'||SITE.booking.enabled!==false)&&(id!=='wa'||waLink())&&(id!=='social'||contactLinks().some(l=>l.k!=='whatsapp')))}
+function flW(id,def){const F=SITE.flow||{};const c=FLCARD(id);const sc=(+F.scale||100)/100;return Math.round((+c.w||def)*(c.w?1:sc))}
+function flIds(){const ids=['prompt','avatar','brief','award','social','video','call','wa','image','audio'];return ids.filter(id=>(id==='avatar'||FLCARD(id).show!==false)&&(id!=='award'||SITE.award.show!==false)&&(id!=='call'||SITE.booking.enabled!==false)&&(id!=='wa'||waLink())&&(id!=='social'||contactLinks().some(l=>l.k!=='whatsapp')))}
 function flowImgs(){return visWorks().map(w=>({src:coverOf(w),w})).filter(x=>x.src)}
-function flMedia(i,cat,ratio){const cv=flowImgs();const it=cv.length?cv[i%cv.length]:null;
+function flMedia(i,cat,ratio,own){if(own)return `<div class="fl-media" style="aspect-ratio:${ratio}">${imgTag(own,'','',900,1)}</div>`;const cv=flowImgs();const it=cv.length?cv[i%cv.length]:null;
   if(it)return `<div class="fl-media" style="aspect-ratio:${ratio}">${imgTag(it.src,'','',800,1)}</div>`;
   const c=WCAT_C[cat]||FLC.lime;return `<div class="fl-media fl-gen" style="aspect-ratio:${ratio};--cc:${c}"><span>${WCAT_I[cat]||I.star}</span></div>`}
 function flowNodeHTML(id){const P=SITE.profile,B=SITE.booking,A=SITE.award;const vw=visWorks();const vidW=vw.find(w=>w.video)||vw[0];
   const head=(ic,lbl,col,extra)=>`<div class="fl-h"><span class="fl-hi" style="--pc:${col}">${ic}</span><b>${lbl}</b>${extra||'<span class="fl-dots"><i></i><i></i><i></i></span>'}</div>`;
   switch(id){
-  case 'prompt':return `${head(I.sparkle||I.star,tx('Prompt','البرومبت'),FLC.lime,`<span class="ph-chips"><span class="ph-avail"><i></i>${t('pAvail')}</span>${gl(P.badge,true)?`<a class="ph-badge" href="#" data-act="flFocus" data-n="award"><span class="ph-rib">${DA_RIB}</span>${esc(gl(P.badge,true))}</a>`:''}</span>`)}
+  case 'prompt':return `${head(I.sparkle||I.star,flT(id,'title',tx('Prompt','البرومبت')),FLC.lime,`<span class="ph-chips"><span class="ph-avail"><i></i>${t('pAvail')}</span>${gl(P.badge,true)?`<a class="ph-badge" href="#" data-act="flFocus" data-n="award"><span class="ph-rib">${DA_RIB}</span>${esc(gl(P.badge,true))}</a>`:''}</span>`)}
     <div class="fl-prompt" dir="${dir()}"><h1 class="ph-title">${headlineHTML(gl(P.headline,true))}</h1>${gl(P.intro,true)?`<p class="fl-ptxt">${esc(gl(P.intro,true))}<i class="fl-caret"></i></p>`:''}</div>
-    <div class="fl-pbar"><span class="fl-tag">${esc(gl(P.name,true))} · ${esc(gl(P.role,true))}</span><span class="fl-tag">16:9</span><span class="fl-tag">4K</span><a class="fl-genb" href="#work" data-act="jump" data-to="work">${I.sparkle||I.star}<span>${t('pSeeWork')}</span></a></div>`;
-  case 'avatar':return `<div class="fl-av">${P.avatar?imgTag(P.avatar,'','',300,1):`<span class="logo-sm">${LOGO}</span>`}</div><span class="fl-chip">${esc(gl(P.name,true))}</span><span class="fl-ring"></span>`;
-  case 'brief':return `${head(I.doc||'✎',tx('Brief · Idea','الفكرة · البريف'),FLC.lime)}<div class="fl-txt"><p dir="auto" id="flType"></p></div>`;
-  case 'image':return `${head(I.image||I.star,tx('Image','صورة'),FLC.pink)}${flMedia(0,'design','16/10')}<div class="fl-bar"><span class="fl-tag">4K</span><span class="fl-tag">16:9</span><span class="fl-run">${I.play}<span>${tx('Run','تشغيل')}</span></span></div>`;
-  case 'audio':return `${head(I.mic||'♪',tx('Voice · Audio','الصوت'),FLC.amber)}<div class="fl-wave">${Array.from({length:38},(_,i)=>`<i style="--h:${(20+Math.abs(Math.sin(i*1.7)*70)).toFixed(0)}%;--d:${(i%7)*.09}s"></i>`).join('')}</div><div class="fl-play"><span>${I.play}</span><em><b></b></em><small>0:30</small></div>`;
-  case 'video':return `${head(I.video||I.play,tx('AI Video','فيديو AI'),FLC.violet)}<div class="fl-vid" ${vidW?`data-act="openWork" data-id="${vidW.id}"`:''}>${flMedia(1,'ai','9/10')}<span class="fl-pl">${I.play}</span></div><div class="fl-bar"><span class="fl-tag">Seedance</span><span class="fl-tag">00:15</span></div>`;
-  case 'award':return `<div class="fl-h fl-gh"><span class="fl-hi fl-rib">${DA_RIB}</span><b dir="ltr">${esc(A.org)} · Award</b><span class="fl-dots"><i></i><i></i><i></i></span></div>
+    <div class="fl-pbar">${flT(id,'tags',gl(P.name,true)+' · '+gl(P.role,true)+', 16:9, 4K').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="fl-tag">${esc(x)}</span>`).join('')}<a class="fl-genb" href="#work" data-act="jump" data-to="work">${I.sparkle||I.star}<span>${esc(flT(id,'btn',t('pSeeWork')))}</span></a></div>`;
+  case 'avatar':return `<div class="fl-av">${P.avatar?imgTag(P.avatar,'','',300,1):`<span class="logo-sm">${LOGO}</span>`}</div><span class="fl-chip">${esc(flT(id,'title',gl(P.name,true)))}</span><span class="fl-ring"></span>`;
+  case 'brief':return `${head(I.doc||'✎',flT(id,'title',tx('Brief · Idea','الفكرة · البريف')),FLC.lime)}<div class="fl-txt"><p dir="auto" id="flType"></p></div>`;
+  case 'image':return `${head(I.image||I.star,flT(id,'title',tx('Image','صورة')),FLC.pink)}${flMedia(0,'design',FLCARD(id).ratio||'16/10',FLCARD(id).img)}<div class="fl-bar">${flT(id,'tags','4K, 16:9').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="fl-tag">${esc(x)}</span>`).join('')}<span class="fl-run">${I.play}<span>${esc(flT(id,'btn',tx('Run','تشغيل')))}</span></span></div>`;
+  case 'audio':{const C=FLCARD(id);const has=!!C.music;return `${head(I.mic||'♪',flT(id,'title',tx('Voice · Audio','الصوت')),FLC.amber)}${flT(id,'text','')?`<div class="fl-mt" dir="auto">${esc(flT(id,'text',''))}</div>`:''}<div class="fl-wave ${has?'idle':''}">${Array.from({length:38},(_,i)=>`<i style="--h:${(20+Math.abs(Math.sin(i*1.7)*70)).toFixed(0)}%;--d:${(i%7)*.09}s"></i>`).join('')}</div><div class="fl-play ${has?'real':''}"><button class="fl-pp" ${has?'data-act="flPlay"':'tabindex="-1"'} aria-label="play">${I.play}</button><em><b></b></em><small class="fl-tm">${has?'0:00':'0:30'}</small></div>`}
+  case 'video':{const C=FLCARD(id);const vi=vidInfo(C.video);return `${head(I.video||I.play,flT(id,'title',tx('AI Video','فيديو AI')),FLC.violet)}<div class="fl-vid" ${C.video?`data-act="flVideo"`:vidW?`data-act="openWork" data-id="${vidW.id}"`:''}>${flMedia(1,'ai',C.ratio||'9/10',C.img||(vi&&vi.thumb)||'')}<span class="fl-pl">${I.play}</span></div><div class="fl-bar">${flT(id,'tags','Seedance, 00:15').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="fl-tag">${esc(x)}</span>`).join('')}</div>`}
+  case 'award':return `<div class="fl-h fl-gh"><span class="fl-hi fl-rib">${DA_RIB}</span><b dir="auto">${esc(flT(id,'title',A.org+' · Award'))}</b><span class="fl-dots"><i></i><i></i><i></i></span></div>
     <div class="fl-aw"><div class="fl-awf">${(A.image||AW_DEF).match(/^(pub|gd):/)?imgTag(A.image,'','',700,1):`<img src="${esc(A.image||AW_DEF)}" alt="" loading="lazy">`}</div><img class="fl-tro" src="trophy-gold.png" alt="" aria-hidden="true"></div>
     <div class="fl-awt"><b class="fl-place">${esc(gl(A.place,true))}</b><span dir="ltr">${esc(A.project)}</span><small dir="ltr">${esc(A.category)}</small></div>
     <div class="fl-bar">${A.link?`<a class="fl-awb" href="${esc(A.link)}" target="_blank" rel="noopener">${I.ne}<span>${tx('View project','عرض المشروع')}</span></a>`:''}${A.cert?`<a class="fl-tag fl-awc" href="${esc(A.cert)}" target="_blank" rel="noopener">${tx('Certificate','الشهادة')}</a>`:''}</div>`;
-  case 'social':{const L0=contactLinks().filter(l=>l.k!=='whatsapp');return `${head(I.globe,tx('Social','حساباتي'),FLC.blue)}<div class="fl-soc">${L0.map(l=>`<a class="fl-s" style="--bc:${l.c}" href="${esc(l.href)}" target="_blank" rel="noopener" title="${t('c_'+l.k)}"><span>${l.ic}</span><small>${t('c_'+l.k)}</small></a>`).join('')}</div>`}
-  case 'call':{const days=[];const d0=new Date();const wk=B.week||{};for(let i=1;days.length<5&&i<15;i++){const d=new Date(d0.getTime()+i*864e5);if((wk[d.getDay()]||[]).length)days.push(d)}
-    return `${head(I.cal,tx('Free call','مكالمة مجانية'),FLC.cyan)}<div class="fl-call"><b>${esc(gl(B.title,true))}</b><div class="fl-days">${days.map((d,i)=>`<span class="${i===1?'on':''}"><small>${d.toLocaleDateString(LOC(),{weekday:'short'})}</small><b>${d.getDate()}</b></span>`).join('')}</div><div class="fl-bar"><span class="fl-tag">${B.duration||30} ${tx('min','دقيقة')}</span><span class="fl-tag">Google Meet</span></div><a class="fl-cta" href="?book">${I.cal}<span>${t('pBookShort')}</span></a></div>`}
-  case 'wa':return `${head(I.wa,'WhatsApp',FLC.green)}<div class="fl-wa"><div class="fl-bub">${tx('Hi! Got an ad idea? Let’s talk 👋','أهلاً! عندك فكرة إعلان؟ كلمني 👋')}<small>${new Date().toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})} ✓✓</small></div><span class="fl-num" dir="ltr">${esc(SITE.contact.whatsapp||'')}</span><a class="fl-cta wa" href="${waLink()}" target="_blank" rel="noopener">${I.wa}<span>${tx('Start chat','ابدأ المحادثة')}</span></a></div>`;
+  case 'social':{const L0=contactLinks().filter(l=>l.k!=='whatsapp');return `${head(I.globe,flT(id,'title',tx('Social','حساباتي')),FLC.blue)}<div class="fl-soc">${L0.map(l=>`<a class="fl-s" style="--bc:${l.c}" href="${esc(l.href)}" target="_blank" rel="noopener" title="${t('c_'+l.k)}"><span>${l.ic}</span><small>${t('c_'+l.k)}</small></a>`).join('')}</div>`}
+  case 'call':return `${head(I.cal,flT(id,'title',tx('Free call','مكالمة مجانية')),FLC.cyan)}<div class="fl-call"><b dir="auto">${esc(flT(id,'text',gl(B.title,true)))}</b>${flT(id,'sub',gl(B.desc,true))?`<p dir="auto">${esc(flT(id,'sub',gl(B.desc,true)))}</p>`:''}<div class="fl-bar">${flT(id,'tags',(B.duration||30)+' '+tx('min','دقيقة')+', Google Meet').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="fl-tag">${esc(x)}</span>`).join('')}</div><a class="fl-cta" href="?book">${I.cal}<span>${esc(flT(id,'btn',t('pBookShort')))}</span></a></div>`;
+  case 'wa':return `${head(I.wa,flT(id,'title','WhatsApp'),FLC.green)}<div class="fl-wa"><div class="fl-bub" dir="auto">${esc(flT(id,'text',tx('Hi! Got an ad idea? Let’s talk 👋','أهلاً! عندك فكرة إعلان؟ كلمني 👋')))}<small>${new Date().toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})} ✓✓</small></div><span class="fl-num" dir="ltr">${esc(SITE.contact.whatsapp||'')}</span><a class="fl-cta wa" href="${waLink()}${flT(id,'msg','')?'?text='+encodeURIComponent(flT(id,'msg','')):''}" target="_blank" rel="noopener">${I.wa}<span>${esc(flT(id,'btn',tx('Start chat','ابدأ المحادثة')))}</span></a></div>`;
   }return ''}
 function flowHTML(){FL.mobile=(document.documentElement.clientWidth||innerWidth)<1000;const ids=flIds();const spokes=ids.filter(x=>x!=='avatar');
-  return `<div class="fl" id="flow"><div class="fl-stage" id="flStage"><div class="fl-canvas" id="flCanvas"><svg class="fl-wires" id="flWires" aria-hidden="true"><defs><filter id="flGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  const F=SITE.flow||{};return `<div class="fl" id="flow"><div class="fl-stage" id="flStage"><div class="fl-canvas fl-st-${F.style||'dark'}" id="flCanvas" style="--flr:${F.radius==null?18:+F.radius}px"><svg class="fl-wires" id="flWires" aria-hidden="true"><defs><filter id="flGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   ${spokes.map((id,i)=>`<path id="fle_${id}" class="fl-e" stroke="${FL_COL[id]}"/><circle r="3.2" fill="${FL_COL[id]}" filter="url(#flGlow)" class="fl-pulse"><animateMotion dur="${(2.4+(i%4)*.4).toFixed(2)}s" repeatCount="indefinite" begin="${(i*.3).toFixed(1)}s"><mpath href="#fle_${id}"/></animateMotion></circle><circle r="4.5" class="fl-dot" id="fda_${id}" stroke="${FL_COL[id]}"/><circle r="4.5" class="fl-dot" id="fdb_${id}" stroke="${FL_COL[id]}"/>`).join('')}</svg>
   ${ids.map(id=>`<div class="fl-n fl-${id}" data-n="${id}">${flowNodeHTML(id)}</div>`).join('')}</div></div>
   <div class="fl-top"><span class="fl-hint">${I.move||'✥'}<span>${tx('Drag the cards — everything connects to me','اسحب الكروت — كل شيء متصل بي')}</span></span><button class="fl-reset" data-act="flReset" title="${tx('Reset','إعادة الترتيب')}">${I.refresh}</button></div></div>`}
@@ -3578,9 +3624,9 @@ function flLayout(reset){const st=$('#flStage'),cv=$('#flCanvas');if(!st||!cv)re
   const D=flowDefs();FL.scale=Math.min(mob?1.2:1.05,st.clientWidth/D.W);cv.style.width=D.W+'px';cv.style.transform=`scale(${FL.scale})`;cv.style.left=Math.max(0,(st.clientWidth-D.W*FL.scale)/2)+'px';cv.classList.toggle('mob',mob);
   if(mob){const rows=[['prompt'],['call','wa'],['avatar'],['social','award'],['brief','video'],['image','audio']];let y=8;
     rows.forEach(r=>{const els=r.map(id=>$(`.fl-n[data-n="${id}"]`,cv)).filter(Boolean);if(!els.length)return;const one=els.length===1;
-      els.forEach((el,i)=>{const id=el.dataset.n;const w=id==='prompt'?384:id==='avatar'?104:188;el.style.width=w+'px';if(reset||!el.dataset.x){el.dataset.x=one?(400-w)/2:(i?204:8);el.dataset.y=y}flPos(el)});
+      els.forEach((el,i)=>{const id=el.dataset.n;const w=id==='prompt'?384:id==='avatar'?Math.min(150,flW('avatar',104)):188;el.style.width=w+'px';if(reset||!el.dataset.x){el.dataset.x=one?(400-w)/2:(i?204:8);el.dataset.y=y}flPos(el)});
       y+=Math.max(...els.map(el=>el.offsetHeight))+(r[0]==='avatar'||r[0]==='call'?46:30)})}
-  else $$('.fl-n',cv).forEach(el=>{const d=D.n[el.dataset.n];if(!d)return;if(reset||!el.dataset.x){el.dataset.x=d.x;el.dataset.y=d.y}el.style.width=d.w+'px';flPos(el)});
+  else $$('.fl-n',cv).forEach(el=>{const id=el.dataset.n,d=D.n[id];if(!d)return;const w=flW(id,d.w);if(reset||!el.dataset.x){el.dataset.x=Math.round(d.x+(d.x+d.w/2>720?d.w-w:d.x+d.w/2>500&&d.x+d.w/2<940?(d.w-w)/2:0));el.dataset.y=d.y}el.style.width=w+'px';flPos(el)});
   flFit();flWires()}
 function flFit(){const cv=$('#flCanvas'),st=$('#flStage'),svg=$('#flWires');if(!cv)return;let mb=0;$$('.fl-n',cv).forEach(el=>{mb=Math.max(mb,+el.dataset.y+el.offsetHeight)});const H=Math.max(300,mb+30);cv.style.height=H+'px';svg.setAttribute('width',cv.offsetWidth);svg.setAttribute('height',H);st.style.height=Math.ceil(H*FL.scale)+'px'}
 function flPos(el){el.style.left=el.dataset.x+'px';el.style.top=el.dataset.y+'px'}
@@ -3590,7 +3636,7 @@ function flWires(){const H=flBox('avatar');if(!H)return;$$('.fl-e').forEach(p=>{
   if(vert){const up=dy<0;x1=H.cx;y1=up?H.y:H.y+H.h;x2=T.cx;y2=up?T.y+T.h:T.y;const k=Math.max(40,Math.abs(y2-y1)*.5)*(up?-1:1);d=`M${x1},${y1} C${x1},${y1+k} ${x2},${y2-k} ${x2},${y2}`}
   else{const lf=dx<0;x1=lf?H.x:H.x+H.w;y1=H.cy;x2=lf?T.x+T.w:T.x;y2=T.cy;const k=Math.max(50,Math.abs(x2-x1)*.5)*(lf?-1:1);d=`M${x1},${y1} C${x1+k},${y1} ${x2-k},${y2} ${x2},${y2}`}
   p.setAttribute('d',d);const a=$('#fda_'+id),b=$('#fdb_'+id);if(a){a.setAttribute('cx',x1);a.setAttribute('cy',y1)}if(b){b.setAttribute('cx',x2);b.setAttribute('cy',y2)}})}
-function flType(){clearTimeout(FL.typeT);const el=$('#flType');if(!el)return;const lines=S.lang==='ar'?['إعلان ٣٠ ثانية لإطلاق براند قهوة في الرياض. إضاءة سينمائية دافئة، ناس حقيقيين، وفكرة واحدة حادة.','فيلم قصير بالذكاء الاصطناعي عن أب ملاكم وبنته. ستايل كوميكس مرسوم، ألوان تيل وماجنتا.','حملة ريلز لتطبيق محاسبة: الصقر المحاسب يحل مشكلة الفواتير في ١٥ ثانية.']:['A 30-second launch ad for a coffee brand in Riyadh. Warm cinematic light, real people, one sharp idea.','An AI short film about a boxer dad and his little girl. Hand-painted comic style, teal and magenta.','A reels campaign for an accounting app: the falcon accountant fixes invoices in 15 seconds.'];
+function flType(){clearTimeout(FL.typeT);const el=$('#flType');if(!el)return;const own=flT('brief','lines','').split('\n').map(x=>x.trim()).filter(Boolean);const lines=own.length?own:S.lang==='ar'?['إعلان ٣٠ ثانية لإطلاق براند قهوة في الرياض. إضاءة سينمائية دافئة، ناس حقيقيين، وفكرة واحدة حادة.','فيلم قصير بالذكاء الاصطناعي عن أب ملاكم وبنته. ستايل كوميكس مرسوم، ألوان تيل وماجنتا.','حملة ريلز لتطبيق محاسبة: الصقر المحاسب يحل مشكلة الفواتير في ١٥ ثانية.']:['A 30-second launch ad for a coffee brand in Riyadh. Warm cinematic light, real people, one sharp idea.','An AI short film about a boxer dad and his little girl. Hand-painted comic style, teal and magenta.','A reels campaign for an accounting app: the falcon accountant fixes invoices in 15 seconds.'];
   let li=0,ci=0,del=false;const step=()=>{if(!el.isConnected)return;const s=lines[li];if(!del){ci++;el.textContent=s.slice(0,ci);if(ci>=s.length){del=true;FL.typeT=setTimeout(step,2600);return}FL.typeT=setTimeout(step,28+Math.random()*40)}else{ci=Math.max(0,ci-3);el.textContent=s.slice(0,ci);if(!ci){del=false;li=(li+1)%lines.length;FL.typeT=setTimeout(step,400);return}FL.typeT=setTimeout(step,14)}};
   if(REDUCE){el.textContent=lines[0];return}step()}
 function flFocus(id){const n=$(`.fl-n[data-n="${id}"]`);if(!n)return;n.scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'});n.parentNode.appendChild(n);if(!REDUCE)gsap.fromTo(n,{scale:1.06},{scale:1,duration:.8,ease:'elastic.out(1,.5)',clearProps:'scale'})}
@@ -3629,6 +3675,48 @@ function drawDots(){const {ctx,dpr,w,h}=DOTS;if(!ctx)return;ctx.setTransform(dpr
   for(let y=Math.max(G/2,Math.floor((my-R)/G)*G+G/2);y<Math.min(h,my+R);y+=G)for(let x=Math.max(G/2,Math.floor((mx-R)/G)*G+G/2);x<Math.min(w,mx+R);x+=G){const dd=Math.hypot(x-mx,y-my);if(dd>=R)continue;
     const tt=(1-dd/R),f=tt*tt*E;const a=(dark?.11:.13)+f*(dark?.85:.7);const r=.75+f*1.35;const pull=f*5;const ang=Math.atan2(y-my,x-mx);
     ctx.fillStyle=f>.04?`rgba(${hr[0]},${hr[1]},${hr[2]},${a.toFixed(3)})`:base;ctx.beginPath();ctx.arc(x+Math.cos(ang)*pull,y+Math.sin(ang)*pull,r,0,6.283);ctx.fill()}}
+
+/* ---------- audio + video in cards ---------- */
+async function flPlay(btn){const n=btn.closest('.fl-n');const C=FLCARD('audio');if(!C.music)return;
+  if(!FLA.el){FLA.el=new Audio();FLA.el.preload='auto';FLA.el.addEventListener('timeupdate',flAudioUI);FLA.el.addEventListener('ended',()=>{flAudioUI();$$('.fl-wave').forEach(w=>w.classList.add('idle'))})}
+  const A=FLA.el;if(FLA.src!==C.music){btn.classList.add('ld');try{const id=gdId(C.music);A.src=id?(await getMedia(id)).url:C.music;FLA.src=C.music}catch(e){btn.classList.remove('ld');toast(t('netErr'),'','warn');return}btn.classList.remove('ld')}
+  if(A.paused){try{await A.play()}catch(e){}}else A.pause();flAudioUI()}
+function flAudioUI(){const A=FLA.el;if(!A)return;const on=!A.paused&&!A.ended;$$('.fl-audio').forEach(n=>{const b=$('.fl-pp',n);if(b)b.innerHTML=on?(I.pause||'❚❚'):I.play;const w=$('.fl-wave',n);if(w)w.classList.toggle('idle',!on);const pr=$('.fl-play em b',n);if(pr)pr.style.width=(A.duration?A.currentTime/A.duration*100:0)+'%';const tm=$('.fl-tm',n);if(tm){const s=Math.floor(A.currentTime||0);tm.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}})}
+function flVideo(){const C=FLCARD('video');const v=vidInfo(C.video);if(!v)return;let el=$('#wv');if(!el){el=document.createElement('div');el.id='wv';el.className='wv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+  el.innerHTML=`<div class="wv-bg" data-act="wvClose"></div><div class="wv-box"><button class="icon-btn wv-x" data-act="wvClose" aria-label="${t('pClose')}">${I.x}</button><div class="wv-body"><div class="wv-media"><div class="wv-frame ${v.vertical?'v':''}">${v.embed?`<iframe src="${esc(v.embed)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="video"></iframe>`:`<video src="${esc(v.src)}" controls autoplay playsinline></video>`}</div></div><div class="wv-info"><h2>${esc(flT('video','title',tx('AI Video','فيديو AI')))}</h2></div></div></div>`;
+  el.style.display='grid';document.body.style.overflow='hidden';if(!REDUCE){gsap.fromTo('.wv-bg',{autoAlpha:0},{autoAlpha:1,duration:.3});gsap.fromTo('.wv-box',{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:'expo.out'})}}
+/* ---------- admin: cards settings ---------- */
+function flCard(id){SITE.flow=SITE.flow||{};SITE.flow.cards=SITE.flow.cards||{};return SITE.flow.cards[id]=SITE.flow.cards[id]||{}}
+function flowAdminHTML(){const F=SITE.flow||{};const D={brief:250,award:280,social:250,video:224,call:270,wa:250,image:230,audio:262,prompt:640,avatar:118};const N=FL_NAMES();
+  const lf=(id,k,label,ta,ph)=>{const v=FLCARD(id)[k];const val=v&&typeof v==='object'?gl(v,false):(v||'');const other=v&&typeof v==='object'?(v[otherLang()]||''):'';return `<label class="af ${ta?'full':''}"><span>${label}</span>${ta?`<textarea class="afi" data-ff="${id}.${k}" data-l dir="auto" rows="3" placeholder="${esc(other||ph||'')}">${esc(val)}</textarea>`:`<input class="afi" data-ff="${id}.${k}" data-l dir="auto" value="${esc(val)}" placeholder="${esc(other||ph||'')}">`}</label>`};
+  const rf=(id,k,label,ph)=>`<label class="af"><span>${label}</span><input class="afi" data-ff="${id}.${k}" dir="ltr" value="${esc(FLCARD(id)[k]||'')}" placeholder="${esc(ph||'')}"></label>`;
+  const up=(id,k,label,kind)=>{const v=FLCARD(id)[k];return `<div class="af"><span>${label}</span><div class="fa-up">${kind==='audio'?(v?`<span class="fa-file">♪ ${esc(FLCARD(id).musicName||tx('Music file','ملف الموسيقى'))}</span>`:`<span class="muted">${tx('No file','لا يوجد ملف')}</span>`):(v?`<span class="fa-th">${imgTag(v,'','',200)}</span>`:`<span class="muted">${tx('Automatic (from your works)','تلقائي (من أعمالك)')}</span>`)}<button class="btn-ghost" data-act="flUp" data-id="${id}" data-k="${k}" data-kind="${kind||'img'}">${I.upload}<span>${tx('Upload','رفع')}</span></button>${v?`<button class="icon-btn" data-act="flClr" data-id="${id}" data-k="${k}" title="${tx('Remove','إزالة')}">${I.trash}</button>`:''}</div></div>`};
+  const fields={prompt:lf('prompt','title',tx('Card title','عنوان الكارت'),0,N.prompt)+lf('prompt','btn',tx('Button text','نص الزرار'),0,t('pSeeWork'))+lf('prompt','tags',tx('Tags (comma separated)','الوسوم (افصل بفاصلة)'),0,'16:9, 4K')+`<p class="af full muted">${tx('The headline and intro are edited in “Profile” above.','العنوان والنبذة بيتعدلوا من «الملف الشخصي» فوق.')}</p>`,
+    avatar:lf('avatar','title',tx('Name under the photo','الاسم تحت الصورة'),0,gl(SITE.profile.name,true))+`<p class="af full muted">${tx('The photo is your profile photo above.','الصورة هي صورتك في الملف الشخصي.')}</p>`,
+    brief:lf('brief','title',tx('Card title','عنوان الكارت'),0,N.brief)+lf('brief','lines',tx('Typed texts — one per line','النصوص اللي بتتكتب — كل نص في سطر'),1),
+    award:lf('award','title',tx('Card title','عنوان الكارت'),0,'DA 2026 · Award')+`<p class="af full muted">${tx('Award details are edited in the “Award” card above.','بيانات الجائزة بتتعدل من كارت «الجائزة» فوق.')}</p>`,
+    social:lf('social','title',tx('Card title','عنوان الكارت'),0,N.social)+`<p class="af full muted">${tx('Links come from “Contact & accounts”.','الروابط من «التواصل والحسابات».')}</p>`,
+    video:lf('video','title',tx('Card title','عنوان الكارت'),0,N.video)+rf('video','video',tx('Video link (YouTube / Vimeo)','رابط الفيديو (يوتيوب / فيميو)'),'https://youtu.be/…')+up('video','img',tx('Cover image','صورة الغلاف'))+lf('video','tags',tx('Tags (comma separated)','الوسوم (افصل بفاصلة)'),0,'Seedance, 00:15')+rf('video','ratio',tx('Image ratio','نسبة الصورة'),'9/10'),
+    call:lf('call','title',tx('Card title','عنوان الكارت'),0,N.call)+lf('call','text',tx('Heading','العنوان الرئيسي'),0,gl(SITE.booking.title,true))+lf('call','sub',tx('Text','النص'),1,gl(SITE.booking.desc,true))+lf('call','tags',tx('Tags (comma separated)','الوسوم (افصل بفاصلة)'),0,'30 min, Google Meet')+lf('call','btn',tx('Button text','نص الزرار'),0,t('pBookShort')),
+    wa:lf('wa','title',tx('Card title','عنوان الكارت'),0,'WhatsApp')+lf('wa','text',tx('Bubble message','رسالة الفقاعة'),1,tx('Hi! Got an ad idea? Let’s talk 👋','أهلاً! عندك فكرة إعلان؟ كلمني 👋'))+lf('wa','msg',tx('Pre-filled message the visitor sends','رسالة جاهزة يبعتها الزائر'),0,'')+lf('wa','btn',tx('Button text','نص الزرار'),0,tx('Start chat','ابدأ المحادثة')),
+    image:lf('image','title',tx('Card title','عنوان الكارت'),0,N.image)+up('image','img',tx('Image','الصورة'))+lf('image','tags',tx('Tags (comma separated)','الوسوم (افصل بفاصلة)'),0,'4K, 16:9')+lf('image','btn',tx('Button text','نص الزرار'),0,tx('Run','تشغيل'))+rf('image','ratio',tx('Image ratio','نسبة الصورة'),'16/10'),
+    audio:lf('audio','title',tx('Card title','عنوان الكارت'),0,N.audio)+lf('audio','text',tx('Track name','اسم المقطع'),0,'')+up('audio','music',tx('Music / voice file (MP3)','ملف موسيقى / صوت (MP3)'),'audio')};
+  return `<section class="card adm-card"><div class="adm-h"><h3>${tx('Home cards (Flow)','كروت الصفحة الرئيسية (Flow)')}</h3><button class="btn-ghost" data-act="flResetAll">${I.refresh}<span>${tx('Reset layout','إعادة الترتيب')}</span></button></div>
+    <div class="fa-glob"><div class="af"><span>${tx('Card style','شكل الكروت')}</span>${seg('flstyle',[['dark',tx('Dark','داكن')],['glass',tx('Glass','زجاجي')],['outline',tx('Outline','إطار فقط')]],F.style||'dark','seg-sm')}</div>
+    <label class="af"><span>${tx('Corner roundness','استدارة الحواف')} <b class="fa-v">${F.radius==null?18:F.radius}px</b></span><input type="range" min="0" max="36" step="1" data-fg="radius" value="${F.radius==null?18:F.radius}"></label>
+    <label class="af"><span>${tx('Card size','حجم الكروت')} <b class="fa-v">${F.scale||100}%</b></span><input type="range" min="70" max="130" step="5" data-fg="scale" value="${F.scale||100}"></label></div>
+    <div class="fa-cards">${Object.keys(fields).map(id=>{const c=FLCARD(id);return `<details class="fa-c" data-fid="${id}"><summary><span class="fa-dot" style="--c:${FL_COL[id]||'#B6F24A'}"></span><b>${N[id]}</b>${id!=='avatar'?`<label class="tgl" title="${tx('Show','إظهار')}"><input type="checkbox" data-ff="${id}.show" ${c.show!==false?'checked':''}><span></span></label>`:''}</summary>
+      <div class="adm-grid">${id!=='prompt'?`<label class="af"><span>${tx('Width','العرض')} <b class="fa-v">${c.w||D[id]}px</b></span><input type="range" min="${id==='avatar'?80:150}" max="${id==='avatar'?200:460}" step="2" data-ff="${id}.w" value="${c.w||D[id]}"></label>`:''}${fields[id]}</div></details>`}).join('')}</div>
+    <input type="file" hidden id="flFile"></section>`}
+function flowInput(el){if(el.dataset.fg){const F=SITE.flow=SITE.flow||{};F[el.dataset.fg]=+el.value;const v=el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+(el.dataset.fg==='scale'?'%':'px');scheduleSite();return true}
+  if(!el.dataset.ff)return false;const [id,k]=el.dataset.ff.split('.');const c=flCard(id);
+  if(k==='show')c.show=el.checked;else if(k==='w'){c.w=+el.value;const v=el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+'px'}else if(el.hasAttribute('data-l')){if(!c[k]||typeof c[k]!=='object')c[k]=L('','');setL(c,k,el.value)}else c[k]=el.value.trim();
+  scheduleSite();return true}
+let FL_UP=null;
+async function flFiles(f){const U=FL_UP;FL_UP=null;if(!U||!f)return;const c=flCard(U.id);toast(t('aUploading'),f.name);
+  try{if(U.kind==='audio'){if(f.size>15e6){toast(tx('File is too big (max 15 MB)','الملف كبير (الحد 15 ميجا)'),'','warn');return}c.music=await apiUpload(f,f.name);c.musicName=f.name}
+    else{const d=await readImage(f,1600);c[U.k]=await apiUploadPublic(dataToBlob(d),f.name)}scheduleSite();rerenderAdm();const det=$(`.fa-c[data-fid="${U.id}"]`);if(det)det.open=true}catch(e){toast(t('aUploadFail'),f.name,'warn')}}
+document.addEventListener('change',e=>{if(e.target.id==='flFile'&&e.target.files&&e.target.files[0]){const f=e.target.files[0];e.target.value='';flFiles(f)}});
 
 /* =================== blog · courses · leads =================== */
 Object.assign(I,{menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>'});
