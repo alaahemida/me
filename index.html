@@ -1448,6 +1448,27 @@ body.pub .ph-hero{display:block;place-items:normal;min-height:0;padding:96px 12p
 .fa-file{padding:6px 10px;border-radius:8px;background:var(--panel-2);font-size:13px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:720px){.fa-glob{grid-template-columns:1fr}}
 
+/* ===== course pricing ===== */
+.cp{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+.cp-f{font-size:calc(19px * var(--fz));font-weight:800}
+.cp s{color:var(--muted);font-size:13px}
+.cp-d{font-style:normal;padding:2px 8px;border-radius:99px;background:linear-gradient(180deg,#FF6B9A,#FF4D8D);color:#fff;font-size:11.5px;font-weight:800;align-self:center}
+.cp.big .cp-f{font-size:calc(30px * var(--fz));letter-spacing:-.02em}.cp.big s{font-size:16px}
+.cz-pr{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.cz-until{color:#FF8FB1;font-size:12.5px}
+.cz-cc{position:relative;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line-2);font-size:13px;cursor:pointer}
+.cz-cc select{appearance:none;-webkit-appearance:none;background:none;border:0;color:var(--ink);font:inherit;font-size:13px;padding-inline-end:14px;cursor:pointer;outline:0}
+.cz-cc::after{content:"";position:absolute;inset-inline-end:10px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.cz-cc option{background:var(--surface);color:var(--ink)}
+.cz-ccbar{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 22px;color:var(--muted);font-size:14px}
+.pcz-foot .cp-f{font-size:calc(18px * var(--fz))}
+.cz-adm{padding:12px;border-radius:14px;background:var(--panel-2);display:flex;flex-direction:column;gap:10px}
+.cz-adm-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.cz-adm-h>span{font-size:12.5px;color:var(--muted)}.cz-adm-h .af-row{margin:0}
+.cz-regs{display:flex;flex-direction:column;gap:6px}
+.cz-reg{display:grid;grid-template-columns:1.3fr .8fr .8fr .7fr 1.4fr auto;gap:6px;align-items:center}
+.cz-prev{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}.cz-prev b{color:var(--ink)}.cz-prev s{opacity:.7}
+@media (max-width:720px){.cz-reg{grid-template-columns:1fr 1fr}.cz-reg input[data-crf=link]{grid-column:1/-1}}
+
 /* toasts */
 #toasts{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:0 18px 40px -16px rgba(16,24,40,.35)}
@@ -3782,15 +3803,38 @@ function mountPost(){const V=POST_VIEW;if(!V||!V.p)return;const C=POSTC.get(V.p.
 async function loadPostContent(p){if(POSTC.has(p.id))return POSTC.get(p.id);
   const j=await api(Object.assign({action:'post',id:p.id},admin?{pin:getPin()}:{}),2);
   const C=j.kind==='html'?{kind:'html',html:j.content||''}:{kind:'blocks',blocks:(()=>{try{return JSON.parse(j.content||'[]')}catch(e){return[]}})()};POSTC.set(p.id,C);return C}
+/* ---------- course pricing: countries, currencies, discounts ---------- */
+const CTRY=[['EG','EGP','🇪🇬','Egypt','مصر'],['SA','SAR','🇸🇦','Saudi Arabia','السعودية'],['AE','AED','🇦🇪','UAE','الإمارات'],['KW','KWD','🇰🇼','Kuwait','الكويت'],['QA','QAR','🇶🇦','Qatar','قطر'],['BH','BHD','🇧🇭','Bahrain','البحرين'],['OM','OMR','🇴🇲','Oman','عُمان'],['JO','JOD','🇯🇴','Jordan','الأردن'],['MA','MAD','🇲🇦','Morocco','المغرب'],['IQ','IQD','🇮🇶','Iraq','العراق'],['US','USD','🇺🇸','United States','أمريكا'],['GB','GBP','🇬🇧','United Kingdom','بريطانيا'],['EU','EUR','🇪🇺','Europe','أوروبا'],['XX','USD','🌍','Other countries','دول أخرى']];
+const PCURS=['USD','EGP','SAR','AED','KWD','QAR','BHD','OMR','JOD','MAD','IQD','GBP','EUR'];
+const FX0={USD:1,EGP:49.5,SAR:3.75,AED:3.6725,KWD:.307,QAR:3.64,BHD:.376,OMR:.385,JOD:.709,MAD:9.9,IQD:1310,GBP:.79,EUR:.92};
+let FXA=(()=>{const c=lsGet('qt-fxall');return c&&c.rates?c.rates:FX0})();
+async function loadFxAll(){const c=lsGet('qt-fxall');if(c&&Date.now()-(c.at||0)<12*3600e3)return;try{const j=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();if(j&&j.rates&&j.rates.EGP){const r={};PCURS.forEach(k=>r[k]=+j.rates[k]||FX0[k]);FXA=r;lsSet('qt-fxall',{rates:r,at:Date.now()});if(VIEW==='courses'||VIEW==='home')renderAll()}}catch(e){}}
+const TZC={'Africa/Cairo':'EG','Asia/Riyadh':'SA','Asia/Dubai':'AE','Asia/Muscat':'OM','Asia/Kuwait':'KW','Asia/Qatar':'QA','Asia/Bahrain':'BH','Asia/Amman':'JO','Africa/Casablanca':'MA','Asia/Baghdad':'IQ','Europe/London':'GB'};
+function visitorCC(){const s=lsGet('qt-cc');if(s&&CTRY.some(c=>c[0]===s))return s;let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(TZC[tz])return TZC[tz];if(/^America\//.test(tz))return 'US';if(/^Europe\//.test(tz))return 'EU';const rg=(navigator.language||'').split('-')[1];if(rg&&CTRY.some(c=>c[0]===rg.toUpperCase()))return rg.toUpperCase();return 'XX'}
+const ctry=cc=>CTRY.find(c=>c[0]===cc)||CTRY[CTRY.length-1];
+const ctryName=c=>S.lang==='ar'?c[4]:c[3];
+function fmtP(n,cur){const dec=['KWD','BHD','OMR','JOD'].includes(cur)?(n%1?2:0):(n%1?2:0);if(cur==='SAR'&&S.lang==='ar')return n.toLocaleString(LOC(),{maximumFractionDigits:dec})+' ر.س';
+  try{return new Intl.NumberFormat(LOC(),{style:'currency',currency:cur,currencyDisplay:'narrowSymbol',maximumFractionDigits:dec,minimumFractionDigits:0}).format(n)}catch(e){return n+' '+cur}}
+function niceRound(v,cur){if(['KWD','BHD','OMR','JOD'].includes(cur))return Math.round(v*2)/2;if(v>=1000)return Math.round(v/10)*10;if(v>=100)return Math.round(v/5)*5;return Math.round(v)}
+function discOn(c,disc,until){if(!disc)return 0;if(until){const e=new Date(until+'T23:59:59');if(Date.now()>e)return 0}return Math.min(95,Math.max(0,+disc))}
+function coursePrice(c,cc){if(c.free)return{free:true};cc=cc||visitorCC();const C=ctry(cc);const reg=(c.regions||[]).find(r=>r.cc===cc)||(cc!=='XX'?null:null);
+  let cur,base,disc,link=c.link;
+  if(reg&&+reg.price){cur=reg.cur||C[1];base=+reg.price;disc=reg.disc!==''&&reg.disc!=null?+reg.disc:+c.disc||0;if(reg.link)link=reg.link}
+  else{const bp=+c.priceNum;if(!bp)return c.price?{text:String(c.price)}:null;const from=c.cur||'USD';cur=C[1];base=from===cur?bp:niceRound(bp/(FXA[from]||1)*(FXA[cur]||1),cur);disc=+c.disc||0}
+  const d=discOn(c,disc,c.discUntil);const fin=d?niceRound(base*(1-d/100),cur):base;return{cur,base,fin,d,link,cc,until:d&&c.discUntil?c.discUntil:''}}
+function priceHTML(c,big){const P=coursePrice(c);if(!P)return '';if(P.free)return `<span class="cp ${big?'big':''}"><b class="cp-f">${tx('Free','مجاني')}</b></span>`;if(P.text)return `<span class="cp ${big?'big':''}"><b class="cp-f">${esc(P.text)}</b></span>`;
+  return `<span class="cp ${big?'big':''}"><b class="cp-f" dir="ltr">${fmtP(P.fin,P.cur)}</b>${P.d?`<s dir="ltr">${fmtP(P.base,P.cur)}</s><i class="cp-d">-${P.d}%</i>`:''}</span>`}
+function ctrySel(){const cc=visitorCC();return `<label class="cz-cc"><span>${ctry(cc)[2]}</span><select data-act-change="cc" aria-label="${tx('Country','الدولة')}">${CTRY.map(c=>`<option value="${c[0]}" ${c[0]===cc?'selected':''}>${c[2]} ${ctryName(c)} · ${c[1]}</option>`).join('')}</select></label>`}
 /* ---------- public: courses ---------- */
 function courseCard(c){const col=hashC(c.id),v=vidInfo(c.video),cv=c.cover||(v&&v.thumb)||'';return `<article class="pcz" style="--cc:${col}" data-act="openCourse" data-id="${c.id}" tabindex="0" role="button">
   <div class="pcz-media">${cv?imgTag(cv,'','',1000):genArt(gl(c.title,true),col)}<span class="pcz-st ${c.status==='soon'?'soon':''}">${c.status==='soon'?tx('Coming soon','قريبًا'):tx('Open now','متاح الآن')}</span>${v?`<span class="pcz-play">${I.play}</span>`:''}</div>
   <div class="pcz-info"><div class="pcz-tags">${[gl(c.level,true),gl(c.duration,true),c.lessons?tx(c.lessons+' lessons',c.lessons+' درس'):''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
   <h3>${esc(gl(c.title,true)||tx('Untitled course','كورس بدون عنوان'))}</h3>${gl(c.desc,true)?`<p>${esc(gl(c.desc,true))}</p>`:''}
-  <div class="pcz-foot"><b>${esc(c.price||'')}</b><span class="pbtn pbtn-main sm">${tx('Details','التفاصيل')}<span>${I.ne}</span></span></div></div></article>`}
-function coursesHTML(){const P=SITE.coursesPage,cs=pubCourses();
+  <div class="pcz-foot">${priceHTML(c)}<span class="pbtn pbtn-main sm">${tx('Details','التفاصيل')}<span>${I.ne}</span></span></div></div></article>`}
+function coursesHTML(){loadFxAll();const P=SITE.coursesPage,cs=pubCourses();
   return `<section class="ps pg-head"><span class="pb-pill">${tx('Courses','الكورسات')}</span><h1>${esc(gl(P.title,true))}</h1>${gl(P.desc,true)?`<p>${esc(gl(P.desc,true))}</p>`:''}</section>
-  <section class="ps pg-body">${cs.length?`<div class="pcz-grid">${cs.map(courseCard).join('')}</div>`:`<div class="pg-empty">${I.play}<p>${tx('Courses are coming soon.','الكورسات قادمة قريبًا.')}</p></div>`}</section>`}
+  <section class="ps pg-body">${cs.some(c=>!c.free&&(+c.priceNum||(c.regions||[]).length))?`<div class="cz-ccbar"><span>${tx('Prices shown for','الأسعار معروضة لـ')}</span>${ctrySel()}</div>`:''}${cs.length?`<div class="pcz-grid">${cs.map(courseCard).join('')}</div>`:`<div class="pg-empty">${I.play}<p>${tx('Courses are coming soon.','الكورسات قادمة قريبًا.')}</p></div>`}</section>`}
 function curriculumHTML(txt){const lines=String(txt||'').split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)return '';let n=0;
   return `<div class="cz-cur"><h3>${tx('What you will learn','محتوى الكورس')}</h3><ol>${lines.map(l=>l.startsWith('#')?`<li class="mod">${esc(l.replace(/^#+\s*/,''))}</li>`:`<li><span>${String(++n).padStart(2,'0')}</span>${esc(l.replace(/^[-•*]\s*/,''))}</li>`).join('')}</ol></div>`}
 function openCourse(id,from){const c=(SITE.courses||[]).find(x=>x.id===id);if(!c)return;let el=$('#wv');
@@ -3801,7 +3845,7 @@ function openCourse(id,from){const c=(SITE.courses||[]).find(x=>x.id===id);if(!c
     <div class="wv-media">${media}</div><div class="wv-info cz-info"><span class="pcz-st ${c.status==='soon'?'soon':''}">${c.status==='soon'?tx('Coming soon','قريبًا'):tx('Open now','متاح الآن')}</span><h2>${esc(gl(c.title,true))}</h2>
     <div class="pcz-tags">${[gl(c.level,true),gl(c.duration,true),c.lessons?tx(c.lessons+' lessons',c.lessons+' درس'):''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
     ${gl(c.about,true)||gl(c.desc,true)?`<p class="wv-desc">${mdLite(gl(c.about,true)||gl(c.desc,true))}</p>`:''}${curriculumHTML(gl(c.curriculum,true))}
-    <div class="cz-buy">${c.price?`<b class="cz-price">${esc(c.price)}</b>`:''}<div class="cz-btns">${c.link&&c.status!=='soon'?`<a class="pbtn pbtn-main" href="${esc(c.link)}" target="_blank" rel="noopener">${tx('Enroll now','سجّل الآن')}<span>${I.ne}</span></a>`:''}<button class="pbtn ${c.link&&c.status!=='soon'?'pbtn-ghost':'pbtn-main'}" data-act="courseLead" data-id="${c.id}">${I.mail}<span>${c.status==='soon'?tx('Notify me when it opens','بلّغني عند الإطلاق'):tx('Register interest','سجّل اهتمامك')}</span></button></div></div>
+    <div class="cz-buy"><div class="cz-pr">${priceHTML(c,1)}${(()=>{const P=coursePrice(c);return P&&P.until?`<small class="cz-until">${tx('Offer ends','العرض ينتهي')} ${esc(fmtDay(P.until))}</small>`:''})()}${c.free||(!(+c.priceNum)&&!(c.regions||[]).length)?'':ctrySel()}</div><div class="cz-btns">${(coursePrice(c)||{}).link||c.link?'':''}${((coursePrice(c)||{}).link||c.link)&&c.status!=='soon'?`<a class="pbtn pbtn-main" href="${esc((coursePrice(c)||{}).link||c.link)}" target="_blank" rel="noopener">${tx('Enroll now','سجّل الآن')}<span>${I.ne}</span></a>`:''}<button class="pbtn ${c.link&&c.status!=='soon'?'pbtn-ghost':'pbtn-main'}" data-act="courseLead" data-id="${c.id}">${I.mail}<span>${c.status==='soon'?tx('Notify me when it opens','بلّغني عند الإطلاق'):tx('Register interest','سجّل اهتمامك')}</span></button></div></div>
     </div></div></div>`;
   el.style.display='grid';document.body.style.overflow='hidden';resolveMedia(el);
   if(!REDUCE){gsap.fromTo('.wv-bg',{autoAlpha:0},{autoAlpha:1,duration:.35});gsap.fromTo('.wv-box',{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:'expo.out'})}
@@ -3915,7 +3959,7 @@ async function importHtml(file,mode){let txt;try{txt=await file.text()}catch(e){
     if(im&&/^data:image\//.test(im)){try{const f=new File([dataToBlob(im)],'cover.jpg',{type:im.slice(5,im.indexOf(';'))});const small=await readImage(f,1400);p.cover=await apiUploadPublic(dataToBlob(small),'cover.jpg');scheduleSite();if(DASH.post===p.id)rerenderAdm()}catch(e){}}
     else if(im){p.cover=im;scheduleSite();rerenderAdm()}}}
 /* ---------- admin: courses ---------- */
-function newCourse(){return{id:uid(),title:L('',''),desc:L('',''),about:L('',''),level:L('',''),duration:L('',''),lessons:'',price:'',status:'open',link:'',video:'',cover:'',curriculum:L('',''),published:true}}
+function newCourse(){return{id:uid(),title:L('',''),desc:L('',''),about:L('',''),level:L('',''),duration:L('',''),lessons:'',price:'',priceNum:'',cur:'USD',disc:'',discUntil:'',free:false,regions:[],status:'open',link:'',video:'',cover:'',curriculum:L('',''),published:true}}
 function coursesAdminHTML(){const cs=SITE.courses||[];
   return `<div class="adm" data-adm="courses">${admTop(tx('Courses','الكورسات'),tx('Show your courses. Visitors can enroll through your link or leave their email and WhatsApp.','اعرض كورساتك. الزائر يسجّل من رابطك أو يترك إيميله ورقم واتساب.'),basePath()+'?courses',t('aView'),I.globe)}
   <section class="card adm-card"><h3>${tx('Courses page','صفحة الكورسات')}</h3><div class="adm-fields">${afL('coursesPage.title',tx('Title','العنوان'))}${afL('coursesPage.desc',tx('Description','الوصف'),1)}</div></section>
@@ -3927,7 +3971,13 @@ function courseEdHTML(c,i,n){const v=vidInfo(c.video),cv=c.cover||(v&&v.thumb)||
   return `<div class="we ${c.published===false?'hid':''}" data-cid="${c.id}" style="--cc:${hashC(c.id)}"><button class="we-cover" data-act="blUp" data-target="courseCover">${cv?imgTag(cv,'','',600):`<span class="we-ph">${I.play}</span>`}<small>${I.upload}${tx('Cover','الغلاف')}</small></button>
   <div class="we-f"><label class="af"><span>${tx('Title','العنوان')}</span>${l('title',tx('Course name','اسم الكورس'))}</label><label class="af"><span>${tx('Short description','وصف قصير')}</span>${l('desc','',1)}</label>
   <div class="we-r3"><label class="af"><span>${tx('Level','المستوى')}</span>${l('level',tx('Beginner','مبتدئ'))}</label><label class="af"><span>${tx('Duration','المدة')}</span>${l('duration',tx('6 hours','٦ ساعات'))}</label><label class="af"><span>${tx('Lessons','عدد الدروس')}</span>${r('lessons','12',1)}</label></div>
-  <div class="we-r3"><label class="af"><span>${tx('Price','السعر')}</span>${r('price',tx('1,500 EGP · Free','1500 جنيه · مجاني'))}</label><div class="af"><span>${tx('Status','الحالة')}</span>${seg('cost_'+c.id,[['open',tx('Open','متاح')],['soon',tx('Soon','قريبًا')]],c.status==='soon'?'soon':'open','seg-sm')}</div><label class="af"><span>${tx('Enroll link','رابط التسجيل')}</span>${r('link','https://…',1)}</label></div>
+  <div class="cz-adm"><div class="cz-adm-h"><b>${tx('Pricing','التسعير')}</b><label class="af-row"><span>${tx('Free course','كورس مجاني')}</span><label class="tgl"><input type="checkbox" data-cpf="free" ${c.free?'checked':''}><span></span></label></label></div>
+   ${c.free?'':`<div class="we-r3"><label class="af"><span>${tx('Base price','السعر الأساسي')}</span><input class="afi" type="number" min="0" step="any" dir="ltr" data-cpf="priceNum" value="${esc(c.priceNum||'')}" placeholder="100"></label><label class="af"><span>${tx('Currency','العملة')}</span><select class="afi" data-cpf="cur">${PCURS.map(k=>`<option ${k===(c.cur||'USD')?'selected':''}>${k}</option>`).join('')}</select></label><label class="af"><span>${tx('Discount %','نسبة الخصم %')}</span><input class="afi" type="number" min="0" max="95" dir="ltr" data-cpf="disc" value="${esc(c.disc||'')}" placeholder="0"></label></div>
+   <div class="we-r3"><label class="af"><span>${tx('Discount ends (optional)','الخصم ينتهي (اختياري)')}</span><input class="afi" type="date" dir="ltr" data-cpf="discUntil" value="${esc(c.discUntil||'')}"></label></div>
+   <div class="cz-regs"><div class="cz-adm-h"><span>${tx('Price per country (optional) — otherwise converted automatically from the base price','سعر لكل دولة (اختياري) — وإلا يتحوّل تلقائيًا من السعر الأساسي بسعر الصرف')}</span><button class="btn-ghost" data-act="coRegAdd">${I.plus}<span>${tx('Add country','إضافة دولة')}</span></button></div>
+   ${(c.regions||[]).map((g,j)=>`<div class="cz-reg" data-j="${j}"><select class="afi" data-crf="cc">${CTRY.map(x=>`<option value="${x[0]}" ${x[0]===g.cc?'selected':''}>${x[2]} ${ctryName(x)}</option>`).join('')}</select><select class="afi" data-crf="cur">${PCURS.map(k=>`<option ${k===(g.cur||ctry(g.cc)[1])?'selected':''}>${k}</option>`).join('')}</select><input class="afi" type="number" min="0" step="any" dir="ltr" data-crf="price" value="${esc(g.price||'')}" placeholder="${tx('Price','السعر')}"><input class="afi" type="number" min="0" max="95" dir="ltr" data-crf="disc" value="${esc(g.disc??'')}" placeholder="${tx('Disc %','خصم %')}"><input class="afi" dir="ltr" data-crf="link" value="${esc(g.link||'')}" placeholder="${tx('Payment link (optional)','رابط دفع (اختياري)')}"><button class="icon-btn" data-act="coRegDel">${I.trash}</button></div>`).join('')}</div>
+   <div class="cz-prev">${tx('Preview','معاينة')}: ${['EG','SA','AE','US'].map(k=>{const P=coursePrice(c,k);return P&&!P.text&&!P.free?`<span>${ctry(k)[2]} <b dir="ltr">${fmtP(P.fin,P.cur)}</b>${P.d?` <s dir="ltr">${fmtP(P.base,P.cur)}</s>`:''}</span>`:''}).join('')}</div>`}</div>
+  <div class="we-r3"><div class="af"><span>${tx('Status','الحالة')}</span>${seg('cost_'+c.id,[['open',tx('Open','متاح')],['soon',tx('Soon','قريبًا')]],c.status==='soon'?'soon':'open','seg-sm')}</div><label class="af"><span>${tx('Enroll link','رابط التسجيل')}</span>${r('link','https://…',1)}</label></div>
   <label class="af"><span>${tx('Promo video (YouTube / Vimeo)','فيديو تعريفي (يوتيوب / فيميو)')}</span>${r('video','https://youtu.be/…',1)}</label>
   <label class="af"><span>${tx('About the course','عن الكورس')}</span>${l('about','',1,3)}</label>
   <label class="af"><span>${tx('Curriculum — one lesson per line, start a line with # for a section title','المحتوى — كل درس في سطر، وابدأ السطر بـ # لعنوان قسم')}</span>${l('curriculum','# Module 1\nLesson…',1,5)}</label></div>
@@ -3958,6 +4008,10 @@ function blogInput(el){
     if(f==='title'){if(!p.slugTouched&&!p.file)p.slug=slugify(el.value)||p.id;if(!p.langTouched&&el.value.trim()){p.lang=isArText(el.value)?'ar':'en';const sg=$('.seg[data-seg=plang]');if(sg){$$('button',sg).forEach(b=>{const on=b.dataset.v===p.lang;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});positionSeg(sg,true)}}const h=$('.adm-top h2');if(h)h.textContent=el.value||tx('New article','مقال جديد')}
     if(f==='slug')p.slugTouched=true;scheduleSite();return true}
   if(el.dataset.bf){const p=curPost(),C=p&&POSTC.get(p.id);const b=C&&(C.blocks||[]).find(x=>x.id===el.closest('[data-bid]').dataset.bid);if(b){b[el.dataset.bf]=el.value;schedulePost()}return true}
+  if(el.dataset.cpf||el.dataset.crf){const box=el.closest('[data-cid]');const c=(SITE.courses||[]).find(x=>x.id===box.dataset.cid);if(!c)return true;
+    if(el.dataset.cpf){const f=el.dataset.cpf;if(f==='free'){c.free=el.checked;scheduleSite();rerenderAdm();return true}c[f]=(f==='priceNum'||f==='disc')?(el.value===''?'':+el.value):el.value}
+    else{const g=(c.regions||[])[+el.closest('[data-j]').dataset.j];if(!g)return true;const f=el.dataset.crf;g[f]=(f==='price'||f==='disc')?(el.value===''?'':+el.value):el.value;if(f==='cc'){g.cur=ctry(g.cc)[1];const cs=el.parentElement.querySelector('[data-crf=cur]');if(cs)cs.value=g.cur}}
+    const pv=$('.cz-prev',box);if(pv)pv.innerHTML=tx('Preview','معاينة')+': '+['EG','SA','AE','US'].map(k=>{const P=coursePrice(c,k);return P&&!P.text&&!P.free?`<span>${ctry(k)[2]} <b dir="ltr">${fmtP(P.fin,P.cur)}</b>${P.d?` <s dir="ltr">${fmtP(P.base,P.cur)}</s>`:''}</span>`:''}).join('');scheduleSite();return true}
   if(el.dataset.cf){const c=(SITE.courses||[]).find(x=>x.id===el.closest('[data-cid]').dataset.cid);if(!c)return true;const f=el.dataset.cf;if(el.hasAttribute('data-l'))setL(c,f,el.value);else c[f]=el.value.trim();scheduleSite();return true}
   return false}
 function blogSeg(name,v){
@@ -3972,7 +4026,7 @@ function blogAct(a,e){const act=a.dataset.act;const pidEl=a.closest&&a.closest('
   case 'postShare':{const u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(()=>{})}else(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast(t('copied'),u)).catch(()=>{});return true}
   case 'copyPrompt':{const pre=a.closest('.pa-prompt').querySelector('pre');(navigator.clipboard?navigator.clipboard.writeText(pre.textContent):Promise.reject()).then(()=>{const s=a.querySelector('span');const o=s.textContent;s.textContent=tx('Copied','تم النسخ');a.classList.add('ok');setTimeout(()=>{s.textContent=o;a.classList.remove('ok')},1600)}).catch(()=>{});return true}
   case 'openCourse':e.preventDefault();openCourse(a.dataset.id,a);return true;
-  case 'courseLead':{const c=(SITE.courses||[]).find(x=>x.id===a.dataset.id);if(!c)return true;const tt=gl(c.title,true);if(getLead()&&!e.shiftKey){logLead('course',tt,c.id);toast(tx('Thanks! You are on the list.','شكرًا! تم تسجيلك.'),tt);return true}openLead({type:'course',title:tt,id:c.id});return true}
+  case 'courseLead':{const c=(SITE.courses||[]).find(x=>x.id===a.dataset.id);if(!c)return true;const P0=coursePrice(c);const tt=gl(c.title,true)+(P0&&P0.cur?` · ${ctry(P0.cc)[0]} ${P0.fin} ${P0.cur}`:'');if(getLead()&&!e.shiftKey){logLead('course',tt,c.id);toast(tx('Thanks! You are on the list.','شكرًا! تم تسجيلك.'),tt);return true}openLead({type:'course',title:tt,id:c.id});return true}
   case 'lmClose':closeLead();return true;
   /* admin: blog */
   case 'blNew':{const p=newPost('blocks');POSTC.set(p.id,{kind:'blocks',blocks:[{id:uid(),type:'p',v:''}]});scheduleSite();openPostEd(p.id).then(()=>{const i=$('[data-pf=title]');i&&i.focus()});return true}
@@ -3990,6 +4044,8 @@ function blogAct(a,e){const act=a.dataset.act;const pidEl=a.closest&&a.closest('
   case 'blkDel':{const p=curPost(),C=p&&POSTC.get(p.id);const id=a.closest('[data-bid]').dataset.bid;C.blocks=C.blocks.filter(x=>x.id!==id);schedulePost();rerenderAdm();return true}
   /* admin: courses */
   case 'coAdd':{const c=newCourse();(SITE.courses=SITE.courses||[]).unshift(c);scheduleSite();rerenderAdm();const n=$(`[data-cid="${c.id}"]`);if(n){n.scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'});const f=$('input[data-cf=title]',n);f&&f.focus({preventScroll:true})}return true}
+  case 'coRegAdd':if(C0){const used=(C0.regions||[]).map(g=>g.cc);const nx=CTRY.find(x=>!used.includes(x[0]))||CTRY[0];(C0.regions=C0.regions||[]).push({cc:nx[0],cur:nx[1],price:'',disc:'',link:''});scheduleSite();rerenderAdm()}return true;
+  case 'coRegDel':if(C0){C0.regions.splice(+a.closest('[data-j]').dataset.j,1);scheduleSite();rerenderAdm()}return true;
   case 'coHide':if(C0){C0.published=C0.published===false;scheduleSite();rerenderAdm()}return true;
   case 'coMove':if(C0){const L0=SITE.courses,i=L0.indexOf(C0),j=i+(+a.dataset.d);if(j>=0&&j<L0.length){L0.splice(i,1);L0.splice(j,0,C0);scheduleSite();rerenderAdm()}}return true;
   case 'coDel':if(C0){if(!a.classList.contains('arm')){a.classList.add('arm');setTimeout(()=>a.isConnected&&a.classList.remove('arm'),3000);return true}SITE.courses=SITE.courses.filter(x=>x!==C0);scheduleSite();rerenderAdm()}return true;
@@ -4000,6 +4056,7 @@ function blogAct(a,e){const act=a.dataset.act;const pidEl=a.closest&&a.closest('
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='lmF'){e.preventDefault();submitLead(e.target)}});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='blFile'&&el.files&&el.files[0]){const f=el.files[0];el.value='';importHtml(f,BL_FILE_MODE)}else if(el.id==='blPdf'&&el.files&&el.files[0]){const f=el.files[0];el.value='';uploadPdf(f)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#lm')&&$('#lm').style.display==='grid')closeLead();if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('pcz')){e.preventDefault();openCourse(e.target.dataset.id,e.target)}});
+document.addEventListener('change',e=>{const el=e.target;if(el.matches&&el.matches('[data-act-change="cc"]')){lsSet('qt-cc',el.value);const open=$('#wv')&&$('#wv').style.display==='grid'?$('#wv .cz-info'):null;const cid=open?($('[data-act=courseLead]',open)||{}).dataset:null;const y=scrollY;renderAll();if(VIEW==='courses'||VIEW==='home')revealCards();scrollTo(0,y);if(cid&&cid.id)openCourse(cid.id)}});
 
 function dashHTML(){if(!admin)return docsDashHTML();const tabs=`<div class="dtabs">${seg('dtab',[['docs',t('aTabDocs')],['site',t('aTabSite')],['blog',tx('Blog','المدونة')],['courses',tx('Courses','الكورسات')],['book',t('aTabBook')],['leads',tx('Leads','العملاء')]],DASH.tab||'docs')}</div>`;
   return tabs+(DASH.tab==='site'?siteAdminHTML():DASH.tab==='book'?bookAdminHTML():DASH.tab==='blog'?blogAdminHTML():DASH.tab==='courses'?coursesAdminHTML():DASH.tab==='leads'?leadsAdminHTML():docsDashHTML())}
