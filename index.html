@@ -1551,6 +1551,18 @@ body.shake #app{animation:shk .45s}
 .fl-vid.live .fl-pl svg{width:11px;height:11px}
 .fl-vid .fl-media{position:relative}
 
+/* discount badge: shifting color, gold number */
+@property --dh{syntax:'<angle>';inherits:false;initial-value:0deg}
+.cp-d{position:relative}
+.cp-d,.pcz-boom.d{background:#120F0A!important;color:transparent!important;isolation:isolate;box-shadow:0 0 22px -4px hsl(330 95% 62% / .7);animation:dglow 3s linear infinite}
+.pcz-boom.d{animation:dglow 3s linear infinite,wob 2.4s ease-in-out infinite}
+.cp-d::before,.pcz-boom.d::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;z-index:-1;padding:1.5px;background:conic-gradient(from var(--dh),#FF4D8D,#FFB020,#B6F24A,#22D3EE,#8B6CFF,#FF4D8D);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:dspin 3s linear infinite}
+.cp-d b,.pcz-boom.d b{font-weight:900;background:linear-gradient(180deg,#FFF3C4 0%,#E9C46A 45%,#B8892C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.pcz-boom.d{color:#fff!important}
+@keyframes dspin{to{--dh:360deg}}
+@keyframes dglow{0%{box-shadow:0 0 22px -4px hsl(330 95% 62% / .75)}25%{box-shadow:0 0 22px -4px hsl(40 95% 55% / .75)}50%{box-shadow:0 0 22px -4px hsl(85 85% 55% / .75)}75%{box-shadow:0 0 22px -4px hsl(190 90% 55% / .75)}100%{box-shadow:0 0 22px -4px hsl(330 95% 62% / .75)}}
+@media (prefers-reduced-motion:reduce){.cp-d,.pcz-boom.d,.cp-d::before,.pcz-boom.d::before{animation:none}}
+
 /* toasts */
 #toasts{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:0 18px 40px -16px rgba(16,24,40,.35)}
@@ -3882,7 +3894,7 @@ function burstFw(x,y,cs){const ps=PFX.ps;const n=60;for(let i=0;i<n;i++){const a
 function fireworks(x,y,label){pfxInit();const ps=PFX.ps;const sets=[['#FF4D8D','#FFB3CC'],['#B6F24A','#E9FD9C'],['#22D3EE','#B8F3FF'],['#FFB020','#FFE08A'],['#8B6CFF','#D4C8FF']];
   for(let k=0;k<5;k++){const tx=rnd(innerWidth*.15,innerWidth*.85);setTimeout(()=>{ps.push({t:'rocket',x:tx,y:innerHeight+10,vx:rnd(-1,1),vy:-rnd(13,17),g:.22,drag:.995,life:1,decay:.004,s:2,c:'#FFF',cs:sets[k%sets.length],rot:0,vr:0});pfxRun()},k*230)}
   for(let i=0;i<50;i++){const a=rnd(0,6.283),sp=rnd(2,9);ps.push({t:'conf',x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-4,g:.2,drag:.965,life:1,decay:rnd(.008,.014),s:rnd(6,10),c:CONF[i%CONF.length],rot:rnd(0,6),vr:rnd(-.3,.3)})}
-  if(label)ps.push({t:'txt',txt:label,x,y:y-10,vx:0,vy:-2.2,g:.02,drag:.99,life:1,decay:.012,s:46,c:'#FF4D8D',rot:0,vr:0});pfxRun()}
+  if(label)ps.push({t:'txt',txt:label,x,y:y-10,vx:0,vy:-2.2,g:.02,drag:.99,life:1,decay:.012,s:46,c:'#E9C46A',rot:0,vr:0});pfxRun()}
 /* ---------- toy bomb that sticks to the cursor near free courses ---------- */
 const BOMB={el:null,x:-200,y:-200,tx:-200,ty:-200,on:false,raf:0,spk:0};
 const boomed=id=>{const l=lsGet('qt-boom')||[];return l.includes(id)};
@@ -3994,10 +4006,10 @@ function coursePrice(c,cc){if(c.free)return{free:true};cc=cc||visitorCC();const 
   else{const bp=+c.priceNum;if(!bp)return c.price?{text:String(c.price)}:null;const from=c.cur||'USD';cur=C[1];base=from===cur?bp:niceRound(bp/(FXA[from]||1)*(FXA[cur]||1),cur);disc=+c.disc||0}
   const d=discOn(c,disc,c.discUntil);const fin=d?niceRound(base*(1-d/100),cur):base;return{cur,base,fin,d,link,cc,until:d&&c.discUntil?c.discUntil:''}}
 function priceHTML(c,big){const P=coursePrice(c);if(!P)return '';if(P.free)return `<span class="cp ${big?'big':''}"><b class="cp-f">${tx('Free','مجاني')}</b></span>`;if(P.text)return `<span class="cp ${big?'big':''}"><b class="cp-f">${esc(P.text)}</b></span>`;
-  return `<span class="cp ${big?'big':''}"><b class="cp-f" dir="ltr">${fmtP(P.fin,P.cur)}</b>${P.d?`<s dir="ltr">${fmtP(P.base,P.cur)}</s><i class="cp-d">-${P.d}%</i>`:''}</span>`}
+  return `<span class="cp ${big?'big':''}"><b class="cp-f" dir="ltr">${fmtP(P.fin,P.cur)}</b>${P.d?`<s dir="ltr">${fmtP(P.base,P.cur)}</s><i class="cp-d"><b>-${P.d}%</b></i>`:''}</span>`}
 function ctrySel(){const cc=visitorCC();return `<label class="cz-cc">${flagImg(cc)}<select data-act-change="cc" aria-label="${tx('Country','الدولة')}">${CTRY.map(c=>`<option value="${c[0]}" ${c[0]===cc?'selected':''}>${ctryName(c)} · ${c[1]}</option>`).join('')}</select></label>`}
 /* ---------- public: courses ---------- */
-function courseCard(c){const col=hashC(c.id),v=vidInfo(c.video),cv=c.cover||(v&&v.thumb)||'';const P=coursePrice(c)||{};return `<article class="pcz ${c.free?'is-free':P.d?'is-disc':''}" style="--cc:${col}" data-act="openCourse" data-id="${c.id}" data-free="${c.free?1:0}" data-disc="${P.d||0}" tabindex="0" role="button">${c.free?`<span class="pcz-boom">${tx('FREE','مجاني')} 🎁</span>`:P.d?`<span class="pcz-boom d">-${P.d}% 🔥</span>`:''}
+function courseCard(c){const col=hashC(c.id),v=vidInfo(c.video),cv=c.cover||(v&&v.thumb)||'';const P=coursePrice(c)||{};return `<article class="pcz ${c.free?'is-free':P.d?'is-disc':''}" style="--cc:${col}" data-act="openCourse" data-id="${c.id}" data-free="${c.free?1:0}" data-disc="${P.d||0}" tabindex="0" role="button">${c.free?`<span class="pcz-boom">${tx('FREE','مجاني')} 🎁</span>`:P.d?`<span class="pcz-boom d"><b>-${P.d}%</b> 🔥</span>`:''}
   <div class="pcz-media">${cv?imgTag(cv,'','',1000):genArt(gl(c.title,true),col)}<span class="pcz-st ${c.status==='soon'?'soon':''}">${c.status==='soon'?tx('Coming soon','قريبًا'):tx('Open now','متاح الآن')}</span>${v?`<span class="pcz-play">${I.play}</span>`:''}</div>
   <div class="pcz-info"><div class="pcz-tags">${[gl(c.level,true),gl(c.duration,true),c.lessons?tx(c.lessons+' lessons',c.lessons+' درس'):''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
   <h3>${esc(gl(c.title,true)||tx('Untitled course','كورس بدون عنوان'))}</h3>${gl(c.desc,true)?`<p>${esc(gl(c.desc,true))}</p>`:''}
