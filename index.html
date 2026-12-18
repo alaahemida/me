@@ -1563,6 +1563,45 @@ body.shake #app{animation:shk .45s}
 @keyframes dglow{0%{box-shadow:0 0 22px -4px hsl(330 95% 62% / .75)}25%{box-shadow:0 0 22px -4px hsl(40 95% 55% / .75)}50%{box-shadow:0 0 22px -4px hsl(85 85% 55% / .75)}75%{box-shadow:0 0 22px -4px hsl(190 90% 55% / .75)}100%{box-shadow:0 0 22px -4px hsl(330 95% 62% / .75)}}
 @media (prefers-reduced-motion:reduce){.cp-d,.pcz-boom.d,.cp-d::before,.pcz-boom.d::before{animation:none}}
 
+/* ===== v6: layout editor, photo & social styling, element toggles ===== */
+.fl-edit{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--ink);border:1px dashed var(--line-2);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.fl-edit svg{width:14px;height:14px}.fl-edit.on{border-style:solid;border-color:#AEDF22;background:#AEDF22;color:#1C2600}
+body.fl-editing .fl-n{outline:1.5px dashed rgba(174,223,34,.7);outline-offset:4px}
+body.fl-editing .fl-n::after{content:"⠿";position:absolute;top:-12px;inset-inline-start:50%;translate:-50% 0;width:24px;height:18px;border-radius:6px;background:#AEDF22;color:#1C2600;font-size:12px;display:grid;place-items:center;line-height:1}
+/* photo */
+.fl-avatar{padding:var(--av-bw,6px)!important;background:var(--av-bg,var(--fl-bg))!important}
+.fl-avatar.av-circle,.fl-avatar.av-circle .fl-av{border-radius:50%!important}
+.fl-avatar.av-rounded{border-radius:28%!important}.fl-avatar.av-rounded .fl-av{border-radius:24%}
+.fl-avatar.av-square{border-radius:6px!important}.fl-avatar.av-square .fl-av{border-radius:3px}
+.fl-avatar.av-hex{border-radius:0!important;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);box-shadow:none!important}.fl-avatar.av-hex .fl-av{border-radius:0;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.fl-avatar.av-hex .fl-ring{display:none}
+.fl-avatar{box-shadow:0 0 0 1px color-mix(in srgb,var(--av-ring,#B6F24A) 50%,transparent),0 0 60px -10px color-mix(in srgb,var(--av-ring,#B6F24A) 60%,transparent),0 24px 60px -24px rgba(0,0,0,.8)!important}
+.fl-avatar.av-noglow{box-shadow:0 0 0 1px color-mix(in srgb,var(--av-ring,#B6F24A) 50%,transparent),0 24px 60px -24px rgba(0,0,0,.8)!important}
+.fl-ring{border-color:color-mix(in srgb,var(--av-ring,#B6F24A) 50%,transparent)}
+.fl-avatar.av-rounded .fl-ring{border-radius:30%}.fl-avatar.av-square .fl-ring{border-radius:10px}
+.fl-chip{font-size:var(--av-ns,12px)}
+/* social icons */
+.fl-soc{gap:var(--soc-g,10px)}
+.fl-soc .fl-s{width:var(--soc-s,46px);height:var(--soc-s,46px);background:var(--bc);color:var(--bfg,#fff);border:0}
+.fl-soc .fl-s svg{width:var(--soc-i,20px);height:var(--soc-i,20px)}
+.soc-circle .fl-s{border-radius:50%!important}.soc-rounded .fl-s{border-radius:28%!important}.soc-square .fl-s{border-radius:6px!important}.soc-pill .fl-s{border-radius:99px!important;width:calc(var(--soc-s,46px) * 1.6)}
+.soc-solid .fl-s{background:var(--soc-bg,#fff);color:var(--soc-fg,#111);box-shadow:none}
+.soc-outline .fl-s{background:transparent;color:var(--bc);box-shadow:inset 0 0 0 2px var(--bc)}
+.soc-ghost .fl-s{background:transparent;color:var(--soc-fg,var(--bc));box-shadow:none}
+.pc-icons.fl-soc{padding:0;justify-content:center}
+.pc-icons .fl-s{width:calc(var(--soc-s,46px) * 1.35);height:calc(var(--soc-s,46px) * 1.35)}
+.pc-icons .fl-s svg{width:calc(var(--soc-i,20px) * 1.3);height:calc(var(--soc-i,20px) * 1.3)}
+.pc-icons.soc-pill .fl-s{width:calc(var(--soc-s,46px) * 2.1)}
+/* admin */
+.fa-els{display:flex;flex-wrap:wrap;gap:6px}
+.fa-el{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;cursor:pointer}
+.fa-el input{accent-color:#AEDF22;margin:0}
+.fa-nets{display:flex;flex-direction:column;gap:8px}
+.fa-net{display:grid;grid-template-columns:40px 110px 1fr 1fr;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--panel-2)}
+.fa-ni{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}.fa-ni svg{width:17px;height:17px}
+.fa-net .af>span{display:none}
+@media (max-width:720px){.fa-net{grid-template-columns:40px 1fr}.fa-net .af{grid-column:span 1}}
+
 /* toasts */
 #toasts{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:0 18px 40px -16px rgba(16,24,40,.35)}
@@ -3385,7 +3424,7 @@ function homeHTML(){const P=SITE.profile,B=SITE.booking,ws=visWorks();const cats
   ${pubPosts().length?`<section class="ps" id="blog"><div class="ps-h"><div><h2>${tx('Latest articles','أحدث المقالات')}</h2><p>${esc(gl(SITE.blog.desc,true))}</p></div><a class="pbtn pbtn-ghost sm" href="?blog">${tx('All articles','كل المقالات')}<span>${I.ne}</span></a></div><div class="pp-grid">${pubPosts().slice(0,3).map(p=>postCard(p)).join('')}</div></section>`:''}
   ${pubCourses().length?`<section class="ps" id="courses"><div class="ps-h"><div><h2>${tx('Courses','الكورسات')}</h2><p>${esc(gl(SITE.coursesPage.desc,true))}</p></div><a class="pbtn pbtn-ghost sm" href="?courses">${tx('All courses','كل الكورسات')}<span>${I.ne}</span></a></div><div class="pcz-grid">${pubCourses().slice(0,3).map(courseCard).join('')}</div></section>`:''}
   ${B.enabled!==false?`<section class="ps"><a class="pb-card" href="?book"><div class="pb-deco">${decoWheel()}</div><div class="pb-txt"><span class="pb-pill">${t('pFree')}</span><h2>${esc(gl(B.title,true))}</h2><p>${esc(gl(B.desc,true))}</p><span class="pbtn pbtn-main">${I.cal}<span>${t('pPick')}</span></span></div></a></section>`:''}
-  <section class="ps" id="contact"><div class="pc"><h2>${t('pContactT')}</h2><p>${t('pContactS')}</p><div class="pc-icons">${contactLinks().map(l=>`<a class="pc-i" style="--bc:${l.c}" href="${esc(l.href)}" target="_blank" rel="noopener" title="${t('c_'+l.k)}" aria-label="${t('c_'+l.k)}">${l.ic}</a>`).join('')}</div></div></section>`}
+  <section class="ps" id="contact"><div class="pc"><h2>${t('pContactT')}</h2><p>${t('pContactS')}</p><div class="pc-icons fl-soc ${socCls()}" style="${socVars()}">${contactLinks().map(l=>`<a class="pc-i fl-s" style="${socItemVars(l)}" href="${esc(l.href)}" target="_blank" rel="noopener" title="${t('c_'+l.k)}" aria-label="${t('c_'+l.k)}">${l.ic}</a>`).join('')}</div></div></section>`}
 function pubFoot(){const P=SITE.profile;return `<footer class="pf"><span class="pf-l"><span class="logo-sm">${LOGO}</span>© ${new Date().getFullYear()} ${esc(gl(P.name,true))}. ${t('pRights')}</span><nav class="pf-n">${pubPosts().length?`<a href="?blog">${tx('Blog','المدونة')}</a>`:''}${pubCourses().length?`<a href="?courses">${tx('Courses','الكورسات')}</a>`:''}${SITE.booking.enabled!==false?`<a href="?book">${t('pBookShort')}</a>`:''}</nav><span class="pf-r">${contactLinks().filter(l=>l.k!=='whatsapp'&&l.k!=='email').map(l=>`<a class="icon-btn" href="${esc(l.href)}" target="_blank" rel="noopener" aria-label="${t('c_'+l.k)}">${l.ic}</a>`).join('')}<button class="icon-btn" data-act="openLogin" aria-label="${t('adminT')}" title="${t('adminT')}">${I.lock}</button></span></footer>
   ${waLink()?`<a class="pwa" href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>`:''}`}
 function renderPublic(){document.body.classList.add('pub');const nm=gl(SITE.profile.name,true);
@@ -3588,7 +3627,7 @@ function siteAdminHTML(){const P=SITE.profile;
   <section class="card adm-card"><h3>${t('aContact')}</h3><div class="adm-grid">${afR('contact.whatsapp',t('c_whatsapp'),'+20…','tel')}${afR('contact.email',t('c_email'),'you@email.com','email')}${['linkedin','instagram','behance','youtube','vimeo','tiktok','x'].map(k=>afR('contact.'+k,t('c_'+k),'https://')).join('')}</div></section>
   <section class="card adm-card"><div class="adm-h"><h3>${tx('Award','الجائزة')}</h3><label class="tgl"><input type="checkbox" data-awshow ${SITE.award.show!==false?'checked':''}><span></span></label></div><div class="adm-prof"><button class="we-cover bl-cover" data-act="admUp" data-target="awardImg">${SITE.award.image&&SITE.award.image!==AW_DEF?imgTag(SITE.award.image,'','',600):`<img src="${AW_DEF}" alt="">`}<small>${I.upload}${tx('Image','الصورة')}</small></button>
     <div class="adm-fields">${afL('award.place',tx('Place','المركز'))}${afR('award.org',tx('Competition','المسابقة'),'DA 2026')}${afR('award.category',tx('Category','الفئة'),'AI-Assisted Design · Professionals')}${afR('award.project',tx('Project name','اسم المشروع'),'MiMs - Ai Short Film')}${afR('award.by',tx('By','بواسطة'),'Alaa Hemida')}${afR('award.link',tx('Project link','رابط المشروع'),'https://…')}${afR('award.cert',tx('Certificate link','رابط شهادة الفوز'),'https://…')}</div></div></section>
-  ${flowAdminHTML()}
+  ${avAdminHTML()}${socAdminHTML()}${flowAdminHTML()}
   <section class="card adm-card"><h3>${t('aReel')}</h3>${afR('reel',t('aReelUrl'),'https://youtu.be/…')}</section>
   <section class="card adm-card"><div class="adm-h"><h3>${t('aWorks')} <small class="muted">${tx('★ = featured on top · link = opens on Behance','★ = مشروع مميز يظهر في الأعلى · الرابط = يفتح في Behance')}</small></h3><button class="btn-lime" data-act="admAddW">${I.plus}<span>${t('aAddWork')}</span></button></div>
     <div class="adm-works">${SITE.works.length?SITE.works.map((w,i)=>workEd(w,i,SITE.works.length)).join(''):`<p class="muted">${t('aEmptyWorks')}</p>`}</div></section>
@@ -3644,6 +3683,10 @@ function pubAct(a,e){if(blogAct(a,e))return true;const act=a.dataset.act;const w
   case 'flUp':{FL_UP={id:a.dataset.id,k:a.dataset.k,kind:a.dataset.kind};const fi=$('#flFile');if(fi){fi.accept=a.dataset.kind==='audio'?'audio/*,.mp3,.m4a,.wav':'image/*';fi.click()}return true}
   case 'flClr':{const c=flCard(a.dataset.id);delete c[a.dataset.k];if(a.dataset.k==='music')delete c.musicName;scheduleSite();rerenderAdm();const det=$(`.fa-c[data-fid="${a.dataset.id}"]`);if(det)det.open=true;return true}
   case 'flClrG':{const F=SITE.flow||{};delete F[a.dataset.k];scheduleSite();rerenderAdm();return true}
+  case 'flEdit':flToggleEdit();return true;
+  case 'flPosReset':flPosReset();return true;
+  case 'socClr':{const o=(SITE.flow||{}).soc||{};if(a.dataset.net){if(o.c&&o.c[a.dataset.net])delete o.c[a.dataset.net][a.dataset.k]}else delete o[a.dataset.k];scheduleSite();rerenderAdm();return true}
+  case 'avClr':{const o=(SITE.flow||{}).av||{};delete o[a.dataset.k];scheduleSite();rerenderAdm();return true}
   case 'flResetAll':toast(tx('Layout reset on the home page','تمت إعادة الترتيب في الصفحة الرئيسية'),'');return true;
   case 'flFocus':e.preventDefault();flFocus(a.dataset.n);return true;
   case 'flReset':flLayout(true);if(!REDUCE)gsap.from('.fl-n',{scale:.92,duration:.5,ease:'back.out(2)',stagger:.03});return true;
@@ -3677,6 +3720,7 @@ function pubSeg(name,v){
   if(name==='lang'&&pubView()){S.lang=v;lsSet('qt-lang',v);const y=scrollY;renderAll();viewInit();scrollTo(0,y);return true}
   if(name==='wcat'){filterWorks(v);return true}
   if(name==='dtab'){DASH.tab=v;DASH.post=null;if(v==='leads')loadLeads();try{sessionStorage.setItem('qt-dtab',v)}catch(e){}if(v!=='docs'&&!SITE_SYNC)loadSite();if(v==='book')loadBookings();renderAll();if(!REDUCE)gsap.from('.adm,.dash-h,.dash-tools,.dash-grid',{y:16,autoAlpha:0,duration:.5,ease:'expo.out',stagger:.05});return true}
+  if(name==='socshape'||name==='socmode'||name==='avshape'){const F=SITE.flow=SITE.flow||{};if(name==='avshape'){F.av=F.av||{};F.av.shape=v}else{F.soc=F.soc||{};F.soc[name==='socshape'?'shape':'mode']=v}scheduleSite();return true}
   if(name==='flstyle'){SITE.flow=SITE.flow||{};SITE.flow.style=v;scheduleSite();return true}
   if(name==='sdlang'){SITE.lang=v;scheduleSite();return true}
   if(name==='bdur'){SITE.booking.duration=+v;scheduleSite();return true}
@@ -3728,15 +3772,15 @@ function flowNodeHTML(id){const P=SITE.profile,B=SITE.booking,A=SITE.award;const
     <div class="fl-aw"><div class="fl-awf">${(A.image||AW_DEF).match(/^(pub|gd):/)?imgTag(A.image,'','',700,1):`<img src="${esc(A.image||AW_DEF)}" alt="" loading="lazy">`}</div><img class="fl-tro" src="trophy-gold.png" alt="" aria-hidden="true"></div>
     <div class="fl-awt"><b class="fl-place">${esc(gl(A.place,true))}</b><span dir="ltr">${esc(A.project)}</span><small dir="ltr">${esc(A.category)}</small></div>
     <div class="fl-bar">${A.link?`<a class="fl-awb" href="${esc(A.link)}" target="_blank" rel="noopener">${I.ne}<span>${tx('View project','عرض المشروع')}</span></a>`:''}${A.cert?`<a class="fl-tag fl-awc" href="${esc(A.cert)}" target="_blank" rel="noopener">${tx('Certificate','الشهادة')}</a>`:''}</div>`;
-  case 'social':{const L0=contactLinks().filter(l=>l.k!=='whatsapp');return `${head(I.globe,flT(id,'title',tx('Social','حساباتي')),FLC.blue)}<div class="fl-soc">${L0.map(l=>`<a class="fl-s" style="--bc:${l.c}" href="${esc(l.href)}" target="_blank" rel="noopener" title="${t('c_'+l.k)}" aria-label="${t('c_'+l.k)}">${l.ic}</a>`).join('')}</div>`}
+  case 'social':{const L0=contactLinks().filter(l=>l.k!=='whatsapp');return `${head(I.globe,flT(id,'title',tx('Social','حساباتي')),FLC.blue)}<div class="fl-soc ${socCls()}" style="${socVars()}">${L0.map(l=>`<a class="fl-s" style="${socItemVars(l)}" href="${esc(l.href)}" target="_blank" rel="noopener" title="${t('c_'+l.k)}" aria-label="${t('c_'+l.k)}">${l.ic}</a>`).join('')}</div>`}
   case 'call':return `${head(I.cal,flT(id,'title',tx('Free call','مكالمة مجانية')),FLC.cyan)}<div class="fl-call"><b dir="auto">${esc(flT(id,'text',gl(B.title,true)))}</b>${flT(id,'sub',gl(B.desc,true))?`<p dir="auto">${esc(flT(id,'sub',gl(B.desc,true)))}</p>`:''}<div class="fl-bar">${flT(id,'tags',(B.duration||30)+' '+tx('min','دقيقة')+', Google Meet').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="fl-tag">${esc(x)}</span>`).join('')}</div><a class="fl-cta" href="?book">${I.cal}<span>${esc(flT(id,'btn',t('pBookShort')))}</span></a></div>`;
   case 'wa':return `${head(I.wa,flT(id,'title','WhatsApp'),FLC.green)}<div class="fl-wa"><div class="fl-bub" dir="auto">${esc(flT(id,'text',tx('Hi! Got an ad idea? Let’s talk 👋','أهلاً! عندك فكرة إعلان؟ كلمني 👋')))}<small>${new Date().toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})} ✓✓</small></div><span class="fl-num" dir="ltr">${esc(SITE.contact.whatsapp||'')}</span><a class="fl-cta wa" href="${waLink()}${flT(id,'msg','')?'?text='+encodeURIComponent(flT(id,'msg','')):''}" target="_blank" rel="noopener">${I.wa}<span>${esc(flT(id,'btn',tx('Start chat','ابدأ المحادثة')))}</span></a></div>`;
   }return ''}
-function flowHTML(){FL.mobile=(document.documentElement.clientWidth||innerWidth)<1000;const ids=flIds();const spokes=ids.filter(x=>x!=='avatar');
+function flowHTML(){if(FL.edit===undefined)FL.edit=!!(admin&&QS.has('arrange'));if(!admin)FL.edit=false;FL.mobile=(document.documentElement.clientWidth||innerWidth)<1000;const ids=flIds();const spokes=ids.filter(x=>x!=='avatar');
   const F=SITE.flow||{};return `<div class="fl" id="flow"><div class="fl-stage" id="flStage"><div class="fl-canvas fl-st-${F.style||'dark'}" id="flCanvas" style="--flr:${F.radius==null?18:+F.radius}px;${flVars(F)}${F.hs?`--fl-hs:${+F.hs}px;`:''}"><svg class="fl-wires" id="flWires" aria-hidden="true"><defs><filter id="flGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   ${spokes.map((id,i)=>`<path id="fle_${id}" class="fl-e" stroke="${FL_COL[id]}"/><circle r="3.2" fill="${FL_COL[id]}" filter="url(#flGlow)" class="fl-pulse"><animateMotion dur="${(2.4+(i%4)*.4).toFixed(2)}s" repeatCount="indefinite" begin="${(i*.3).toFixed(1)}s"><mpath href="#fle_${id}"/></animateMotion></circle><circle r="4.5" class="fl-dot" id="fda_${id}" stroke="${FL_COL[id]}"/><circle r="4.5" class="fl-dot" id="fdb_${id}" stroke="${FL_COL[id]}"/>`).join('')}</svg>
-  ${ids.map(id=>`<div class="fl-n fl-${id}" data-n="${id}" style="${flVars(FLCARD(id))}">${flowNodeHTML(id)}</div>`).join('')}</div></div>
-  <div class="fl-top"><span class="fl-hint">${I.move||'✥'}<span>${tx('Drag the cards — everything connects to me','اسحب الكروت — كل شيء متصل بي')}</span></span><button class="fl-reset" data-act="flReset" title="${tx('Reset','إعادة الترتيب')}">${I.refresh}</button></div></div>`}
+  ${ids.map(id=>`<div class="fl-n fl-${id} ${flHideCls(id)} ${id==='avatar'?flAvCls():''}" data-n="${id}" style="${flVars(FLCARD(id))}${id==='avatar'?flAvVars():''}">${flowNodeHTML(id)}</div>`).join('')}</div></div>
+  <div class="fl-top"><span class="fl-hint">${I.move||'✥'}<span>${tx('Drag the cards — everything connects to me','اسحب الكروت — كل شيء متصل بي')}</span></span><button class="fl-reset" data-act="flReset" title="${tx('Reset','إعادة الترتيب')}">${I.refresh}</button>${admin?`<button class="fl-edit ${FL.edit?'on':''}" data-act="flEdit">${FL.edit?I.check+`<span>${tx('Done — layout saved','تم — الترتيب محفوظ')}</span>`:I.edit||'✎'}${FL.edit?'':`<span>${tx('Arrange cards (admin)','رتّب الكروت (للمدير)')}</span>`}</button>${FL.edit?`<button class="fl-reset" data-act="flPosReset" title="${tx('Back to default layout','رجوع للترتيب الافتراضي')}">${I.trash}</button>`:''}`:''}</div></div>`}
 function flLayout(reset){const st=$('#flStage'),cv=$('#flCanvas');if(!st||!cv)return;const mob=st.clientWidth<1000;
   if(FL.mobile!==mob&&cv.dataset.built){const f=$('#flow');if(f){f.outerHTML=flowHTML();return initFlow(true)}}FL.mobile=mob;cv.dataset.built=1;
   const D=flowDefs();FL.scale=Math.min(mob?1.2:1.05,st.clientWidth/D.W);cv.style.width=D.W+'px';cv.style.transform=`scale(${FL.scale})`;cv.style.left=Math.max(0,(st.clientWidth-D.W*FL.scale)/2)+'px';cv.classList.toggle('mob',mob);
@@ -3744,9 +3788,11 @@ function flLayout(reset){const st=$('#flStage'),cv=$('#flCanvas');if(!st||!cv)re
     rows.forEach(r=>{const els=r.map(id=>$(`.fl-n[data-n="${id}"]`,cv)).filter(Boolean);if(!els.length)return;const one=els.length===1;
       els.forEach((el,i)=>{const id=el.dataset.n;const w=id==='prompt'?384:id==='avatar'?Math.min(150,flW('avatar',104)):188;el.style.width=w+'px';if(reset||!el.dataset.x){el.dataset.x=one?(400-w)/2:(i?204:8);el.dataset.y=y}flPos(el)});
       y+=Math.max(...els.map(el=>el.offsetHeight))+(r[0]==='avatar'||r[0]==='call'?46:30)})}
-  else $$('.fl-n',cv).forEach(el=>{const id=el.dataset.n,d=D.n[id];if(!d)return;const w=flW(id,d.w);if(reset||!el.dataset.x){el.dataset.x=Math.round(d.x+(d.x+d.w/2>720?d.w-w:d.x+d.w/2>500&&d.x+d.w/2<940?(d.w-w)/2:0));el.dataset.y=d.y}el.style.width=w+'px';flPos(el)});
+  else{const sp=(+((SITE.flow||{}).spread)||100)/100;$$('.fl-n',cv).forEach(el=>{const id=el.dataset.n,d=D.n[id];if(!d)return;const w=flW(id,d.w);if(reset||!el.dataset.x){let x=d.x+(d.x+d.w/2>720?d.w-w:d.x+d.w/2>500&&d.x+d.w/2<940?(d.w-w)/2:0);let y=d.y;if(sp!==1&&id!=='avatar'){const cx=720,cy=600;const mx=x+w/2,my=y+60;x=cx+(mx-cx)*sp-w/2;y=Math.max(0,cy+(my-cy)*sp-60)}el.dataset.x=Math.round(x);el.dataset.y=Math.round(y)}el.style.width=w+'px';flPos(el)})}
+  const saved=flSaved();if(saved&&(reset||!cv.dataset.applied)){$$('.fl-n',cv).forEach(el=>{const q=saved[el.dataset.n];if(q){el.dataset.x=q.x;el.dataset.y=q.y;flPos(el)}});cv.dataset.applied=1}
   flFit();flWires()}
 function flFit(){const cv=$('#flCanvas'),st=$('#flStage'),svg=$('#flWires');if(!cv)return;let mb=0;$$('.fl-n',cv).forEach(el=>{mb=Math.max(mb,+el.dataset.y+el.offsetHeight)});const H=Math.max(300,mb+30);cv.style.height=H+'px';svg.setAttribute('width',cv.offsetWidth);svg.setAttribute('height',H);st.style.height=Math.ceil(H*FL.scale)+'px'}
+function flSaved(){const P=(SITE.flow||{}).pos||{};return P[FL.mobile?'m':'d']||null}
 function flPos(el){el.style.left=el.dataset.x+'px';el.style.top=el.dataset.y+'px'}
 function flBox(id){const el=$(`.fl-n[data-n="${id}"]`);if(!el)return null;const x=+el.dataset.x,y=+el.dataset.y,w=el.offsetWidth,h=el.offsetHeight;return{x,y,w,h,cx:x+w/2,cy:y+h/2}}
 function flWires(){const H=flBox('avatar');if(!H)return;$$('.fl-e').forEach(p=>{const id=p.id.slice(4),T=flBox(id);if(!T)return;const dx=T.cx-H.cx,dy=T.cy-H.cy;let x1,y1,x2,y2,d;
@@ -3758,7 +3804,7 @@ function flType(){clearTimeout(FL.typeT);const el=$('#flType');if(!el)return;con
   let li=0,ci=0,del=false;const step=()=>{if(!el.isConnected)return;const s=lines[li];if(!del){ci++;el.textContent=s.slice(0,ci);if(ci>=s.length){del=true;FL.typeT=setTimeout(step,2600);return}FL.typeT=setTimeout(step,28+Math.random()*40)}else{ci=Math.max(0,ci-3);el.textContent=s.slice(0,ci);if(!ci){del=false;li=(li+1)%lines.length;FL.typeT=setTimeout(step,400);return}FL.typeT=setTimeout(step,14)}};
   if(REDUCE){el.textContent=lines[0];return}step()}
 function flFocus(id){const n=$(`.fl-n[data-n="${id}"]`);if(!n)return;n.scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'});n.parentNode.appendChild(n);if(!REDUCE)gsap.fromTo(n,{scale:1.06},{scale:1,duration:.8,ease:'elastic.out(1,.5)',clearProps:'scale'})}
-function initFlow(rebuilt){let st=$('#flStage');if(!st)return;if(!rebuilt){const cv=$('#flCanvas');if(cv)delete cv.dataset.built}flLayout(true);const S2=$('#flStage');if(!S2)return;if(S2!==st&&!rebuilt)return;flType();setTimeout(flowClip,600);
+function initFlow(rebuilt){let st=$('#flStage');if(!st)return;if(!rebuilt){const cv=$('#flCanvas');if(cv)delete cv.dataset.built}flLayout(true);document.body.classList.toggle('fl-editing',!!FL.edit);const S2=$('#flStage');if(!S2)return;if(S2!==st&&!rebuilt)return;flType();setTimeout(flowClip,600);
   $$('img',S2).forEach(i=>{if(!i.complete)i.addEventListener('load',()=>{flFit();flWires()},{once:true})});
   if(!REDUCE&&window.gsap){const ns=$$('.fl-n',S2);gsap.from(ns,{autoAlpha:0,scale:.88,y:24,stagger:.06,duration:.9,ease:'back.out(1.5)',delay:.2});
     $$('.fl-e',S2).forEach((p,i)=>{let L=1400;try{L=p.getTotalLength()}catch(e){}p.style.strokeDasharray=L;p.style.strokeDashoffset=L;gsap.to(p,{strokeDashoffset:0,duration:1.2,delay:.7+i*.07,ease:'power2.inOut',onComplete:()=>{p.style.strokeDasharray='';p.style.strokeDashoffset=''}})})}
@@ -3766,7 +3812,7 @@ function initFlow(rebuilt){let st=$('#flStage');if(!st)return;if(!rebuilt){const
   S2.addEventListener('pointerdown',e=>{const n=e.target.closest('.fl-n');if(!n||e.button>0)return;FL.drag={n,sx:e.clientX,sy:e.clientY,x:+n.dataset.x,y:+n.dataset.y,moved:false,id:e.pointerId}});
   S2.addEventListener('pointermove',e=>{const d=FL.drag;if(!d)return;const dx=(e.clientX-d.sx)/FL.scale,dy=(e.clientY-d.sy)/FL.scale;if(!d.moved&&Math.hypot(dx,dy)>4){d.moved=true;try{S2.setPointerCapture(d.id)}catch(_){}d.n.classList.add('drag');d.n.parentNode.appendChild(d.n)}
     if(!d.moved)return;e.preventDefault();const D=flowDefs();const w=d.n.offsetWidth;d.n.dataset.x=Math.max(-20,Math.min(D.W-w+20,d.x+dx));d.n.dataset.y=Math.max(-10,d.y+dy);flPos(d.n);flWires()});
-  const up=()=>{const d=FL.drag;if(!d)return;FL.drag=null;d.n.classList.remove('drag');if(d.moved){d.n.dataset.justDragged=1;setTimeout(()=>delete d.n.dataset.justDragged,60);flFit();if(!REDUCE)gsap.fromTo(d.n,{scale:1.03},{scale:1,duration:.4,ease:'back.out(3)',clearProps:'scale'})}};
+  const up=()=>{const d=FL.drag;if(!d)return;FL.drag=null;d.n.classList.remove('drag');if(d.moved&&FL.edit)flSavePos();if(d.moved){d.n.dataset.justDragged=1;setTimeout(()=>delete d.n.dataset.justDragged,60);flFit();if(!REDUCE)gsap.fromTo(d.n,{scale:1.03},{scale:1,duration:.4,ease:'back.out(3)',clearProps:'scale'})}};
   S2.addEventListener('pointerup',up);S2.addEventListener('pointercancel',up);
   S2.addEventListener('click',e=>{const n=e.target.closest('.fl-n');if(n&&n.dataset.justDragged){e.stopPropagation();e.preventDefault()}},true);
   S2.addEventListener('pointermove',e=>{const n=e.target.closest('.fl-n');if(!n)return;const r=n.getBoundingClientRect();n.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');n.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
@@ -3823,12 +3869,14 @@ function flowAdminHTML(){const F=SITE.flow||{};const D={brief:250,award:280,soci
     <div class="fa-glob"><div class="af"><span>${tx('Card style','شكل الكروت')}</span>${seg('flstyle',[['dark',tx('Dark','داكن')],['glass',tx('Glass','زجاجي')],['outline',tx('Outline','إطار فقط')]],F.style||'dark','seg-sm')}</div>
     <label class="af"><span>${tx('Corner roundness','استدارة الحواف')} <b class="fa-v">${F.radius==null?18:F.radius}px</b></span><input type="range" min="0" max="36" step="1" data-fg="radius" value="${F.radius==null?18:F.radius}"></label>
     <label class="af"><span>${tx('Card size','حجم الكروت')} <b class="fa-v">${F.scale||100}%</b></span><input type="range" min="70" max="130" step="5" data-fg="scale" value="${F.scale||100}"></label>
+    <label class="af"><span>${tx('Spread (distance between cards)','انتشار الكروت (المسافة بينها)')} <b class="fa-v">${F.spread||100}%</b></span><input type="range" min="55" max="120" step="5" data-fg="spread" value="${F.spread||100}"></label>
+    <div class="af"><span>${tx('Free arrangement','ترتيب حر')}</span><a class="btn-ghost" href="${basePath()}?site&arrange" target="_blank" rel="noopener">${I.move||'✥'}<span>${tx('Arrange on the page','رتّب على الصفحة')}</span></a><small>${(F.pos&&(F.pos.d||F.pos.m))?tx('Custom layout saved','فيه ترتيب محفوظ'):tx('Using default layout','الترتيب الافتراضي')}</small></div>
     <label class="af"><span>${tx('Prompt headline size','حجم عنوان البرومبت')} <b class="fa-v">${F.hs||56}px</b></span><input type="range" min="28" max="96" step="2" data-fg="hs" value="${F.hs||56}"></label></div>
     <div class="fa-sty"><b>${tx('Default text & colors for all cards','النصوص والألوان الافتراضية لكل الكروت')}</b>${flStyleCtl(null,F)}</div>
     <div class="fa-cards">${Object.keys(fields).map(id=>{const c=FLCARD(id);return `<details class="fa-c" data-fid="${id}"><summary><span class="fa-dot" style="--c:${FL_COL[id]||'#B6F24A'}"></span><b>${N[id]}</b>${id!=='avatar'?`<label class="tgl" title="${tx('Show','إظهار')}"><input type="checkbox" data-ff="${id}.show" ${c.show!==false?'checked':''}><span></span></label>`:''}</summary>
-      <div class="adm-grid">${id!=='avatar'?lf(id,'desc',tx('Description under the title','وصف تحت العنوان'),0,''):''}<div class="af full fa-sty"><b>${tx('Text & colors (this card)','النصوص والألوان (الكارت ده)')}</b>${flStyleCtl(id,c)}</div>${id!=='prompt'?`<label class="af"><span>${tx('Width','العرض')} <b class="fa-v">${c.w||D[id]}px</b></span><input type="range" min="${id==='avatar'?80:150}" max="${id==='avatar'?200:460}" step="2" data-ff="${id}.w" value="${c.w||D[id]}"></label>`:''}${fields[id]}</div></details>`}).join('')}</div>
+      <div class="adm-grid">${id!=='avatar'?lf(id,'desc',tx('Description under the title','وصف تحت العنوان'),0,''):''}<div class="af full fa-sty"><b>${tx('Elements in this card','العناصر داخل الكارت')}</b><div class="fa-els">${(FL_ELS[id]||[]).map(k=>`<label class="fa-el"><input type="checkbox" data-fel="${id}.${k}" ${(c.hide||{})[k]?'':'checked'}><span>${FL_ELN()[k]}</span></label>`).join('')}</div></div><div class="af full fa-sty"><b>${tx('Text & colors (this card)','النصوص والألوان (الكارت ده)')}</b>${flStyleCtl(id,c)}</div>${id!=='prompt'?`<label class="af"><span>${tx('Width','العرض')} <b class="fa-v">${c.w||D[id]}px</b></span><input type="range" min="${id==='avatar'?80:150}" max="${id==='avatar'?200:460}" step="2" data-ff="${id}.w" value="${c.w||D[id]}"></label>`:''}${fields[id]}</div></details>`}).join('')}</div>
     <input type="file" hidden id="flFile"></section>`}
-function flowInput(el){if(el.dataset.fg){const F=SITE.flow=SITE.flow||{};const k=el.dataset.fg;F[k]=el.type==='color'?el.value:+el.value;const v=el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+(k==='scale'?'%':'px');const cd=el.parentElement.querySelector('code');if(cd)cd.textContent=el.value;scheduleSite();return true}
+function flowInput(el){if(socInput(el))return true;if(el.dataset.fg){const F=SITE.flow=SITE.flow||{};const k=el.dataset.fg;F[k]=el.type==='color'?el.value:+el.value;const v=el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+(k==='scale'?'%':'px');const cd=el.parentElement.querySelector('code');if(cd)cd.textContent=el.value;scheduleSite();return true}
   if(!el.dataset.ff)return false;const [id,k]=el.dataset.ff.split('.');const c=flCard(id);
   if(el.type==='color'){c[k]=el.value;const cd=el.parentElement.querySelector('code');if(cd)cd.textContent=el.value}else if(k==='ts'||k==='xs'){c[k]=+el.value;const v=el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+'px'}else if(k==='show')c.show=el.checked;else if(k==='w'){c.w=+el.value;const v=el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+'px'}else if(el.hasAttribute('data-l')){if(!c[k]||typeof c[k]!=='object')c[k]=L('','');setL(c,k,el.value)}else c[k]=el.value.trim();
   scheduleSite();return true}
@@ -3842,6 +3890,52 @@ function flStyleCtl(id,o){o=o||{};const key=k=>id?`data-ff="${id}.${k}"`:`data-f
   const rng=(k,label,min,max,def)=>`<label class="af"><span>${label} <b class="fa-v">${+o[k]||def}px</b></span><input type="range" min="${min}" max="${max}" step="1" ${key(k)} value="${+o[k]||def}"></label>`;
   const col=(k,label,def)=>`<div class="af"><span>${label}</span><div class="fa-col"><input type="color" ${key(k)} value="${o[k]||def}"><code>${o[k]||tx('auto','تلقائي')}</code>${o[k]?`<button class="icon-btn" ${clr(k)} title="${tx('Reset','افتراضي')}">${I.refresh}</button>`:''}</div></div>`;
   return `<div class="fa-sg">${rng('ts',tx('Title size','حجم العنوان'),11,28,16)}${rng('xs',tx('Text size','حجم النص'),10,22,13)}${col('tc',tx('Title color','لون العنوان'),'#f3f5f8')}${col('xc',tx('Text color','لون النص'),'#c2c8d1')}${col('ac',tx('Accent / button','لون الزرار'),'#d9c483')}${col('bg',tx('Card background','خلفية الكارت'),'#141519')}</div>`}
+
+/* ---------- admin: save layout from the live page ---------- */
+function flSavePos(){const F=SITE.flow=SITE.flow||{};F.pos=F.pos||{};const k=FL.mobile?'m':'d';const o={};$$('.fl-n').forEach(n=>{o[n.dataset.n]={x:Math.round(+n.dataset.x),y:Math.round(+n.dataset.y)}});F.pos[k]=o;scheduleSite()}
+function flToggleEdit(){FL.edit=!FL.edit;if(!FL.edit)flSavePos();const f=$('#flow');if(f){const keep={};$$('.fl-n').forEach(n=>keep[n.dataset.n]=[n.dataset.x,n.dataset.y]);f.outerHTML=flowHTML();initFlow(true);$$('.fl-n').forEach(n=>{const k=keep[n.dataset.n];if(k){n.dataset.x=k[0];n.dataset.y=k[1];flPos(n)}});flFit();flWires()}
+  document.body.classList.toggle('fl-editing',!!FL.edit);toast(FL.edit?tx('Drag cards anywhere — positions save automatically','اسحب الكروت لأي مكان — الترتيب بيتحفظ تلقائيًا'):tx('Layout saved','تم حفظ الترتيب'),FL.mobile?tx('Mobile layout','ترتيب الموبايل'):tx('Desktop layout','ترتيب الكمبيوتر'))}
+function flPosReset(){const F=SITE.flow||{};if(F.pos)delete F.pos[FL.mobile?'m':'d'];scheduleSite();const cv=$('#flCanvas');if(cv)delete cv.dataset.applied;flLayout(true);toast(tx('Default layout restored','رجع الترتيب الافتراضي'),'')}
+/* ---------- element visibility inside cards ---------- */
+const FL_EL={icon:['.fl-hi'],dots:['.fl-dots'],divider:['.fl-div'],chips:['.ph-chips'],tags:['.fl-tag:not(.fl-awc)','.fl-pbar .fl-tag'],button:['.fl-cta','.fl-genb','.fl-awb','.fl-run','.fl-awc'],text:['.fl-ptxt','.fl-call p','.fl-mt'],heading:['.fl-call>b'],bubble:['.fl-bub'],number:['.fl-num'],image:['.fl-aw','.fl-media'],trophy:['.fl-tro'],place:['.fl-place'],project:['.fl-awt span'],category:['.fl-awt small'],wave:['.fl-wave'],player:['.fl-play'],play:['.fl-pl'],name:['.fl-chip'],ring:['.fl-ring']};
+const FL_ELS={prompt:['icon','chips','divider','text','tags','button'],avatar:['name','ring'],brief:['icon','dots','divider'],award:['icon','dots','divider','image','trophy','place','project','category','button'],social:['icon','dots','divider'],video:['icon','dots','divider','image','play','tags'],call:['icon','dots','divider','heading','text','tags','button'],wa:['icon','dots','divider','bubble','number','button'],image:['icon','dots','divider','image','tags','button'],audio:['icon','dots','divider','text','wave','player']};
+const FL_ELN=()=>({icon:tx('Icon','الأيقونة'),dots:tx('Dots ···','النقاط ···'),divider:tx('Divider line','خط الفاصل'),chips:tx('Status & award badges','شارات الحالة والجائزة'),tags:tx('Tags','الوسوم'),button:tx('Button','الزرار'),text:tx('Text','النص'),heading:tx('Heading','العنوان الرئيسي'),bubble:tx('Message bubble','فقاعة الرسالة'),number:tx('Phone number','الرقم'),image:tx('Image','الصورة'),trophy:tx('Trophy','الكأس'),place:tx('Place','المركز'),project:tx('Project name','اسم المشروع'),category:tx('Category','الفئة'),wave:tx('Wave','الموجة'),player:tx('Player bar','شريط التشغيل'),play:tx('Play button','زرار التشغيل'),name:tx('Name label','الاسم'),ring:tx('Spinning ring','الحلقة الدوارة')});
+function flHideCls(id){const h=FLCARD(id).hide||{};return Object.keys(h).filter(k=>h[k]).map(k=>'hx-'+k).join(' ')}
+(()=>{let css='';Object.entries(FL_EL).forEach(([k,sels])=>{css+=sels.map(x=>`.fl-n.hx-${k} ${x}`).join(',')+'{display:none!important}'});const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)})();
+/* ---------- my photo ---------- */
+function flAv(){return (SITE.flow||{}).av||{}}
+function flAvCls(){const a=flAv();return `av-${a.shape||'circle'} ${a.glow===false?'av-noglow':''}`}
+function flAvVars(){const a=flAv();let v='';if(a.ring)v+=`--av-ring:${a.ring};`;if(+a.bw>=0&&a.bw!=null&&a.bw!=='')v+=`--av-bw:${+a.bw}px;`;if(a.bg)v+=`--av-bg:${a.bg};`;if(+a.nameSize)v+=`--av-ns:${+a.nameSize}px;`;return v}
+/* ---------- social icons ---------- */
+function soc(){return (SITE.flow||{}).soc||{}}
+function socCls(){const o=soc();return `soc-${o.shape||'circle'} soc-${o.mode||'brand'}`}
+function socVars(){const o=soc();let v=`--soc-s:${+o.size||46}px;--soc-i:${+o.icon||20}px;--soc-g:${o.gap==null?10:+o.gap}px;`;if(o.bg)v+=`--soc-bg:${o.bg};`;if(o.fg)v+=`--soc-fg:${o.fg};`;return v}
+function socItemVars(l){const o=soc();const c=(o.c||{})[l.k]||{};return `--bc:${c.bg||l.c};${c.fg?`--bfg:${c.fg};`:''}`}
+function socAdminHTML(){const o=soc();const links=contactLinks();
+  const rng=(k,label,min,max,def,unit)=>`<label class="af"><span>${label} <b class="fa-v">${o[k]==null||o[k]===''?def:o[k]}${unit||'px'}</b></span><input type="range" min="${min}" max="${max}" step="1" data-soc="${k}" value="${o[k]==null||o[k]===''?def:o[k]}"></label>`;
+  const col=(k,label,def,net)=>{const v=net?((o.c||{})[net]||{})[k]:o[k];return `<div class="af"><span>${label}</span><div class="fa-col"><input type="color" data-soc="${k}" ${net?`data-net="${net}"`:''} value="${v||def}"><code>${v||tx('auto','تلقائي')}</code>${v?`<button class="icon-btn" data-act="socClr" data-k="${k}" ${net?`data-net="${net}"`:''}>${I.refresh}</button>`:''}</div></div>`};
+  return `<section class="card adm-card"><h3>${tx('Social icons','أيقونات السوشيال')}</h3>
+   <div class="fa-glob"><div class="af"><span>${tx('Shape','الشكل')}</span>${seg('socshape',[['circle','●'],['rounded','▢'],['square','■'],['pill','⬭']],o.shape||'circle','seg-sm')}</div>
+   <div class="af"><span>${tx('Style','الأسلوب')}</span>${seg('socmode',[['brand',tx('Brand colors','ألوان المنصات')],['solid',tx('One color','لون واحد')],['outline',tx('Outline','إطار')],['ghost',tx('Icon only','أيقونة فقط')]],o.mode||'brand','seg-sm')}</div>
+   ${rng('size',tx('Button size','حجم الزرار'),28,90,46)}${rng('icon',tx('Icon size','حجم الأيقونة'),12,44,20)}${rng('gap',tx('Spacing','المسافة'),0,30,10)}</div>
+   <div class="fa-sg">${col('bg',tx('Background (one-color style)','الخلفية (لون واحد)'),'#ffffff')}${col('fg',tx('Icon color','لون الأيقونة'),'#111111')}</div>
+   <p class="muted" style="margin:12px 0 6px">${tx('Per network (brand style):','لكل منصة (أسلوب ألوان المنصات):')}</p>
+   <div class="fa-nets">${links.map(l=>`<div class="fa-net"><span class="fa-ni" style="background:${((o.c||{})[l.k]||{}).bg||l.c};color:${((o.c||{})[l.k]||{}).fg||'#fff'}">${l.ic}</span><b>${t('c_'+l.k)}</b>${col('bg',tx('Bg','الخلفية'),l.c,l.k)}${col('fg',tx('Icon','الأيقونة'),'#ffffff',l.k)}</div>`).join('')}</div>
+   <p class="muted" style="margin-top:10px">${tx('Applies to the Social card and the contact section.','بيتطبق على كارت حساباتي وقسم التواصل.')}</p></section>`}
+function avAdminHTML(){const a=flAv();const col=(k,label,def)=>`<div class="af"><span>${label}</span><div class="fa-col"><input type="color" data-av="${k}" value="${a[k]||def}"><code>${a[k]||tx('auto','تلقائي')}</code>${a[k]?`<button class="icon-btn" data-act="avClr" data-k="${k}">${I.refresh}</button>`:''}</div></div>`;
+  return `<section class="card adm-card"><h3>${tx('My photo (center of the flow)','صورتي (في نص الـ Flow)')}</h3><div class="fa-glob">
+   <div class="af"><span>${tx('Shape','الشكل')}</span>${seg('avshape',[['circle','●'],['rounded','▢'],['square','■'],['hex','⬢']],a.shape||'circle','seg-sm')}</div>
+   <label class="af"><span>${tx('Size','الحجم')} <b class="fa-v">${FLCARD('avatar').w||118}px</b></span><input type="range" min="70" max="240" step="2" data-ff="avatar.w" value="${FLCARD('avatar').w||118}"></label>
+   <label class="af"><span>${tx('Border width','سُمك الإطار')} <b class="fa-v">${a.bw==null||a.bw===''?6:a.bw}px</b></span><input type="range" min="0" max="16" step="1" data-av="bw" value="${a.bw==null||a.bw===''?6:a.bw}"></label>
+   <label class="af"><span>${tx('Name size','حجم الاسم')} <b class="fa-v">${a.nameSize||12}px</b></span><input type="range" min="9" max="22" step="1" data-av="nameSize" value="${a.nameSize||12}"></label></div>
+   <div class="fa-sg">${col('ring',tx('Glow / ring color','لون التوهج والحلقة'),'#b6f24a')}${col('bg',tx('Frame color','لون الإطار'),'#141519')}
+   <label class="af-row"><span>${tx('Glow','التوهج')}</span><label class="tgl"><input type="checkbox" data-av="glow" ${a.glow!==false?'checked':''}><span></span></label></label></div>
+   <p class="muted">${tx('Photo itself is set in “Profile”. Hide the name or ring from “Elements” in the card list below.','الصورة نفسها من «الملف الشخصي». إخفاء الاسم أو الحلقة من «العناصر» في قائمة الكروت تحت.')}</p></section>`}
+function socInput(el){if(el.dataset.soc){const F=SITE.flow=SITE.flow||{};const o=F.soc=F.soc||{};const k=el.dataset.soc;if(el.dataset.net){o.c=o.c||{};const c=o.c[el.dataset.net]=o.c[el.dataset.net]||{};c[k]=el.value}else o[k]=el.type==='color'?el.value:+el.value;
+    const v=el.closest('.af')&&el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+'px';const cd=el.parentElement.querySelector('code');if(cd)cd.textContent=el.value;scheduleSite();return true}
+  if(el.dataset.av){const F=SITE.flow=SITE.flow||{};const a=F.av=F.av||{};const k=el.dataset.av;a[k]=el.type==='checkbox'?el.checked:el.type==='color'?el.value:+el.value;const v=el.closest('.af')&&el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+'px';const cd=el.parentElement.querySelector('code');if(cd)cd.textContent=el.value;scheduleSite();return true}
+  if(el.dataset.fel){const [id,k]=el.dataset.fel.split('.');const c=flCard(id);c.hide=c.hide||{};c.hide[k]=!el.checked;scheduleSite();return true}
+  return false}
 
 /* =================== video clip previews + course celebrations =================== */
 const CLIP={io:null,active:new Map(),max:8};
