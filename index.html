@@ -1646,8 +1646,22 @@ div.fs-sec{padding:12px 14px}.fs-sec h4{margin:0 0 10px;font-size:14px}
 .soc-outline .fl-s{box-shadow:inset 0 0 0 var(--soc-bw,2px) var(--bc)!important}
 .fl-s:hover{transform:none}
 @media (max-width:1100px){.fs-body{grid-template-columns:1fr}.fs-prev,.fs-insp{position:static;max-height:none}}
-
 .fl-canvas.mob .fl-prompt .ph-title{font-size:calc(var(--fl-hs,56px) * .68)!important}
+/* ===== studio v2: wide preview + floating glass panel ===== */
+.fs{width:min(1640px,calc(100vw - 32px));margin-inline:calc(50% - min(820px,calc(50vw - 16px)))}
+.fs-body{display:block;position:relative}
+.fs-prev{position:relative;top:auto;max-height:none;min-height:640px;padding:18px 10px}
+.fs-float{position:absolute;top:12px;inset-inline-end:12px;width:390px;max-height:calc(100% - 24px);display:flex;flex-direction:column;border-radius:18px;background:color-mix(in srgb,var(--surface) 72%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line-2);box-shadow:0 30px 80px -30px rgba(0,0,0,.7);z-index:5;overflow:hidden}
+.fs-float.min{max-height:46px}
+.fs-fh{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:move;border-bottom:1px solid var(--line);user-select:none}.fs-fh b{flex:1;font-size:13.5px}.fs-fh>span{color:var(--muted)}
+.fs-float .fs-insp{position:static;max-height:none;flex:1;overflow-y:auto;padding:10px}
+.fs-float .fs-sec,.fs-float .fs-head,.fs-float .fa-n2,.fs-float .fa-sty{background:color-mix(in srgb,var(--panel) 75%,transparent)}
+.fa-rng{display:flex;align-items:center;gap:8px}.fa-rng input[type=range]{flex:1;min-width:0}
+.fa-num{width:64px!important;flex:none;padding:6px 8px!important;font-size:13px!important;text-align:center}
+.fs-float .fa-v{display:none}
+@media (max-width:900px){.fs-float{position:relative;inset:auto;width:auto;margin-top:10px;max-height:none}}
+
+.fs-float .fs-g>.af:has(.seg){grid-column:1/-1}.fs-float .seg{max-width:100%}
 
 /* toasts */
 #toasts{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
@@ -3731,6 +3745,7 @@ function pubAct(a,e){if(blogAct(a,e))return true;const act=a.dataset.act;const w
   case 'flClr':{const c=flCard(a.dataset.id);delete c[a.dataset.k];if(a.dataset.k==='music')delete c.musicName;scheduleSite();rerenderAdm();const det=$(`.fa-c[data-fid="${a.dataset.id}"]`);if(det)det.open=true;return true}
   case 'flClrG':{const F=SITE.flow||{};delete F[a.dataset.k];scheduleSite();rerenderAdm();return true}
   case 'flEdit':flToggleEdit();return true;
+  case 'fsMin':{FS.min=!FS.min;const f=$('#fsFloat');if(f)f.classList.toggle('min',FS.min);a.textContent=FS.min?'▢':'—';return true}
   case 'fsSel':FS.sel=a.dataset.id||null;fsInsp();return true;
   case 'flPosResetFS':{const F=SITE.flow||{};if(F.pos)delete F.pos[FS.dev];scheduleSite();fsRefresh();toast(tx('Default layout restored','رجع الترتيب الافتراضي'),'');return true}
   case 'socOrd':{const F=SITE.flow=SITE.flow||{};const o=F.soc=F.soc||{};o.c=o.c||{};const nets=ALLNET().map(n=>n[0]);const ord=k=>{const c=o.c[k]||{};return c.ord!=null?+c.ord:nets.indexOf(k)};const list=nets.slice().sort((a2,b2)=>ord(a2)-ord(b2));const i=list.indexOf(a.dataset.k),j=i+(+a.dataset.d);if(j<0||j>=list.length)return true;[list[i],list[j]]=[list[j],list[i]];list.forEach((k,n)=>{(o.c[k]=o.c[k]||{}).ord=n});scheduleSite();fsInsp();fsRefresh();return true}
@@ -4016,7 +4031,7 @@ function socInput(el){if(el.dataset.sp&&el.closest('#fsInsp')){return false}if(e
 const FS={sel:null,dev:'d',t:null};
 function flowStudioHTML(){return `<section class="card adm-card fs" id="fsBox"><div class="fs-top"><div><h3>${tx('Home page studio','استوديو الصفحة الرئيسية')}</h3><small class="muted">${tx('Click any card to edit it · drag to move it · every change shows instantly','اضغط على أي كارت لتعديله · اسحبه لتغيير مكانه · كل تغيير بيظهر فورًا')}</small></div>
   <div class="fs-tools">${seg('fsdev',[['d',tx('Desktop','كمبيوتر')],['m',tx('Mobile','موبايل')]],FS.dev,'seg-sm')}<button class="btn-ghost ${FS.sel?'':'on'}" data-act="fsSel" data-id="">${I.settings||I.edit||'⚙'}<span>${tx('General','إعدادات عامة')}</span></button><button class="icon-btn" data-act="flPosResetFS" title="${tx('Default layout','الترتيب الافتراضي')}">${I.refresh}</button><a class="icon-btn" href="${basePath()}?site" target="_blank" rel="noopener" title="${t('aView')}">${I.ne}</a></div></div>
-  <div class="fs-body"><div class="fs-prev fs-${FS.dev}"><div class="fs-frame" id="fsFrame">${(FL.force=FS.dev,FL.edit=true,flowHTML())}</div></div><div class="fs-insp" id="fsInsp">${fsInspHTML()}</div></div></section>`}
+  <div class="fs-body"><div class="fs-prev fs-${FS.dev}"><div class="fs-frame" id="fsFrame">${(FL.force=FS.dev,FL.edit=true,flowHTML())}</div></div><div class="fs-float ${FS.min?'min':''}" id="fsFloat"><div class="fs-fh" id="fsFh"><span>⠿</span><b>${tx('Settings','الإعدادات')}</b><button class="icon-btn" data-act="fsMin" title="${tx('Minimize','تصغير')}">${FS.min?'▢':'—'}</button></div><div class="fs-insp" id="fsInsp">${fsInspHTML()}</div></div></div></section>`}
 function fsChips(){const N=FL_NAMES();return `<div class="fs-chips">${['prompt','avatar','brief','award','social','video','call','wa','image','audio'].map(id=>`<button class="fs-chip ${FS.sel===id?'on':''} ${id!=='avatar'&&FLCARD(id).show===false?'off':''}" data-act="fsSel" data-id="${id}"><i style="background:${FL_COL[id]||'#B6F24A'}"></i>${N[id]}</button>`).join('')}</div>`}
 function fsInspHTML(){const id=FS.sel;const N=FL_NAMES();
   if(!id)return fsChips()+`<div class="fs-sec"><h4>${tx('All cards','كل الكروت')}</h4>${flGlobalHTML()}</div>`;
@@ -4031,15 +4046,35 @@ function fsInspHTML(){const id=FS.sel;const N=FL_NAMES();
   return html}
 const FL_DW={brief:250,award:280,social:250,video:224,call:270,wa:250,image:230,audio:262,prompt:640,avatar:118};
 function fsEls(id){const c=FLCARD(id);return `<div class="fa-els">${(FL_ELS[id]||[]).map(k=>`<label class="fa-el"><input type="checkbox" data-fel="${id}.${k}" ${(c.hide||{})[k]?'':'checked'}><span>${FL_ELN()[k]}</span></label>`).join('')}</div>`}
-function fsMount(){const fr=$('#fsFrame');if(!fr)return;FL.force=FS.dev;FL.edit=true;FL.noAnim=true;const cv=$('#flCanvas');if(cv){delete cv.dataset.built;delete cv.dataset.applied}initFlow(true);FL.noAnim=false;fsMark();
+function fsMount(){const fr=$('#fsFrame');if(!fr)return;fsEnhance($('#fsInsp'));FL.force=FS.dev;FL.edit=true;FL.noAnim=true;const cv=$('#flCanvas');if(cv){delete cv.dataset.built;delete cv.dataset.applied}initFlow(true);FL.noAnim=false;fsMark();
   if(!fr.dataset.b){fr.dataset.b=1;fr.addEventListener('click',e=>{const n=e.target.closest('.fl-n');e.preventDefault();e.stopPropagation();if(!n||n.dataset.justDragged)return;FS.sel=n.dataset.n;fsInsp()},true)}}
 function fsMark(){$$('#fsFrame .fl-n').forEach(n=>n.classList.toggle('fs-on',n.dataset.n===FS.sel))}
-function fsInsp(){const b=$('#fsInsp');if(!b)return;const y=b.scrollTop;b.innerHTML=fsInspHTML();$$('.seg',b).forEach(s=>positionSeg(s,false));resolveMedia(b);b.scrollTop=0;fsMark();const tools=$('#fsBox .fs-tools [data-act=fsSel]');if(tools)tools.classList.toggle('on',!FS.sel)}
+function fsInsp(){const b=$('#fsInsp');if(!b)return;const y=b.scrollTop;b.innerHTML=fsInspHTML();fsEnhance(b);$$('.seg',b).forEach(s=>positionSeg(s,false));resolveMedia(b);b.scrollTop=0;fsMark();const tools=$('#fsBox .fs-tools [data-act=fsSel]');if(tools)tools.classList.toggle('on',!FS.sel)}
 function fsRefresh(){const fr=$('#fsFrame');if(!fr)return;fr.innerHTML=(FL.force=FS.dev,FL.edit=true,flowHTML());fsMount()}
-function fsRefreshSoon(){clearTimeout(FS.t);FS.t=setTimeout(fsRefresh,140)}
-document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#fsInsp'))fsRefreshSoon()});
+function fsRefreshSoon(ms){clearTimeout(FS.t);FS.t=setTimeout(fsRefresh,ms||140)}
+document.addEventListener('input',e=>{const el=e.target;if(!(el.closest&&el.closest('#fsInsp')))return;if(el.type==='range'||el.classList.contains('fa-num')){const tw=el.type==='range'?el.parentElement.querySelector('.fa-num'):el.parentElement.querySelector('input[type=range]');if(tw&&tw!==el)tw.value=el.value;const v=el.closest('.af')&&el.closest('.af').querySelector('.fa-v');if(v)v.textContent=''}if(!fsLive(el))fsRefreshSoon(350)});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#fsInsp'))fsRefreshSoon()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#fsInsp .seg'))setTimeout(fsRefreshSoon,30)});
+
+/* live (no rebuild) updates for sizes & colors — smooth while dragging sliders */
+function fsLive(el){const fr=$('#fsFrame');if(!fr)return false;const cv=$('#flCanvas',fr);if(!cv)return false;
+  if(el.dataset.soc&&!el.dataset.net){$$('.fl-soc',fr).forEach(x=>{x.className='fl-soc '+socCls();x.setAttribute('style',socVars())});requestAnimationFrame(()=>{flFit();flWires()});return true}
+  if(el.dataset.av){const n=$('.fl-avatar',fr);if(n){n.className='fl-n fl-avatar '+flHideCls('avatar')+' '+flAvCls()+(FS.sel==='avatar'?' fs-on':'');n.setAttribute('style',flVars(FLCARD('avatar'))+flAvVars()+`left:${n.dataset.x}px;top:${n.dataset.y}px;width:${n.style.width}`)}requestAnimationFrame(()=>{flFit();flWires()});return true}
+  if(el.dataset.ff){const [id,k]=el.dataset.ff.split('.');const n=$(`.fl-n[data-n="${id}"]`,fr);if(!n)return false;
+    if(k==='w'){flLayout(false);return true}
+    if(['ts','xs','tc','xc','ac','bg'].includes(k)){const w=n.style.width;n.setAttribute('style',flVars(FLCARD(id))+(id==='avatar'?flAvVars():'')+`left:${n.dataset.x}px;top:${n.dataset.y}px;width:${w}`);requestAnimationFrame(()=>{flFit();flWires()});return true}
+    return false}
+  if(el.dataset.fg){const F=SITE.flow||{};const k=el.dataset.fg;if(k==='scale'||k==='spread'){flLayout(true);return true}
+    cv.setAttribute('style',`--flr:${F.radius==null?18:+F.radius}px;${flVars(F)}${F.hs?`--fl-hs:${+F.hs}px;`:''}width:${cv.style.width};height:${cv.style.height};transform:${cv.style.transform};left:${cv.style.left}`);requestAnimationFrame(()=>{flFit();flWires()});return true}
+  return false}
+/* wider ranges + exact number boxes next to every slider */
+const FS_RANGE={'soc:size':[16,160],'soc:icon':[6,100],'soc:gap':[0,80],'soc:bw':[0,12],'soc:ls':[6,40],'fg:radius':[0,80],'fg:scale':[40,200],'fg:spread':[30,170],'fg:hs':[14,160],'fg:ts':[8,60],'fg:xs':[6,40],'av:bw':[0,40],'av:nameSize':[6,40],'ff:w':[80,900],'ff:avatar.w':[40,420],'ff:ts':[8,60],'ff:xs':[6,40]};
+function fsEnhance(root){$$('input[type=range]',root).forEach(r=>{let key='';if(r.dataset.soc)key='soc:'+r.dataset.soc;else if(r.dataset.fg)key='fg:'+r.dataset.fg;else if(r.dataset.av)key='av:'+r.dataset.av;else if(r.dataset.ff){key=FS_RANGE['ff:'+r.dataset.ff]?'ff:'+r.dataset.ff:'ff:'+r.dataset.ff.split('.')[1]}
+  const rg=FS_RANGE[key];if(rg){r.min=rg[0];r.max=rg[1]}r.step=1;if(r.parentElement.querySelector('.fa-num'))return;const n=document.createElement('input');n.type='number';n.className='afi fa-num';n.value=r.value;n.min=r.min;n.step=1;['soc','fg','av','ff'].forEach(a=>{if(r.dataset[a]!=null)n.dataset[a]=r.dataset[a]});const wrap=document.createElement('div');wrap.className='fa-rng';r.parentNode.insertBefore(wrap,r);wrap.appendChild(r);wrap.appendChild(n)})}
+
+/* drag the floating panel */
+document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('#fsFh');if(!h||e.target.closest('button'))return;const f=$('#fsFloat'),body=f.parentElement.getBoundingClientRect(),r=f.getBoundingClientRect();const sx=e.clientX,sy=e.clientY,ox=r.left-body.left,oy=r.top-body.top;
+  const mv=ev=>{const x=Math.max(0,Math.min(body.width-r.width,ox+ev.clientX-sx)),y=Math.max(0,oy+ev.clientY-sy);f.style.left=x+'px';f.style.top=y+'px';f.style.right='auto';f.style.insetInlineEnd='auto';FS.pos=[x,y]};const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
 
 /* =================== video clip previews + course celebrations =================== */
 const CLIP={io:null,active:new Map(),max:8};
