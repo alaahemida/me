@@ -1601,6 +1601,53 @@ body.fl-editing .fl-n::after{content:"⠿";position:absolute;top:-12px;inset-inl
 .fa-ni{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}.fa-ni svg{width:17px;height:17px}
 .fa-net .af>span{display:none}
 @media (max-width:720px){.fa-net{grid-template-columns:40px 1fr}.fa-net .af{grid-column:span 1}}
+/* ===== studio ===== */
+.fs{padding:18px}
+.fs-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.fs-top h3{margin:0 0 4px}
+.fs-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.fs-tools .btn-ghost.on{border-color:#AEDF22;background:rgba(174,223,34,.12)}
+.fs-body{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+.fs-prev{position:sticky;top:80px;border-radius:18px;background:#050608;padding:14px 8px;overflow:hidden;max-height:calc(100vh - 110px);overflow-y:auto}
+:root[data-theme="light"] .fs-prev{background:#F1F1EE}
+.fs-prev.fs-m .fs-frame{width:390px;max-width:100%;margin:0 auto}
+.fs-frame .fl-top{display:none}
+.fs-frame .fl-n{cursor:pointer}
+.fs-frame .fl-n.fs-on{outline:2px solid #AEDF22;outline-offset:5px}
+.fs-frame .fl-n:hover{outline:1.5px dashed rgba(174,223,34,.6);outline-offset:5px}
+.fs-frame .fl-n.fs-on:hover{outline-style:solid}
+.fs-insp{max-height:calc(100vh - 110px);overflow-y:auto;position:sticky;top:80px;display:flex;flex-direction:column;gap:10px;padding-inline-end:4px}
+.fs-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fs-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;border:1px solid var(--line-2);background:var(--panel);font-size:12.5px}
+.fs-chip i{width:8px;height:8px;border-radius:50%}.fs-chip.on{background:#AEDF22;color:#1C2600;border-color:#AEDF22}.fs-chip.off{opacity:.45;text-decoration:line-through}
+.fs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--panel)}.fs-head b{font-size:16px}.fs-head .af-row{margin:0}
+.fs-sec{border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.fs-sec>summary{padding:11px 14px;font-weight:600;font-size:13.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.fs-sec>summary::-webkit-details-marker{display:none}.fs-sec>summary::after{content:"+";color:var(--muted)}.fs-sec[open]>summary::after{content:"–"}
+.fs-sec>.fs-sb,.fs-sec>h4+*{padding:0 14px 14px}
+div.fs-sec{padding:12px 14px}.fs-sec h4{margin:0 0 10px;font-size:14px}
+.fs-insp .adm-grid{grid-template-columns:1fr}
+.fs-g{grid-template-columns:1fr 1fr!important}
+.fs-insp .fa-sg{grid-template-columns:1fr 1fr}
+.fs-h5{margin:14px 0 8px;font-size:13px}
+.fa-nets2{display:flex;flex-direction:column;gap:6px}
+.fa-n2{border-radius:12px;background:var(--panel-2);border:1px solid var(--line)}
+.fa-n2.empty{opacity:.7}
+.fa-n2>summary{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;list-style:none}.fa-n2>summary::-webkit-details-marker{display:none}
+.fa-n2>summary b{flex:1;font-size:13.5px}.fa-ord{display:flex}.fa-ord .icon-btn{width:26px;height:26px}.fa-ord .icon-btn[disabled]{opacity:.25}
+.fa-n2>.adm-grid{padding:4px 10px 12px}
+/* social labels + hover */
+.fl-sa{display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-decoration:none}
+.fl-sa.lab-side{flex-direction:row;padding-inline-end:10px}
+.fl-sa small{font-size:var(--soc-ls,11px);color:var(--soc-lc,var(--fl-xc,var(--ink-2)));font-weight:600;white-space:nowrap}
+.fl-sa .fl-s{transition:transform .35s var(--ease,ease),box-shadow .35s,filter .35s}
+.soc-h-lift .fl-sa:hover .fl-s{transform:translateY(-4px)}
+.soc-h-grow .fl-sa:hover .fl-s{transform:scale(1.15)}
+.soc-h-glow .fl-sa:hover .fl-s{box-shadow:0 0 0 4px color-mix(in srgb,var(--bc) 30%,transparent),0 0 30px var(--bc);filter:brightness(1.1)}
+.soc-h-none .fl-sa:hover .fl-s{transform:none}
+.soc-outline .fl-s{box-shadow:inset 0 0 0 var(--soc-bw,2px) var(--bc)!important}
+.fl-s:hover{transform:none}
+@media (max-width:1100px){.fs-body{grid-template-columns:1fr}.fs-prev,.fs-insp{position:static;max-height:none}}
+
+.fl-canvas.mob .fl-prompt .ph-title{font-size:calc(var(--fl-hs,56px) * .68)!important}
 
 /* toasts */
 #toasts{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
@@ -2353,7 +2400,7 @@ function renderAll(){
   hideFbox(true);
   document.title=(VIEW==='dash'?t('dashT'):(S.kind==='proposal'&&S.prop?(gl(S.prop.title,true)||t('proposal')):(S.kind==='invoice'?t('invoice'):t('quotation'))+' '+(S.quote.no||'')));
   if(pubView()){renderPublic();return}
-  if(VIEW==='dash'){app.innerHTML=barHTML()+dashHTML();hydrate(app);renderDashList();return}
+  if(VIEW==='dash'){app.innerHTML=barHTML()+dashHTML();hydrate(app);renderDashList();if($('#fsFrame'))setTimeout(fsMount,30);return}
   if(LOADING){app.innerHTML=barHTML()+`<div class="card state-card"><span class="spinner"></span><p>${t('loadingT')}…</p></div>`;hydrate(app);return}
   if(NOTFOUND){app.innerHTML=barHTML()+`<div class="card state-card"><h2 class="h2">${NETERR?t('netErr'):t('notFound')}</h2><p>${NETERR?'':t('notFoundS')}</p>${NETERR?`<button class="btn-lime" data-act="retryLoad">${t('retry')}</button>`:''}</div>`;hydrate(app);return}
   if(S.kind==='proposal'){app.innerHTML=barHTML()+propHTML().replace('<!--banks-->',banksHTML());hydrate(app);updateTotals(true);return}
@@ -3424,10 +3471,10 @@ function homeHTML(){const P=SITE.profile,B=SITE.booking,ws=visWorks();const cats
   ${pubPosts().length?`<section class="ps" id="blog"><div class="ps-h"><div><h2>${tx('Latest articles','أحدث المقالات')}</h2><p>${esc(gl(SITE.blog.desc,true))}</p></div><a class="pbtn pbtn-ghost sm" href="?blog">${tx('All articles','كل المقالات')}<span>${I.ne}</span></a></div><div class="pp-grid">${pubPosts().slice(0,3).map(p=>postCard(p)).join('')}</div></section>`:''}
   ${pubCourses().length?`<section class="ps" id="courses"><div class="ps-h"><div><h2>${tx('Courses','الكورسات')}</h2><p>${esc(gl(SITE.coursesPage.desc,true))}</p></div><a class="pbtn pbtn-ghost sm" href="?courses">${tx('All courses','كل الكورسات')}<span>${I.ne}</span></a></div><div class="pcz-grid">${pubCourses().slice(0,3).map(courseCard).join('')}</div></section>`:''}
   ${B.enabled!==false?`<section class="ps"><a class="pb-card" href="?book"><div class="pb-deco">${decoWheel()}</div><div class="pb-txt"><span class="pb-pill">${t('pFree')}</span><h2>${esc(gl(B.title,true))}</h2><p>${esc(gl(B.desc,true))}</p><span class="pbtn pbtn-main">${I.cal}<span>${t('pPick')}</span></span></div></a></section>`:''}
-  <section class="ps" id="contact"><div class="pc"><h2>${t('pContactT')}</h2><p>${t('pContactS')}</p><div class="pc-icons fl-soc ${socCls()}" style="${socVars()}">${contactLinks().map(l=>`<a class="pc-i fl-s" style="${socItemVars(l)}" href="${esc(l.href)}" target="_blank" rel="noopener" title="${t('c_'+l.k)}" aria-label="${t('c_'+l.k)}">${l.ic}</a>`).join('')}</div></div></section>`}
+  <section class="ps" id="contact"><div class="pc"><h2>${t('pContactT')}</h2><p>${t('pContactS')}</p><div class="pc-icons fl-soc ${socCls()}" style="${socVars()}">${socLinks('contact').map(l=>socA(l)).join('')}</div></div></section>`}
 function pubFoot(){const P=SITE.profile;return `<footer class="pf"><span class="pf-l"><span class="logo-sm">${LOGO}</span>© ${new Date().getFullYear()} ${esc(gl(P.name,true))}. ${t('pRights')}</span><nav class="pf-n">${pubPosts().length?`<a href="?blog">${tx('Blog','المدونة')}</a>`:''}${pubCourses().length?`<a href="?courses">${tx('Courses','الكورسات')}</a>`:''}${SITE.booking.enabled!==false?`<a href="?book">${t('pBookShort')}</a>`:''}</nav><span class="pf-r">${contactLinks().filter(l=>l.k!=='whatsapp'&&l.k!=='email').map(l=>`<a class="icon-btn" href="${esc(l.href)}" target="_blank" rel="noopener" aria-label="${t('c_'+l.k)}">${l.ic}</a>`).join('')}<button class="icon-btn" data-act="openLogin" aria-label="${t('adminT')}" title="${t('adminT')}">${I.lock}</button></span></footer>
-  ${waLink()?`<a class="pwa" href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>`:''}`}
-function renderPublic(){document.body.classList.add('pub');const nm=gl(SITE.profile.name,true);
+  ${waLink()?`<a class="pwa" href="${waMeHref()}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a>`:''}`}
+function renderPublic(){document.body.classList.add('pub');FL.force=null;FL.edit=admin&&QS.has('arrange')?FL.edit:false;const nm=gl(SITE.profile.name,true);
   document.title=VIEW==='book'?gl(SITE.booking.title,true)+' — '+nm:VIEW==='blog'?tx('Blog','المدونة')+' — '+nm:VIEW==='courses'?tx('Courses','الكورسات')+' — '+nm:VIEW==='post'&&POST_VIEW&&POST_VIEW.p?POST_VIEW.p.title+' — '+nm:nm+' — '+gl(SITE.profile.role,true);
   const main=VIEW==='home'?homeHTML():VIEW==='book'?bookHTML():VIEW==='blog'?blogHTML():VIEW==='courses'?coursesHTML():postHTML();
   initDots();app.innerHTML=pubNav()+main+pubFoot();kick();$$('.seg',app).forEach(s=>positionSeg(s,false));resolveMedia(app);if(VIEW==='post')mountPost()}
@@ -3627,7 +3674,7 @@ function siteAdminHTML(){const P=SITE.profile;
   <section class="card adm-card"><h3>${t('aContact')}</h3><div class="adm-grid">${afR('contact.whatsapp',t('c_whatsapp'),'+20…','tel')}${afR('contact.email',t('c_email'),'you@email.com','email')}${['linkedin','instagram','behance','youtube','vimeo','tiktok','x'].map(k=>afR('contact.'+k,t('c_'+k),'https://')).join('')}</div></section>
   <section class="card adm-card"><div class="adm-h"><h3>${tx('Award','الجائزة')}</h3><label class="tgl"><input type="checkbox" data-awshow ${SITE.award.show!==false?'checked':''}><span></span></label></div><div class="adm-prof"><button class="we-cover bl-cover" data-act="admUp" data-target="awardImg">${SITE.award.image&&SITE.award.image!==AW_DEF?imgTag(SITE.award.image,'','',600):`<img src="${AW_DEF}" alt="">`}<small>${I.upload}${tx('Image','الصورة')}</small></button>
     <div class="adm-fields">${afL('award.place',tx('Place','المركز'))}${afR('award.org',tx('Competition','المسابقة'),'DA 2026')}${afR('award.category',tx('Category','الفئة'),'AI-Assisted Design · Professionals')}${afR('award.project',tx('Project name','اسم المشروع'),'MiMs - Ai Short Film')}${afR('award.by',tx('By','بواسطة'),'Alaa Hemida')}${afR('award.link',tx('Project link','رابط المشروع'),'https://…')}${afR('award.cert',tx('Certificate link','رابط شهادة الفوز'),'https://…')}</div></div></section>
-  ${avAdminHTML()}${socAdminHTML()}${flowAdminHTML()}
+  ${flowStudioHTML()}
   <section class="card adm-card"><h3>${t('aReel')}</h3>${afR('reel',t('aReelUrl'),'https://youtu.be/…')}</section>
   <section class="card adm-card"><div class="adm-h"><h3>${t('aWorks')} <small class="muted">${tx('★ = featured on top · link = opens on Behance','★ = مشروع مميز يظهر في الأعلى · الرابط = يفتح في Behance')}</small></h3><button class="btn-lime" data-act="admAddW">${I.plus}<span>${t('aAddWork')}</span></button></div>
     <div class="adm-works">${SITE.works.length?SITE.works.map((w,i)=>workEd(w,i,SITE.works.length)).join(''):`<p class="muted">${t('aEmptyWorks')}</p>`}</div></section>
@@ -3658,7 +3705,7 @@ function bookListHTML(){if(BOOKS.loading&&!BOOKS.list)return `<p class="muted">$
 async function loadBookings(){BOOKS.loading=true;BOOKS.err='';const l=$('#bkList');if(l&&!BOOKS.list)l.innerHTML=bookListHTML();
   try{const j=await api({action:'bookings',pin:getPin()},2);BOOKS.list=j.bookings||[]}catch(e){BOOKS.err='net'}BOOKS.loading=false;const l2=$('#bkList');if(l2)l2.innerHTML=bookListHTML()}
 let ADM_UP=null;
-function rerenderAdm(){const y=scrollY;renderAll();scrollTo(0,y)}
+function rerenderAdm(){const y=scrollY;renderAll();scrollTo(0,y);if($('#fsFrame'))fsMount()}
 function admInput(el){
   if(blogInput(el))return true;
   if(flowInput(el))return true;
@@ -3684,6 +3731,9 @@ function pubAct(a,e){if(blogAct(a,e))return true;const act=a.dataset.act;const w
   case 'flClr':{const c=flCard(a.dataset.id);delete c[a.dataset.k];if(a.dataset.k==='music')delete c.musicName;scheduleSite();rerenderAdm();const det=$(`.fa-c[data-fid="${a.dataset.id}"]`);if(det)det.open=true;return true}
   case 'flClrG':{const F=SITE.flow||{};delete F[a.dataset.k];scheduleSite();rerenderAdm();return true}
   case 'flEdit':flToggleEdit();return true;
+  case 'fsSel':FS.sel=a.dataset.id||null;fsInsp();return true;
+  case 'flPosResetFS':{const F=SITE.flow||{};if(F.pos)delete F.pos[FS.dev];scheduleSite();fsRefresh();toast(tx('Default layout restored','رجع الترتيب الافتراضي'),'');return true}
+  case 'socOrd':{const F=SITE.flow=SITE.flow||{};const o=F.soc=F.soc||{};o.c=o.c||{};const nets=ALLNET().map(n=>n[0]);const ord=k=>{const c=o.c[k]||{};return c.ord!=null?+c.ord:nets.indexOf(k)};const list=nets.slice().sort((a2,b2)=>ord(a2)-ord(b2));const i=list.indexOf(a.dataset.k),j=i+(+a.dataset.d);if(j<0||j>=list.length)return true;[list[i],list[j]]=[list[j],list[i]];list.forEach((k,n)=>{(o.c[k]=o.c[k]||{}).ord=n});scheduleSite();fsInsp();fsRefresh();return true}
   case 'flPosReset':flPosReset();return true;
   case 'socClr':{const o=(SITE.flow||{}).soc||{};if(a.dataset.net){if(o.c&&o.c[a.dataset.net])delete o.c[a.dataset.net][a.dataset.k]}else delete o[a.dataset.k];scheduleSite();rerenderAdm();return true}
   case 'avClr':{const o=(SITE.flow||{}).av||{};delete o[a.dataset.k];scheduleSite();rerenderAdm();return true}
@@ -3720,8 +3770,9 @@ function pubSeg(name,v){
   if(name==='lang'&&pubView()){S.lang=v;lsSet('qt-lang',v);const y=scrollY;renderAll();viewInit();scrollTo(0,y);return true}
   if(name==='wcat'){filterWorks(v);return true}
   if(name==='dtab'){DASH.tab=v;DASH.post=null;if(v==='leads')loadLeads();try{sessionStorage.setItem('qt-dtab',v)}catch(e){}if(v!=='docs'&&!SITE_SYNC)loadSite();if(v==='book')loadBookings();renderAll();if(!REDUCE)gsap.from('.adm,.dash-h,.dash-tools,.dash-grid',{y:16,autoAlpha:0,duration:.5,ease:'expo.out',stagger:.05});return true}
-  if(name==='socshape'||name==='socmode'||name==='avshape'){const F=SITE.flow=SITE.flow||{};if(name==='avshape'){F.av=F.av||{};F.av.shape=v}else{F.soc=F.soc||{};F.soc[name==='socshape'?'shape':'mode']=v}scheduleSite();return true}
-  if(name==='flstyle'){SITE.flow=SITE.flow||{};SITE.flow.style=v;scheduleSite();return true}
+  if(name==='fsdev'){FS.dev=v;const p=$('#fsBox .fs-prev');if(p){p.className='fs-prev fs-'+v}fsRefresh();return true}
+  if(['socshape','socmode','soclab','sochov','avshape'].includes(name)){const F=SITE.flow=SITE.flow||{};if(name==='avshape'){F.av=F.av||{};F.av.shape=v}else{F.soc=F.soc||{};F.soc[{socshape:'shape',socmode:'mode',soclab:'labels',sochov:'hover'}[name]]=v}scheduleSite();fsRefreshSoon();return true}
+  if(name==='flstyle'){SITE.flow=SITE.flow||{};SITE.flow.style=v;scheduleSite();fsRefreshSoon();return true}
   if(name==='sdlang'){SITE.lang=v;scheduleSite();return true}
   if(name==='bdur'){SITE.booking.duration=+v;scheduleSite();return true}
   if(name==='bbuf'){SITE.booking.buffer=+v;scheduleSite();return true}
@@ -3772,16 +3823,16 @@ function flowNodeHTML(id){const P=SITE.profile,B=SITE.booking,A=SITE.award;const
     <div class="fl-aw"><div class="fl-awf">${(A.image||AW_DEF).match(/^(pub|gd):/)?imgTag(A.image,'','',700,1):`<img src="${esc(A.image||AW_DEF)}" alt="" loading="lazy">`}</div><img class="fl-tro" src="trophy-gold.png" alt="" aria-hidden="true"></div>
     <div class="fl-awt"><b class="fl-place">${esc(gl(A.place,true))}</b><span dir="ltr">${esc(A.project)}</span><small dir="ltr">${esc(A.category)}</small></div>
     <div class="fl-bar">${A.link?`<a class="fl-awb" href="${esc(A.link)}" target="_blank" rel="noopener">${I.ne}<span>${tx('View project','عرض المشروع')}</span></a>`:''}${A.cert?`<a class="fl-tag fl-awc" href="${esc(A.cert)}" target="_blank" rel="noopener">${tx('Certificate','الشهادة')}</a>`:''}</div>`;
-  case 'social':{const L0=contactLinks().filter(l=>l.k!=='whatsapp');return `${head(I.globe,flT(id,'title',tx('Social','حساباتي')),FLC.blue)}<div class="fl-soc ${socCls()}" style="${socVars()}">${L0.map(l=>`<a class="fl-s" style="${socItemVars(l)}" href="${esc(l.href)}" target="_blank" rel="noopener" title="${t('c_'+l.k)}" aria-label="${t('c_'+l.k)}">${l.ic}</a>`).join('')}</div>`}
+  case 'social':{const L0=socLinks('card');return `${head(I.globe,flT(id,'title',tx('Social','حساباتي')),FLC.blue)}<div class="fl-soc ${socCls()}" style="${socVars()}">${L0.map(l=>socA(l)).join('')}</div>`}
   case 'call':return `${head(I.cal,flT(id,'title',tx('Free call','مكالمة مجانية')),FLC.cyan)}<div class="fl-call"><b dir="auto">${esc(flT(id,'text',gl(B.title,true)))}</b>${flT(id,'sub',gl(B.desc,true))?`<p dir="auto">${esc(flT(id,'sub',gl(B.desc,true)))}</p>`:''}<div class="fl-bar">${flT(id,'tags',(B.duration||30)+' '+tx('min','دقيقة')+', Google Meet').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="fl-tag">${esc(x)}</span>`).join('')}</div><a class="fl-cta" href="?book">${I.cal}<span>${esc(flT(id,'btn',t('pBookShort')))}</span></a></div>`;
-  case 'wa':return `${head(I.wa,flT(id,'title','WhatsApp'),FLC.green)}<div class="fl-wa"><div class="fl-bub" dir="auto">${esc(flT(id,'text',tx('Hi! Got an ad idea? Let’s talk 👋','أهلاً! عندك فكرة إعلان؟ كلمني 👋')))}<small>${new Date().toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})} ✓✓</small></div><span class="fl-num" dir="ltr">${esc(SITE.contact.whatsapp||'')}</span><a class="fl-cta wa" href="${waLink()}${flT(id,'msg','')?'?text='+encodeURIComponent(flT(id,'msg','')):''}" target="_blank" rel="noopener">${I.wa}<span>${esc(flT(id,'btn',tx('Start chat','ابدأ المحادثة')))}</span></a></div>`;
+  case 'wa':return `${head(I.wa,flT(id,'title','WhatsApp'),FLC.green)}<div class="fl-wa"><div class="fl-bub" dir="auto">${esc(flT(id,'text',tx('Hi! Got an ad idea? Let’s talk 👋','أهلاً! عندك فكرة إعلان؟ كلمني 👋')))}<small>${new Date().toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})} ✓✓</small></div><span class="fl-num" dir="ltr">${esc(SITE.contact.whatsapp||'')}</span><a class="fl-cta wa" href="${flT(id,'msg','')?waLink()+'?text='+encodeURIComponent(flT(id,'msg','')):waMeHref()}" target="_blank" rel="noopener">${I.wa}<span>${esc(flT(id,'btn',tx('Start chat','ابدأ المحادثة')))}</span></a></div>`;
   }return ''}
-function flowHTML(){if(FL.edit===undefined)FL.edit=!!(admin&&QS.has('arrange'));if(!admin)FL.edit=false;FL.mobile=(document.documentElement.clientWidth||innerWidth)<1000;const ids=flIds();const spokes=ids.filter(x=>x!=='avatar');
+function flowHTML(){if(FL.edit===undefined)FL.edit=!!(admin&&QS.has('arrange'));if(!admin)FL.edit=false;FL.mobile=FL.force?FL.force==='m':(document.documentElement.clientWidth||innerWidth)<1000;const ids=flIds();const spokes=ids.filter(x=>x!=='avatar');
   const F=SITE.flow||{};return `<div class="fl" id="flow"><div class="fl-stage" id="flStage"><div class="fl-canvas fl-st-${F.style||'dark'}" id="flCanvas" style="--flr:${F.radius==null?18:+F.radius}px;${flVars(F)}${F.hs?`--fl-hs:${+F.hs}px;`:''}"><svg class="fl-wires" id="flWires" aria-hidden="true"><defs><filter id="flGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
   ${spokes.map((id,i)=>`<path id="fle_${id}" class="fl-e" stroke="${FL_COL[id]}"/><circle r="3.2" fill="${FL_COL[id]}" filter="url(#flGlow)" class="fl-pulse"><animateMotion dur="${(2.4+(i%4)*.4).toFixed(2)}s" repeatCount="indefinite" begin="${(i*.3).toFixed(1)}s"><mpath href="#fle_${id}"/></animateMotion></circle><circle r="4.5" class="fl-dot" id="fda_${id}" stroke="${FL_COL[id]}"/><circle r="4.5" class="fl-dot" id="fdb_${id}" stroke="${FL_COL[id]}"/>`).join('')}</svg>
   ${ids.map(id=>`<div class="fl-n fl-${id} ${flHideCls(id)} ${id==='avatar'?flAvCls():''}" data-n="${id}" style="${flVars(FLCARD(id))}${id==='avatar'?flAvVars():''}">${flowNodeHTML(id)}</div>`).join('')}</div></div>
   <div class="fl-top"><span class="fl-hint">${I.move||'✥'}<span>${tx('Drag the cards — everything connects to me','اسحب الكروت — كل شيء متصل بي')}</span></span><button class="fl-reset" data-act="flReset" title="${tx('Reset','إعادة الترتيب')}">${I.refresh}</button>${admin?`<button class="fl-edit ${FL.edit?'on':''}" data-act="flEdit">${FL.edit?I.check+`<span>${tx('Done — layout saved','تم — الترتيب محفوظ')}</span>`:I.edit||'✎'}${FL.edit?'':`<span>${tx('Arrange cards (admin)','رتّب الكروت (للمدير)')}</span>`}</button>${FL.edit?`<button class="fl-reset" data-act="flPosReset" title="${tx('Back to default layout','رجوع للترتيب الافتراضي')}">${I.trash}</button>`:''}`:''}</div></div>`}
-function flLayout(reset){const st=$('#flStage'),cv=$('#flCanvas');if(!st||!cv)return;const mob=st.clientWidth<1000;
+function flLayout(reset){const st=$('#flStage'),cv=$('#flCanvas');if(!st||!cv)return;const mob=FL.force?FL.force==='m':st.clientWidth<1000;
   if(FL.mobile!==mob&&cv.dataset.built){const f=$('#flow');if(f){f.outerHTML=flowHTML();return initFlow(true)}}FL.mobile=mob;cv.dataset.built=1;
   const D=flowDefs();FL.scale=Math.min(mob?1.2:1.05,st.clientWidth/D.W);cv.style.width=D.W+'px';cv.style.transform=`scale(${FL.scale})`;cv.style.left=Math.max(0,(st.clientWidth-D.W*FL.scale)/2)+'px';cv.classList.toggle('mob',mob);
   if(mob){const rows=[['prompt'],['call','wa'],['avatar'],['social','award'],['brief','video'],['image','audio']];let y=8;
@@ -3804,9 +3855,9 @@ function flType(){clearTimeout(FL.typeT);const el=$('#flType');if(!el)return;con
   let li=0,ci=0,del=false;const step=()=>{if(!el.isConnected)return;const s=lines[li];if(!del){ci++;el.textContent=s.slice(0,ci);if(ci>=s.length){del=true;FL.typeT=setTimeout(step,2600);return}FL.typeT=setTimeout(step,28+Math.random()*40)}else{ci=Math.max(0,ci-3);el.textContent=s.slice(0,ci);if(!ci){del=false;li=(li+1)%lines.length;FL.typeT=setTimeout(step,400);return}FL.typeT=setTimeout(step,14)}};
   if(REDUCE){el.textContent=lines[0];return}step()}
 function flFocus(id){const n=$(`.fl-n[data-n="${id}"]`);if(!n)return;n.scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'});n.parentNode.appendChild(n);if(!REDUCE)gsap.fromTo(n,{scale:1.06},{scale:1,duration:.8,ease:'elastic.out(1,.5)',clearProps:'scale'})}
-function initFlow(rebuilt){let st=$('#flStage');if(!st)return;if(!rebuilt){const cv=$('#flCanvas');if(cv)delete cv.dataset.built}flLayout(true);document.body.classList.toggle('fl-editing',!!FL.edit);const S2=$('#flStage');if(!S2)return;if(S2!==st&&!rebuilt)return;flType();setTimeout(flowClip,600);
+function initFlow(rebuilt){let st=$('#flStage');if(!st)return;if(!rebuilt){const cv=$('#flCanvas');if(cv)delete cv.dataset.built}flLayout(true);document.body.classList.toggle('fl-editing',!!FL.edit);const S2=$('#flStage');if(!S2)return;if(S2!==st&&!rebuilt)return;flType();if(!FL.force)setTimeout(flowClip,600);
   $$('img',S2).forEach(i=>{if(!i.complete)i.addEventListener('load',()=>{flFit();flWires()},{once:true})});
-  if(!REDUCE&&window.gsap){const ns=$$('.fl-n',S2);gsap.from(ns,{autoAlpha:0,scale:.88,y:24,stagger:.06,duration:.9,ease:'back.out(1.5)',delay:.2});
+  if(!REDUCE&&window.gsap&&!FL.noAnim){const ns=$$('.fl-n',S2);gsap.from(ns,{autoAlpha:0,scale:.88,y:24,stagger:.06,duration:.9,ease:'back.out(1.5)',delay:.2});
     $$('.fl-e',S2).forEach((p,i)=>{let L=1400;try{L=p.getTotalLength()}catch(e){}p.style.strokeDasharray=L;p.style.strokeDashoffset=L;gsap.to(p,{strokeDashoffset:0,duration:1.2,delay:.7+i*.07,ease:'power2.inOut',onComplete:()=>{p.style.strokeDasharray='';p.style.strokeDashoffset=''}})})}
   if(S2.dataset.b)return;S2.dataset.b=1;
   S2.addEventListener('pointerdown',e=>{const n=e.target.closest('.fl-n');if(!n||e.button>0)return;FL.drag={n,sx:e.clientX,sy:e.clientY,x:+n.dataset.x,y:+n.dataset.y,moved:false,id:e.pointerId}});
@@ -3851,8 +3902,8 @@ function flVideo(){const C=FLCARD('video');const v=vidInfo(C.video);if(!v)return
   el.style.display='grid';document.body.style.overflow='hidden';if(!REDUCE){gsap.fromTo('.wv-bg',{autoAlpha:0},{autoAlpha:1,duration:.3});gsap.fromTo('.wv-box',{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:'expo.out'})}}
 /* ---------- admin: cards settings ---------- */
 function flCard(id){SITE.flow=SITE.flow||{};SITE.flow.cards=SITE.flow.cards||{};return SITE.flow.cards[id]=SITE.flow.cards[id]||{}}
-function flowAdminHTML(){const F=SITE.flow||{};const D={brief:250,award:280,social:250,video:224,call:270,wa:250,image:230,audio:262,prompt:640,avatar:118};const N=FL_NAMES();
-  const lf=(id,k,label,ta,ph)=>{const v=FLCARD(id)[k];const val=v&&typeof v==='object'?gl(v,false):(v||'');const other=v&&typeof v==='object'?(v[otherLang()]||''):'';return `<label class="af ${ta?'full':''}"><span>${label}</span>${ta?`<textarea class="afi" data-ff="${id}.${k}" data-l dir="auto" rows="3" placeholder="${esc(other||ph||'')}">${esc(val)}</textarea>`:`<input class="afi" data-ff="${id}.${k}" data-l dir="auto" value="${esc(val)}" placeholder="${esc(other||ph||'')}">`}</label>`};
+function flFieldsMap(){const F=SITE.flow||{};const N=FL_NAMES();const D=FL_DW;
+const lf=(id,k,label,ta,ph)=>{const v=FLCARD(id)[k];const val=v&&typeof v==='object'?gl(v,false):(v||'');const other=v&&typeof v==='object'?(v[otherLang()]||''):'';return `<label class="af ${ta?'full':''}"><span>${label}</span>${ta?`<textarea class="afi" data-ff="${id}.${k}" data-l dir="auto" rows="3" placeholder="${esc(other||ph||'')}">${esc(val)}</textarea>`:`<input class="afi" data-ff="${id}.${k}" data-l dir="auto" value="${esc(val)}" placeholder="${esc(other||ph||'')}">`}</label>`};
   const rf=(id,k,label,ph)=>`<label class="af"><span>${label}</span><input class="afi" data-ff="${id}.${k}" dir="ltr" value="${esc(FLCARD(id)[k]||'')}" placeholder="${esc(ph||'')}"></label>`;
   const up=(id,k,label,kind)=>{const v=FLCARD(id)[k];return `<div class="af"><span>${label}</span><div class="fa-up">${kind==='audio'?(v?`<span class="fa-file">♪ ${esc(FLCARD(id).musicName||tx('Music file','ملف الموسيقى'))}</span>`:`<span class="muted">${tx('No file','لا يوجد ملف')}</span>`):(v?`<span class="fa-th">${imgTag(v,'','',200)}</span>`:`<span class="muted">${tx('Automatic (from your works)','تلقائي (من أعمالك)')}</span>`)}<button class="btn-ghost" data-act="flUp" data-id="${id}" data-k="${k}" data-kind="${kind||'img'}">${I.upload}<span>${tx('Upload','رفع')}</span></button>${v?`<button class="icon-btn" data-act="flClr" data-id="${id}" data-k="${k}" title="${tx('Remove','إزالة')}">${I.trash}</button>`:''}</div></div>`};
   const fields={prompt:lf('prompt','title',tx('Card title','عنوان الكارت'),0,N.prompt)+lf('prompt','btn',tx('Button text','نص الزرار'),0,t('pSeeWork'))+lf('prompt','tags',tx('Tags (comma separated)','الوسوم (افصل بفاصلة)'),0,'16:9, 4K')+`<p class="af full muted">${tx('The headline and intro are edited in “Profile” above.','العنوان والنبذة بيتعدلوا من «الملف الشخصي» فوق.')}</p>`,
@@ -3865,17 +3916,17 @@ function flowAdminHTML(){const F=SITE.flow||{};const D={brief:250,award:280,soci
     wa:lf('wa','title',tx('Card title','عنوان الكارت'),0,'WhatsApp')+lf('wa','text',tx('Bubble message','رسالة الفقاعة'),1,tx('Hi! Got an ad idea? Let’s talk 👋','أهلاً! عندك فكرة إعلان؟ كلمني 👋'))+lf('wa','msg',tx('Pre-filled message the visitor sends','رسالة جاهزة يبعتها الزائر'),0,'')+lf('wa','btn',tx('Button text','نص الزرار'),0,tx('Start chat','ابدأ المحادثة')),
     image:lf('image','title',tx('Card title','عنوان الكارت'),0,N.image)+up('image','img',tx('Image','الصورة'))+lf('image','tags',tx('Tags (comma separated)','الوسوم (افصل بفاصلة)'),0,'4K, 16:9')+lf('image','btn',tx('Button text','نص الزرار'),0,tx('Run','تشغيل'))+rf('image','ratio',tx('Image ratio','نسبة الصورة'),'16/10'),
     audio:lf('audio','title',tx('Card title','عنوان الكارت'),0,N.audio)+lf('audio','text',tx('Track name','اسم المقطع'),0,'')+up('audio','music',tx('Music / voice file (MP3)','ملف موسيقى / صوت (MP3)'),'audio')};
-  return `<section class="card adm-card"><div class="adm-h"><h3>${tx('Home cards (Flow)','كروت الصفحة الرئيسية (Flow)')}</h3><button class="btn-ghost" data-act="flResetAll">${I.refresh}<span>${tx('Reset layout','إعادة الترتيب')}</span></button></div>
-    <div class="fa-glob"><div class="af"><span>${tx('Card style','شكل الكروت')}</span>${seg('flstyle',[['dark',tx('Dark','داكن')],['glass',tx('Glass','زجاجي')],['outline',tx('Outline','إطار فقط')]],F.style||'dark','seg-sm')}</div>
+  return {fields,lf}}
+function flCardFields(id){return flFieldsMap().fields[id]||''}
+function lfDesc(id){if(id==='avatar')return '';return flFieldsMap().lf(id,'desc',tx('Description under the title','وصف تحت العنوان'),0,'')}
+function flGlobalHTML(){const F=SITE.flow||{};return `<div class="fa-glob fs-g"><div class="af"><span>${tx('Card style','شكل الكروت')}</span>${seg('flstyle',[['dark',tx('Dark','داكن')],['glass',tx('Glass','زجاجي')],['outline',tx('Outline','إطار فقط')]],F.style||'dark','seg-sm')}</div>
     <label class="af"><span>${tx('Corner roundness','استدارة الحواف')} <b class="fa-v">${F.radius==null?18:F.radius}px</b></span><input type="range" min="0" max="36" step="1" data-fg="radius" value="${F.radius==null?18:F.radius}"></label>
     <label class="af"><span>${tx('Card size','حجم الكروت')} <b class="fa-v">${F.scale||100}%</b></span><input type="range" min="70" max="130" step="5" data-fg="scale" value="${F.scale||100}"></label>
-    <label class="af"><span>${tx('Spread (distance between cards)','انتشار الكروت (المسافة بينها)')} <b class="fa-v">${F.spread||100}%</b></span><input type="range" min="55" max="120" step="5" data-fg="spread" value="${F.spread||100}"></label>
-    <div class="af"><span>${tx('Free arrangement','ترتيب حر')}</span><a class="btn-ghost" href="${basePath()}?site&arrange" target="_blank" rel="noopener">${I.move||'✥'}<span>${tx('Arrange on the page','رتّب على الصفحة')}</span></a><small>${(F.pos&&(F.pos.d||F.pos.m))?tx('Custom layout saved','فيه ترتيب محفوظ'):tx('Using default layout','الترتيب الافتراضي')}</small></div>
+    <label class="af"><span>${tx('Spread','انتشار الكروت')} <b class="fa-v">${F.spread||100}%</b></span><input type="range" min="55" max="120" step="5" data-fg="spread" value="${F.spread||100}"></label>
     <label class="af"><span>${tx('Prompt headline size','حجم عنوان البرومبت')} <b class="fa-v">${F.hs||56}px</b></span><input type="range" min="28" max="96" step="2" data-fg="hs" value="${F.hs||56}"></label></div>
-    <div class="fa-sty"><b>${tx('Default text & colors for all cards','النصوص والألوان الافتراضية لكل الكروت')}</b>${flStyleCtl(null,F)}</div>
-    <div class="fa-cards">${Object.keys(fields).map(id=>{const c=FLCARD(id);return `<details class="fa-c" data-fid="${id}"><summary><span class="fa-dot" style="--c:${FL_COL[id]||'#B6F24A'}"></span><b>${N[id]}</b>${id!=='avatar'?`<label class="tgl" title="${tx('Show','إظهار')}"><input type="checkbox" data-ff="${id}.show" ${c.show!==false?'checked':''}><span></span></label>`:''}</summary>
-      <div class="adm-grid">${id!=='avatar'?lf(id,'desc',tx('Description under the title','وصف تحت العنوان'),0,''):''}<div class="af full fa-sty"><b>${tx('Elements in this card','العناصر داخل الكارت')}</b><div class="fa-els">${(FL_ELS[id]||[]).map(k=>`<label class="fa-el"><input type="checkbox" data-fel="${id}.${k}" ${(c.hide||{})[k]?'':'checked'}><span>${FL_ELN()[k]}</span></label>`).join('')}</div></div><div class="af full fa-sty"><b>${tx('Text & colors (this card)','النصوص والألوان (الكارت ده)')}</b>${flStyleCtl(id,c)}</div>${id!=='prompt'?`<label class="af"><span>${tx('Width','العرض')} <b class="fa-v">${c.w||D[id]}px</b></span><input type="range" min="${id==='avatar'?80:150}" max="${id==='avatar'?200:460}" step="2" data-ff="${id}.w" value="${c.w||D[id]}"></label>`:''}${fields[id]}</div></details>`}).join('')}</div>
-    <input type="file" hidden id="flFile"></section>`}
+    <div class="fa-sty"><b>${tx('Default text & colors','النصوص والألوان الافتراضية')}</b>${flStyleCtl(null,F)}</div>
+    <p class="muted">${tx('Spread applies to the default layout; cards you dragged keep their place (reset with ↺).','الانتشار بيأثر على الترتيب الافتراضي؛ الكروت اللي سحبتها بتفضل مكانها (ارجع للافتراضي بـ ↺).')}</p>`}
+function flowAdminHTML(){return flowStudioHTML()}
 function flowInput(el){if(socInput(el))return true;if(el.dataset.fg){const F=SITE.flow=SITE.flow||{};const k=el.dataset.fg;F[k]=el.type==='color'?el.value:+el.value;const v=el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+(k==='scale'?'%':'px');const cd=el.parentElement.querySelector('code');if(cd)cd.textContent=el.value;scheduleSite();return true}
   if(!el.dataset.ff)return false;const [id,k]=el.dataset.ff.split('.');const c=flCard(id);
   if(el.type==='color'){c[k]=el.value;const cd=el.parentElement.querySelector('code');if(cd)cd.textContent=el.value}else if(k==='ts'||k==='xs'){c[k]=+el.value;const v=el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+'px'}else if(k==='show')c.show=el.checked;else if(k==='w'){c.w=+el.value;const v=el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+'px'}else if(el.hasAttribute('data-l')){if(!c[k]||typeof c[k]!=='object')c[k]=L('','');setL(c,k,el.value)}else c[k]=el.value.trim();
@@ -3908,34 +3959,87 @@ function flAvCls(){const a=flAv();return `av-${a.shape||'circle'} ${a.glow===fal
 function flAvVars(){const a=flAv();let v='';if(a.ring)v+=`--av-ring:${a.ring};`;if(+a.bw>=0&&a.bw!=null&&a.bw!=='')v+=`--av-bw:${+a.bw}px;`;if(a.bg)v+=`--av-bg:${a.bg};`;if(+a.nameSize)v+=`--av-ns:${+a.nameSize}px;`;return v}
 /* ---------- social icons ---------- */
 function soc(){return (SITE.flow||{}).soc||{}}
-function socCls(){const o=soc();return `soc-${o.shape||'circle'} soc-${o.mode||'brand'}`}
-function socVars(){const o=soc();let v=`--soc-s:${+o.size||46}px;--soc-i:${+o.icon||20}px;--soc-g:${o.gap==null?10:+o.gap}px;`;if(o.bg)v+=`--soc-bg:${o.bg};`;if(o.fg)v+=`--soc-fg:${o.fg};`;return v}
+const gl0=v=>v&&typeof v==='object'?gl(v,true):(v||'');
+const ALLNET=()=>[['whatsapp',I.wa,'#25D366',tx('WhatsApp number','رقم واتساب'),'+201…'],['email',I.mail,'#FF6B4A',tx('Email','الإيميل'),'name@mail.com'],['linkedin',I.linkedin,'#2F7BF6','LinkedIn','https://linkedin.com/in/…'],['instagram',I.instagram,'#E4405F','Instagram','https://instagram.com/…'],['behance',I.behance,'#1769FF','Behance','https://behance.net/…'],['youtube',I.youtube,'#FF2D2D','YouTube','https://youtube.com/@…'],['vimeo',I.vimeo,'#1AB7EA','Vimeo','https://vimeo.com/…'],['tiktok',I.tiktok,'#25F4EE','TikTok','https://tiktok.com/@…'],['x',I.xlogo,'#9CA3AF','X','https://x.com/…']];
+function socLinks(where){const o=soc();const C=o.c||{};return contactLinks().map((l,i)=>{const c=C[l.k]||{};let href=l.href;
+  if(l.k==='whatsapp'){const m=gl0(c.msg);if(m)href+='?text='+encodeURIComponent(m)}
+  if(l.k==='email'){const q=[];if(gl0(c.subj))q.push('subject='+encodeURIComponent(gl0(c.subj)));if(gl0(c.body))q.push('body='+encodeURIComponent(gl0(c.body)));if(q.length)href+='?'+q.join('&')}
+  const inCard=c.card!=null?c.card:l.k!=='whatsapp',inContact=c.contact!=null?c.contact:true;
+  return Object.assign({},l,{href,label:gl0(c.label)||t('c_'+l.k),inCard,inContact,ord:c.ord!=null?+c.ord:i})}).filter(l=>where==='card'?l.inCard:where==='contact'?l.inContact:true).sort((a,b)=>a.ord-b.ord)}
+function socA(l,cls){const o=soc();const lab=o.labels&&o.labels!=='none';return `<a class="fl-sa ${cls||''} ${lab?'lab-'+o.labels:''}" href="${esc(l.href)}" target="_blank" rel="noopener" title="${esc(l.label)}" aria-label="${esc(l.label)}"><span class="fl-s" style="${socItemVars(l)}">${l.ic}</span>${lab?`<small>${esc(l.label)}</small>`:''}</a>`}
+function waMeHref(){const l=socLinks('all').find(x=>x.k==='whatsapp');return l?l.href:waLink()}
+function socCls(){const o=soc();return `soc-${o.shape||'circle'} soc-${o.mode||'brand'} soc-h-${o.hover||'lift'} ${o.align?'soc-al-'+o.align:''}`}
+function socVars(){const o=soc();let v=`--soc-s:${+o.size||46}px;--soc-i:${+o.icon||20}px;--soc-g:${o.gap==null?10:+o.gap}px;--soc-bw:${o.bw==null?2:+o.bw}px;--soc-ls:${+o.ls||11}px;`;if(o.lc)v+=`--soc-lc:${o.lc};`;if(o.bg)v+=`--soc-bg:${o.bg};`;if(o.fg)v+=`--soc-fg:${o.fg};`;return v}
 function socItemVars(l){const o=soc();const c=(o.c||{})[l.k]||{};return `--bc:${c.bg||l.c};${c.fg?`--bfg:${c.fg};`:''}`}
-function socAdminHTML(){const o=soc();const links=contactLinks();
-  const rng=(k,label,min,max,def,unit)=>`<label class="af"><span>${label} <b class="fa-v">${o[k]==null||o[k]===''?def:o[k]}${unit||'px'}</b></span><input type="range" min="${min}" max="${max}" step="1" data-soc="${k}" value="${o[k]==null||o[k]===''?def:o[k]}"></label>`;
-  const col=(k,label,def,net)=>{const v=net?((o.c||{})[net]||{})[k]:o[k];return `<div class="af"><span>${label}</span><div class="fa-col"><input type="color" data-soc="${k}" ${net?`data-net="${net}"`:''} value="${v||def}"><code>${v||tx('auto','تلقائي')}</code>${v?`<button class="icon-btn" data-act="socClr" data-k="${k}" ${net?`data-net="${net}"`:''}>${I.refresh}</button>`:''}</div></div>`};
-  return `<section class="card adm-card"><h3>${tx('Social icons','أيقونات السوشيال')}</h3>
-   <div class="fa-glob"><div class="af"><span>${tx('Shape','الشكل')}</span>${seg('socshape',[['circle','●'],['rounded','▢'],['square','■'],['pill','⬭']],o.shape||'circle','seg-sm')}</div>
-   <div class="af"><span>${tx('Style','الأسلوب')}</span>${seg('socmode',[['brand',tx('Brand colors','ألوان المنصات')],['solid',tx('One color','لون واحد')],['outline',tx('Outline','إطار')],['ghost',tx('Icon only','أيقونة فقط')]],o.mode||'brand','seg-sm')}</div>
-   ${rng('size',tx('Button size','حجم الزرار'),28,90,46)}${rng('icon',tx('Icon size','حجم الأيقونة'),12,44,20)}${rng('gap',tx('Spacing','المسافة'),0,30,10)}</div>
-   <div class="fa-sg">${col('bg',tx('Background (one-color style)','الخلفية (لون واحد)'),'#ffffff')}${col('fg',tx('Icon color','لون الأيقونة'),'#111111')}</div>
-   <p class="muted" style="margin:12px 0 6px">${tx('Per network (brand style):','لكل منصة (أسلوب ألوان المنصات):')}</p>
-   <div class="fa-nets">${links.map(l=>`<div class="fa-net"><span class="fa-ni" style="background:${((o.c||{})[l.k]||{}).bg||l.c};color:${((o.c||{})[l.k]||{}).fg||'#fff'}">${l.ic}</span><b>${t('c_'+l.k)}</b>${col('bg',tx('Bg','الخلفية'),l.c,l.k)}${col('fg',tx('Icon','الأيقونة'),'#ffffff',l.k)}</div>`).join('')}</div>
-   <p class="muted" style="margin-top:10px">${tx('Applies to the Social card and the contact section.','بيتطبق على كارت حساباتي وقسم التواصل.')}</p></section>`}
-function avAdminHTML(){const a=flAv();const col=(k,label,def)=>`<div class="af"><span>${label}</span><div class="fa-col"><input type="color" data-av="${k}" value="${a[k]||def}"><code>${a[k]||tx('auto','تلقائي')}</code>${a[k]?`<button class="icon-btn" data-act="avClr" data-k="${k}">${I.refresh}</button>`:''}</div></div>`;
-  return `<section class="card adm-card"><h3>${tx('My photo (center of the flow)','صورتي (في نص الـ Flow)')}</h3><div class="fa-glob">
+function socAdminHTML(){return `<section class="card adm-card"><h3>${tx('Social icons','أيقونات السوشيال')}</h3>${socAdminInner()}</section>`}
+function socAdminInner(){const o=soc();const C=o.c||{};
+  const rng=(k,label,min,max,def)=>`<label class="af"><span>${label} <b class="fa-v">${o[k]==null||o[k]===''?def:o[k]}px</b></span><input type="range" min="${min}" max="${max}" step="1" data-soc="${k}" value="${o[k]==null||o[k]===''?def:o[k]}"></label>`;
+  const col=(k,label,def,net)=>{const v=net?((C[net]||{})[k]):o[k];return `<div class="af"><span>${label}</span><div class="fa-col"><input type="color" data-soc="${k}" ${net?`data-net="${net}"`:''} value="${v||def}"><code>${v||tx('auto','تلقائي')}</code>${v?`<button class="icon-btn" data-act="socClr" data-k="${k}" ${net?`data-net="${net}"`:''}>${I.refresh}</button>`:''}</div></div>`};
+  const lt=(net,k,label,ta,ph)=>{const v=(C[net]||{})[k];const val=v&&typeof v==='object'?gl(v,false):(v||'');return `<label class="af ${ta?'full':''}"><span>${label}</span>${ta?`<textarea class="afi" rows="2" dir="auto" data-socl="${net}.${k}" placeholder="${esc(ph||'')}">${esc(val)}</textarea>`:`<input class="afi" dir="auto" data-socl="${net}.${k}" value="${esc(val)}" placeholder="${esc(ph||'')}">`}</label>`};
+  const nets=ALLNET();const order=k=>{const c=C[k]||{};return c.ord!=null?+c.ord:nets.findIndex(n=>n[0]===k)};const sorted=nets.slice().sort((a,b)=>order(a[0])-order(b[0]));
+  return `<div class="fa-glob fs-g"><div class="af"><span>${tx('Shape','الشكل')}</span>${seg('socshape',[['circle','●'],['rounded','▢'],['square','■'],['pill','⬭']],o.shape||'circle','seg-sm')}</div>
+   <div class="af"><span>${tx('Style','الأسلوب')}</span>${seg('socmode',[['brand',tx('Brand','المنصات')],['solid',tx('One color','لون واحد')],['outline',tx('Outline','إطار')],['ghost',tx('Icon','أيقونة')]],o.mode||'brand','seg-sm')}</div>
+   <div class="af"><span>${tx('Labels','الأسماء')}</span>${seg('soclab',[['none',tx('Hidden','مخفية')],['below',tx('Below','تحت')],['side',tx('Beside','جنب')]],o.labels||'none','seg-sm')}</div>
+   <div class="af"><span>${tx('Hover','عند المرور')}</span>${seg('sochov',[['lift',tx('Lift','رفع')],['grow',tx('Grow','تكبير')],['glow',tx('Glow','توهج')],['none',tx('None','بدون')]],o.hover||'lift','seg-sm')}</div>
+   ${rng('size',tx('Button size','حجم الزرار'),24,100,46)}${rng('icon',tx('Icon size','حجم الأيقونة'),10,48,20)}${rng('gap',tx('Spacing','المسافة'),0,40,10)}${rng('bw',tx('Outline width','سُمك الإطار'),1,6,2)}${rng('ls',tx('Label size','حجم الاسم'),9,18,11)}</div>
+   <div class="fa-sg">${col('bg',tx('One-color background','خلفية (لون واحد)'),'#ffffff')}${col('fg',tx('One-color icon','أيقونة (لون واحد)'),'#111111')}${col('lc',tx('Label color','لون الاسم'),'#c2c8d1')}</div>
+   <h5 class="fs-h5">${tx('Each network','كل منصة لوحدها')}</h5>
+   <div class="fa-nets2">${sorted.map(([k,ic,bc,lbl,ph],idx)=>{const c=C[k]||{};const has=!!(k==='whatsapp'?SITE.contact.whatsapp:SITE.contact[k]);const inCard=c.card!=null?c.card:k!=='whatsapp',inCt=c.contact!=null?c.contact:true;
+     return `<details class="fa-n2 ${has?'':'empty'}"><summary><span class="fa-ni" style="background:${c.bg||bc};color:${c.fg||'#fff'}">${ic}</span><b>${esc(gl0(c.label)||t('c_'+k))}</b><small class="muted">${has?'':tx('not set','غير مضاف')}</small><span class="fa-ord"><button class="icon-btn" data-act="socOrd" data-k="${k}" data-d="-1" ${idx?'':'disabled'}>${I.up}</button><button class="icon-btn" data-act="socOrd" data-k="${k}" data-d="1" ${idx<sorted.length-1?'':'disabled'}>${I.down}</button></span></summary>
+      <div class="adm-grid"><label class="af full"><span>${lbl}</span><input class="afi" dir="ltr" data-sp="contact.${k}" value="${esc(SITE.contact[k]||'')}" placeholder="${esc(ph)}"></label>
+      ${lt(k,'label',tx('Label','الاسم الظاهر'),0,t('c_'+k))}
+      <label class="af-row"><span>${tx('Show in Social card','يظهر في كارت حساباتي')}</span><label class="tgl"><input type="checkbox" data-socb="${k}.card" ${inCard?'checked':''}><span></span></label></label>
+      <label class="af-row"><span>${tx('Show in contact section','يظهر في قسم التواصل')}</span><label class="tgl"><input type="checkbox" data-socb="${k}.contact" ${inCt?'checked':''}><span></span></label></label>
+      ${col('bg',tx('Background','الخلفية'),bc,k)}${col('fg',tx('Icon color','لون الأيقونة'),'#ffffff',k)}
+      ${k==='whatsapp'?lt(k,'msg',tx('Ready message the visitor sends','الرسالة الجاهزة اللي الزائر هيبعتها'),1,tx('Hi Alaa, I saw your website…','أهلاً علاء، شفت موقعك وعايز…')):''}
+      ${k==='email'?lt(k,'subj',tx('Email subject','عنوان الإيميل'),0,tx('Project inquiry','استفسار عن مشروع'))+lt(k,'body',tx('Email body','نص الإيميل'),1,''):''}</div></details>`}).join('')}</div>
+   <p class="muted">${tx('Applies to the Social card, the contact section and the floating WhatsApp button.','بيتطبق على كارت حساباتي وقسم التواصل وزرار واتساب العائم.')}</p>`}
+function avAdminHTML(){return `<section class="card adm-card"><h3>${tx('My photo','صورتي')}</h3>${avAdminInner()}</section>`}
+function avAdminInner(){const a=flAv();const col=(k,label,def)=>`<div class="af"><span>${label}</span><div class="fa-col"><input type="color" data-av="${k}" value="${a[k]||def}"><code>${a[k]||tx('auto','تلقائي')}</code>${a[k]?`<button class="icon-btn" data-act="avClr" data-k="${k}">${I.refresh}</button>`:''}</div></div>`;
+  return `<div class="fa-glob fs-g">
    <div class="af"><span>${tx('Shape','الشكل')}</span>${seg('avshape',[['circle','●'],['rounded','▢'],['square','■'],['hex','⬢']],a.shape||'circle','seg-sm')}</div>
    <label class="af"><span>${tx('Size','الحجم')} <b class="fa-v">${FLCARD('avatar').w||118}px</b></span><input type="range" min="70" max="240" step="2" data-ff="avatar.w" value="${FLCARD('avatar').w||118}"></label>
    <label class="af"><span>${tx('Border width','سُمك الإطار')} <b class="fa-v">${a.bw==null||a.bw===''?6:a.bw}px</b></span><input type="range" min="0" max="16" step="1" data-av="bw" value="${a.bw==null||a.bw===''?6:a.bw}"></label>
    <label class="af"><span>${tx('Name size','حجم الاسم')} <b class="fa-v">${a.nameSize||12}px</b></span><input type="range" min="9" max="22" step="1" data-av="nameSize" value="${a.nameSize||12}"></label></div>
    <div class="fa-sg">${col('ring',tx('Glow / ring color','لون التوهج والحلقة'),'#b6f24a')}${col('bg',tx('Frame color','لون الإطار'),'#141519')}
    <label class="af-row"><span>${tx('Glow','التوهج')}</span><label class="tgl"><input type="checkbox" data-av="glow" ${a.glow!==false?'checked':''}><span></span></label></label></div>
-   <p class="muted">${tx('Photo itself is set in “Profile”. Hide the name or ring from “Elements” in the card list below.','الصورة نفسها من «الملف الشخصي». إخفاء الاسم أو الحلقة من «العناصر» في قائمة الكروت تحت.')}</p></section>`}
-function socInput(el){if(el.dataset.soc){const F=SITE.flow=SITE.flow||{};const o=F.soc=F.soc||{};const k=el.dataset.soc;if(el.dataset.net){o.c=o.c||{};const c=o.c[el.dataset.net]=o.c[el.dataset.net]||{};c[k]=el.value}else o[k]=el.type==='color'?el.value:+el.value;
+   <p class="muted">${tx('Photo itself is set in “Profile”. Hide the name or ring from “Elements” in the card list below.','الصورة نفسها من «الملف الشخصي». إخفاء الاسم أو الحلقة من «العناصر» في قائمة الكروت تحت.')}</p>${flFieldsMap().fields.avatar}`}
+function socInput(el){if(el.dataset.sp&&el.closest('#fsInsp')){return false}if(el.dataset.socl||el.dataset.socb){const F=SITE.flow=SITE.flow||{};const o=F.soc=F.soc||{};o.c=o.c||{};const [net,k]=(el.dataset.socl||el.dataset.socb).split('.');const c=o.c[net]=o.c[net]||{};
+    if(el.dataset.socb)c[k]=el.checked;else{if(!c[k]||typeof c[k]!=='object')c[k]=L('','');setL(c,k,el.value)}scheduleSite();return true}
+  if(el.dataset.soc){const F=SITE.flow=SITE.flow||{};const o=F.soc=F.soc||{};const k=el.dataset.soc;if(el.dataset.net){o.c=o.c||{};const c=o.c[el.dataset.net]=o.c[el.dataset.net]||{};c[k]=el.value}else o[k]=el.type==='color'?el.value:+el.value;
     const v=el.closest('.af')&&el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+'px';const cd=el.parentElement.querySelector('code');if(cd)cd.textContent=el.value;scheduleSite();return true}
   if(el.dataset.av){const F=SITE.flow=SITE.flow||{};const a=F.av=F.av||{};const k=el.dataset.av;a[k]=el.type==='checkbox'?el.checked:el.type==='color'?el.value:+el.value;const v=el.closest('.af')&&el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+'px';const cd=el.parentElement.querySelector('code');if(cd)cd.textContent=el.value;scheduleSite();return true}
   if(el.dataset.fel){const [id,k]=el.dataset.fel.split('.');const c=flCard(id);c.hide=c.hide||{};c.hide[k]=!el.checked;scheduleSite();return true}
   return false}
+
+/* =================== FLOW STUDIO (live preview editor in admin) =================== */
+const FS={sel:null,dev:'d',t:null};
+function flowStudioHTML(){return `<section class="card adm-card fs" id="fsBox"><div class="fs-top"><div><h3>${tx('Home page studio','استوديو الصفحة الرئيسية')}</h3><small class="muted">${tx('Click any card to edit it · drag to move it · every change shows instantly','اضغط على أي كارت لتعديله · اسحبه لتغيير مكانه · كل تغيير بيظهر فورًا')}</small></div>
+  <div class="fs-tools">${seg('fsdev',[['d',tx('Desktop','كمبيوتر')],['m',tx('Mobile','موبايل')]],FS.dev,'seg-sm')}<button class="btn-ghost ${FS.sel?'':'on'}" data-act="fsSel" data-id="">${I.settings||I.edit||'⚙'}<span>${tx('General','إعدادات عامة')}</span></button><button class="icon-btn" data-act="flPosResetFS" title="${tx('Default layout','الترتيب الافتراضي')}">${I.refresh}</button><a class="icon-btn" href="${basePath()}?site" target="_blank" rel="noopener" title="${t('aView')}">${I.ne}</a></div></div>
+  <div class="fs-body"><div class="fs-prev fs-${FS.dev}"><div class="fs-frame" id="fsFrame">${(FL.force=FS.dev,FL.edit=true,flowHTML())}</div></div><div class="fs-insp" id="fsInsp">${fsInspHTML()}</div></div></section>`}
+function fsChips(){const N=FL_NAMES();return `<div class="fs-chips">${['prompt','avatar','brief','award','social','video','call','wa','image','audio'].map(id=>`<button class="fs-chip ${FS.sel===id?'on':''} ${id!=='avatar'&&FLCARD(id).show===false?'off':''}" data-act="fsSel" data-id="${id}"><i style="background:${FL_COL[id]||'#B6F24A'}"></i>${N[id]}</button>`).join('')}</div>`}
+function fsInspHTML(){const id=FS.sel;const N=FL_NAMES();
+  if(!id)return fsChips()+`<div class="fs-sec"><h4>${tx('All cards','كل الكروت')}</h4>${flGlobalHTML()}</div>`;
+  const c=FLCARD(id);const sec=(t2,b,open)=>`<details class="fs-sec" ${open?'open':''}><summary>${t2}</summary><div class="fs-sb">${b}</div></details>`;
+  let html=fsChips()+`<div class="fs-head"><b>${N[id]}</b>${id!=='avatar'?`<label class="af-row"><span>${tx('Visible','ظاهر')}</span><label class="tgl"><input type="checkbox" data-ff="${id}.show" ${c.show!==false?'checked':''}><span></span></label></label>`:''}</div>`;
+  if(id==='avatar')return html+sec(tx('Photo','الصورة'),avAdminInner(),1)+sec(tx('Elements','العناصر'),fsEls(id),1);
+  html+=sec(tx('Content','المحتوى'),`<div class="adm-grid">${lfDesc(id)}${flCardFields(id)}</div>`,1);
+  if(id==='social')html+=sec(tx('Social icons','أيقونات السوشيال'),socAdminInner(),1);
+  html+=sec(tx('Size','الحجم'),id!=='prompt'?`<label class="af"><span>${tx('Width','العرض')} <b class="fa-v">${c.w||FL_DW[id]}px</b></span><input type="range" min="150" max="560" step="2" data-ff="${id}.w" value="${c.w||FL_DW[id]}"></label>`:`<label class="af"><span>${tx('Headline size','حجم العنوان')} <b class="fa-v">${(SITE.flow||{}).hs||56}px</b></span><input type="range" min="28" max="96" step="2" data-fg="hs" value="${(SITE.flow||{}).hs||56}"></label>`,1);
+  html+=sec(tx('Text & colors','النصوص والألوان'),flStyleCtl(id,c),1);
+  html+=sec(tx('Elements','العناصر'),fsEls(id),1);
+  return html}
+const FL_DW={brief:250,award:280,social:250,video:224,call:270,wa:250,image:230,audio:262,prompt:640,avatar:118};
+function fsEls(id){const c=FLCARD(id);return `<div class="fa-els">${(FL_ELS[id]||[]).map(k=>`<label class="fa-el"><input type="checkbox" data-fel="${id}.${k}" ${(c.hide||{})[k]?'':'checked'}><span>${FL_ELN()[k]}</span></label>`).join('')}</div>`}
+function fsMount(){const fr=$('#fsFrame');if(!fr)return;FL.force=FS.dev;FL.edit=true;FL.noAnim=true;const cv=$('#flCanvas');if(cv){delete cv.dataset.built;delete cv.dataset.applied}initFlow(true);FL.noAnim=false;fsMark();
+  if(!fr.dataset.b){fr.dataset.b=1;fr.addEventListener('click',e=>{const n=e.target.closest('.fl-n');e.preventDefault();e.stopPropagation();if(!n||n.dataset.justDragged)return;FS.sel=n.dataset.n;fsInsp()},true)}}
+function fsMark(){$$('#fsFrame .fl-n').forEach(n=>n.classList.toggle('fs-on',n.dataset.n===FS.sel))}
+function fsInsp(){const b=$('#fsInsp');if(!b)return;const y=b.scrollTop;b.innerHTML=fsInspHTML();$$('.seg',b).forEach(s=>positionSeg(s,false));resolveMedia(b);b.scrollTop=0;fsMark();const tools=$('#fsBox .fs-tools [data-act=fsSel]');if(tools)tools.classList.toggle('on',!FS.sel)}
+function fsRefresh(){const fr=$('#fsFrame');if(!fr)return;fr.innerHTML=(FL.force=FS.dev,FL.edit=true,flowHTML());fsMount()}
+function fsRefreshSoon(){clearTimeout(FS.t);FS.t=setTimeout(fsRefresh,140)}
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#fsInsp'))fsRefreshSoon()});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#fsInsp'))fsRefreshSoon()});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#fsInsp .seg'))setTimeout(fsRefreshSoon,30)});
 
 /* =================== video clip previews + course celebrations =================== */
 const CLIP={io:null,active:new Map(),max:8};
