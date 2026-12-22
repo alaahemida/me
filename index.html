@@ -1979,13 +1979,15 @@ body.pub .hx-btn,body.pub .pbtn{font-weight:600}
 .flm-bg{position:absolute;inset:0;background:var(--fbg);overflow:hidden}
 .flm-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 75% at 50% 50%,transparent 40%,rgba(0,0,0,.55))}
 .flm-au{position:absolute;inset:-20%;transition:opacity calc(.7s*var(--k));animation:flmDrift 9s ease-in-out infinite alternate;will-change:transform}
-.flm-au.ag{background:radial-gradient(44% 52% at 15% 16%,rgba(255,255,255,.8),rgba(var(--c1r),.9) 22%,rgba(var(--c1r),.38) 50%,transparent 76%),radial-gradient(40% 46% at 86% 86%,rgba(255,255,255,.9),rgba(var(--c1r),.88) 22%,rgba(var(--c1r),.34) 50%,transparent 76%),radial-gradient(60% 34% at 50% 100%,rgba(var(--c1r),.3),transparent 72%)}
+.flm-au.ag{background:radial-gradient(44% 52% at 15% 16%,rgba(255,255,255,.8),rgba(var(--c1r),.9) 22%,rgba(var(--c1r),.38) 50%,transparent 76%),radial-gradient(40% 46% at 86% 86%,rgba(255,255,255,.9),rgba(var(--c1b,var(--c1r)),.88) 22%,rgba(var(--c1b,var(--c1r)),.34) 50%,transparent 76%),radial-gradient(60% 34% at 50% 100%,rgba(var(--c1r),.3),transparent 72%)}
 .flm-au.al{opacity:0;background:radial-gradient(46% 50% at 84% 14%,rgba(255,255,255,.75),rgba(var(--c2r),.9) 24%,rgba(var(--c2r),.36) 52%,transparent 76%),radial-gradient(70% 40% at 50% 90%,rgba(255,255,255,.7),rgba(var(--c2r),.85) 30%,rgba(var(--c2r),.3) 58%,transparent 80%),radial-gradient(36% 44% at 14% 46%,rgba(var(--c2r),.28),transparent 72%)}
 #flm.g2 .ag{opacity:0}#flm.g2 .al{opacity:1}
 @keyframes flmDrift{from{transform:translate3d(-2%,-1%,0) rotate(-2deg) scale(1)}to{transform:translate3d(3%,2%,0) rotate(3deg) scale(1.08)}}
 .flm-grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(rgba(255,255,255,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.9) 1px,transparent 1px);background-size:84px 84px;-webkit-mask:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
 .flm-pt i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--fa);box-shadow:0 0 8px var(--fa);opacity:0;animation:flmTw var(--t) ease-in-out var(--dl) infinite}
 @keyframes flmTw{0%,100%{opacity:0;transform:translateY(8px)}50%{opacity:.85;transform:translateY(-8px)}}
+.flm-wait{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--c2);box-shadow:0 0 18px 4px rgba(var(--c2r),.7);animation:flmWait 1s ease-in-out infinite}
+@keyframes flmWait{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
 /* spark mark + soft shape pulse + liquid streaks */
 .flm-mark{position:absolute;left:50%;top:50%;width:clamp(64px,9vw,110px);aspect-ratio:1;margin:calc(clamp(64px,9vw,110px)/-2) 0 0 calc(clamp(64px,9vw,110px)/-2);color:#FFFBE6;filter:drop-shadow(0 0 14px var(--fa)) drop-shadow(0 0 44px rgba(var(--far),.9));opacity:0;pointer-events:none}
 .flm-mark svg,.flm-shape svg,.flm-tc svg{width:100%;height:100%;display:block}
@@ -2042,6 +2044,14 @@ body.pub .hx-btn,body.pub .pbtn{font-weight:600}
 .flm-awby i{display:block;width:clamp(28px,6vw,80px);height:1px;background:linear-gradient(90deg,transparent,var(--c1))}
 .flm-awby i:last-child{transform:scaleX(-1)}
 [dir="rtl"] .flm-awby i:first-child{transform:scaleX(-1)}[dir="rtl"] .flm-awby i:last-child{transform:none}
+.flm-awimg{height:clamp(120px,27vh,280px);max-width:min(72vw,520px);margin-bottom:clamp(10px,2vh,22px);filter:drop-shadow(0 0 26px rgba(var(--c1r),.55)) drop-shadow(0 18px 40px rgba(0,0,0,.6));opacity:0}
+.flm-awimg img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}
+.flm-ph.on .flm-awimg{animation:flmAw calc(.8s*var(--k)) cubic-bezier(.2,.8,.2,1) both}
+@keyframes flmAw{from{opacity:0;filter:blur(18px);transform:scale(1.25) translateY(10px)}to{opacity:1;transform:none}}
+.flm-ph.aw.has-img p{font-size:clamp(22px,3.8vw,46px)}
+.fm-awth{background:repeating-conic-gradient(#2a2d33 0 25%,#1b1d22 0 50%) 0 0/14px 14px}
+.fm-awth img{object-fit:contain!important}
+.fm-sw{width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.25);flex:none}
 /* glowing steps line */
 .flm-tl{position:relative;width:min(640px,84vw);height:46px;margin-top:clamp(26px,4vw,44px)}
 .flm-tf{position:absolute;inset-inline:0;top:8px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(var(--far),.15),var(--fa));transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(var(--far),.8)}
@@ -4126,7 +4136,9 @@ function burst(){const d=$('.bk-dial');if(!d)return;const r=d.getBoundingClientR
   for(let i=0;i<26;i++){const s=document.createElement('i');s.className='spark';s.style.background=cols[i%5];s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';document.body.appendChild(s);
     const a=Math.random()*Math.PI*2,R=r.width*.6+Math.random()*160;gsap.to(s,{x:Math.cos(a)*R,y:Math.sin(a)*R,rotate:Math.random()*360,autoAlpha:0,scale:.4,duration:1.1+Math.random()*.6,ease:'expo.out',onComplete:()=>s.remove()})}}
 /* ---------- site loading ---------- */
-async function loadSite(){applyPubLang();if(pubView()){applyTheme();renderAll();viewInit()}
+let SITE_RDY=()=>{};const SITE_READY=new Promise(r=>{SITE_RDY=r});
+async function loadSite(){try{await loadSite0()}finally{SITE_RDY()}}
+async function loadSite0(){applyPubLang();if(pubView()){applyTheme();renderAll();viewInit()}
   try{const j=await api({action:'site'},2);if(j&&j.site){const s=JSON.stringify(j.site);const ch=s!==JSON.stringify(lsGet('qt-site'));if(VIEW==='post'&&!ch&&POST_VIEW&&(POST_VIEW.loading||POST_VIEW.missing))blogInit(true);if(ch){lsSet('qt-site',j.site);SITE=migrateSite(j.site);
     if(VIEW==='post'){blogInit(true)}else if(VIEW==='blog'||VIEW==='courses'){renderAll();blogInit()}else
     if(VIEW==='home'){const y=scrollY;clipStopAll();renderAll();initFlow();initAward();clipObserve();scrollTo(0,y);if(window.ScrollTrigger)ScrollTrigger.refresh()}
@@ -4433,7 +4445,7 @@ const FILM_PN=[['what','.hx-grid>.hx-card:nth-child(1)'],['award','.hx-grid>.hx-
 function filmDef(){return {v:3,replay:'reload',speed:130,skip:true,fx:'blur',pnMode:'fade',tilt:20,end:'hole',mark:false,line:true,words:true,meet:true,big:true,click:true,panels:true,blobs:false,dots:true,grid:true,c1:'#FFC53D',c2:'#AEDF22',bg:'#050506',
   l1:L('Your ad needs *more than an idea*','إعلانك محتاج *أكتر من فكرة*'),steps:L('Idea\nDesign\nMotion\nAI\nDirecting','فكرة\nتصميم\nموشن\nAI\nإخراج'),
   words:L('Ideas that *sell*\nDesign that *gets seen*\nVideo made with *AI*','أفكار *تبيع*\nتصميم *يتشاف*\nفيديو *بالذكاء الاصطناعي*'),
-  award:true,awT:L('Best *AI* work of 2026','أفضل عمل *بالذكاء الاصطناعي* في 2026'),awBy:L('GDN Award','GDN Award'),meet:L('Meet','تعرّف على'),bigw:'CREATIVE',name:L('',''),role:L('',''),btn:L('Enter the site','ادخل الموقع'),
+  award:true,awImg:'',awAuto:true,awC:'',awC2:'',awT:L('Best *AI* work of 2026','أفضل عمل *بالذكاء الاصطناعي* في 2026'),awBy:L('GDN Award','GDN Award'),meet:L('Meet','تعرّف على'),bigw:'CREATIVE',name:L('',''),role:L('',''),btn:L('Enter the site','ادخل الموقع'),
   pn:{what:{on:true,cap:L('What I do','ماذا أقدم')},award:{on:true,cap:L('The award','الجائزة')},call:{on:true,cap:L('Free call','مكالمة مجانية')},skills:{on:true,cap:L('Skills','مهاراتي')},work:{on:true,cap:L('My work','أعمالي')},courses:{on:true,cap:L('Courses','الكورسات')}}}}
 function filmNorm(x){const d=filmDef();x=x&&typeof x==='object'?x:{};const o=Object.assign({},d,x);if((+x.v||0)<2){o.fx='blur';o.mark=false;o.blobs=false}if((+x.v||0)<3){o.pnMode='fade';o.v=3}['l1','steps','words','meet','name','role','btn','awT','awBy'].forEach(k=>o[k]=toL(o[k]));o.bigw=String(o.bigw==null?d.bigw:o.bigw);
   const pn={};Object.keys(d.pn).forEach(k=>{const v=(x.pn&&x.pn[k])||{};pn[k]={on:v.on!==false,cap:toL(v.cap!=null?v.cap:d.pn[k].cap)}});o.pn=pn;return o}
@@ -4446,11 +4458,15 @@ function filmPanelDefs(C){return FILM_PN.filter(([id,sel])=>{if(C.pn[id]&&C.pn[i
 function filmClone(el){const c=el.cloneNode(true);c.removeAttribute('id');c.classList.remove('bld-h');$$('iframe,video,script,canvas',c).forEach(x=>x.remove());$$('img[loading]',c).forEach(x=>x.removeAttribute('loading'));
   [c].concat($$('[style]',c)).forEach(x=>{['opacity','visibility','transform','translate','rotate','scale'].forEach(k=>x.style.removeProperty(k))});c.style.margin='0';return c}
 async function siteFilm(){const tok=++BUILD.tok;$$('#flm,#bld').forEach(x=>x.remove());const html=document.documentElement;html.classList.add('bld-on');
+  /* cover the page at once, then wait briefly for the freshest site data so the film always uses the saved texts, image and colours */
+  const ov=document.createElement('div');ov.id='flm';ov.className='g2';ov.setAttribute('role','presentation');{const c0=filmNorm(SITE.film);[['--c2',c0.c2],['--c2r',hexRgb(c0.c2)],['--fbg',c0.bg]].forEach(([k,v])=>ov.style.setProperty(k,v));ov.innerHTML='<div class="flm-bg"><div class="flm-au ag"></div><div class="flm-au al"></div></div><i class="flm-wait"></i>';document.body.appendChild(ov)}
+  if(API_MODE){let cached=false;try{cached=!!lsGet('qt-site')}catch(e){}await Promise.race([SITE_READY,new Promise(r=>setTimeout(r,cached?1300:4500))]);if(tok!==BUILD.tok||!ov.isConnected)return}
   const C=filmNorm(SITE.film),SP=Math.max(.5,Math.min(2.2,(+C.speed||100)/100)),P=SITE.profile,rtl=html.dir==='rtl',dir=rtl?-1:1,TL=Math.max(0,Math.min(45,+C.tilt||0));
   const lines=v=>String(v||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
   const nm=fmk((()=>{const a=String(gl(C.name,true)||gl(P.name,true)||'Alaa Hemida').trim().split(/\s+/);return a.length>1?`${a[0]} *${a.slice(1).join(' ')}*`:a[0]})()),role=gl(C.role,true)||gl(P.role,true)||'',btnT=gl(C.btn,true)||tx('Enter the site','ادخل الموقع');
-  const ov=document.createElement('div');ov.id='flm';ov.dir=rtl?'rtl':'ltr';ov.setAttribute('role','presentation');
-  [['--k',(1/SP).toFixed(3)],['--c1',C.c1],['--c1r',hexRgb(C.c1)],['--c2',C.c2],['--c2r',hexRgb(C.c2)],['--fbg',C.bg]].forEach(([k,v])=>ov.style.setProperty(k,v));
+  ov.dir=rtl?'rtl':'ltr';
+  const AC=(C.awImg&&C.awAuto!==false&&/^#[0-9a-f]{6}$/i.test(C.awC||''))?C.awC:C.c1,AC2=(AC!==C.c1&&/^#[0-9a-f]{6}$/i.test(C.awC2||''))?C.awC2:AC;if(C.awImg){try{const pi=new Image();pi.referrerPolicy='no-referrer';pi.src=imgUrl(C.awImg,900)}catch(e){}}
+  [['--k',(1/SP).toFixed(3)],['--c1',AC],['--c1r',hexRgb(AC)],['--c1b',hexRgb(AC2)],['--c2',C.c2],['--c2r',hexRgb(C.c2)],['--fbg',C.bg]].forEach(([k,v])=>ov.style.setProperty(k,v));
   const pts=C.dots?Array.from({length:28},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--s:${(1.5+Math.random()*2.5).toFixed(1)}px;--t:${(2+Math.random()*3).toFixed(1)}s;--dl:-${(Math.random()*4).toFixed(1)}s"></i>`).join(''):'';
   ov.innerHTML=`<div class="flm-bg"><div class="flm-au ag"></div><div class="flm-au al"></div>${C.grid?'<div class="flm-grid"></div>':''}<div class="flm-pt">${pts}</div></div>
    <div class="flm-shape">${FLM_STAR}</div><div class="flm-big" aria-hidden="true">${esc(C.bigw)}</div><div class="flm-mark">${FLM_STAR}</div>
@@ -4493,7 +4509,7 @@ async function siteFilm(){const tok=++BUILD.tok;$$('#flm,#bld').forEach(x=>x.rem
       for(let i=0;i<ws.length;i++){if(!alive())return;const fx=cyc[i%cyc.length];if(fx==='pop')pulse();if(i%2===0)swoosh();const el=phrase(ws[i],fx);await wait(fx==='type'?300+fmk(ws[i]).n*130+260:640);if(!alive())return;await out(el,i%2)}}
     /* gold moment — the award */
     const awT=C.award!==false?gl(C.awT,true):'';
-    if(awT){if(!alive())return;ov.classList.remove('g2');await wait(200);if(!alive())return;const by=gl(C.awBy,true);const el=phrase(awT,'blur',by?`<div class="flm-awby"><i></i><span>${esc(by)}</span><i></i></div>`:'');el.classList.add('aw');el.insertAdjacentHTML('afterbegin',`<div class="flm-laurel">${filmLaurel()}</div>`);
+    if(awT){if(!alive())return;ov.classList.remove('g2');await wait(200);if(!alive())return;const by=gl(C.awBy,true);const el=phrase(awT,'blur',by?`<div class="flm-awby"><i></i><span>${esc(by)}</span><i></i></div>`:'');el.classList.add('aw');el.insertAdjacentHTML('afterbegin',C.awImg?`<div class="flm-awimg">${imgTag(C.awImg,'','',900,1)}</div>`:`<div class="flm-laurel">${filmLaurel()}</div>`);if(C.awImg){el.classList.add('has-img');try{resolveMedia(el)}catch(e){}}
       await wait(1500+fmk(awT).n*120);if(!alive())return;await out(el);ov.classList.add('g2');await wait(140)}
     /* C — "meet" + giant word */
     const meet=C.meet?gl(C.meet,true):'';
@@ -4548,20 +4564,36 @@ function filmAdminHTML(){const F=SITE.film=filmNorm(SITE.film);const P=SITE.prof
      <div class="fa-sg">${rg('speed',tx('Speed','السرعة'),60,200,'%')}${tg('skip',tx('Skip button','زرار تخطي'))}</div>`,1)}
    ${grp(tx('Texts','النصوص'),`<p class="fs-tip">${tx('Put *stars* around words to colour them. Leave a field empty to hide it.','حط *نجمتين* حوالين أي كلمة عشان تتلوّن. سيب الخانة فاضية عشان تختفي.')}</p><div class="adm-fields">
      ${tl('l1',tx('Opening line','السطر الافتتاحي'))}${tl('meet',tx('“Meet” word','كلمة التقديم'))}
-     ${tl('awT',tx('Award line (gold scene)','سطر الجائزة (المشهد الذهبي)'))}${tl('awBy',tx('Award name under it','اسم الجائزة تحته'))}
      ${ta('steps',tx('Steps on the glowing line — one per line','مراحل الخط المضيء — كل مرحلة في سطر'),5)}${ta('words',tx('Moving phrases — one per line','الجمل المتحركة — كل جملة في سطر'),5)}
      ${tl('name',tx('Name (empty = profile name)','الاسم (فاضي = اسم الملف الشخصي)'),gl(P.name,true))}${tl('role',tx('Title under the name (empty = profile title)','الوظيفة تحت الاسم (فاضي = وظيفة الملف الشخصي)'),gl(P.role,true))}
      ${tl('btn',tx('Button text','نص الزرار'))}<label class="af"><span>${tx('Giant background word','الكلمة العملاقة في الخلفية')}</span><input class="afi" dir="ltr" data-film="bigw" value="${esc(F.bigw)}"></label></div>`,1)}
-   ${grp(tx('Scenes & motion','المشاهد والحركات'),`<div class="fa-sg">${tg('mark',tx('Spark mark at the start','علامة النجمة في البداية'))}${tg('line',tx('Glowing steps line','خط المراحل المضيء'))}${tg('words',tx('Moving phrases','الجمل المتحركة'))}${tg('award',tx('Gold award scene','مشهد الجائزة الذهبي'))}${tg('meet',tx('“Meet” word','كلمة التقديم'))}${tg('big',tx('Giant word sweep','الكلمة العملاقة'))}${tg('click',tx('Cursor clicks the button','ماوس يضغط الزرار'))}${tg('panels',tx('Site sections fly in after the click','أقسام الموقع بعد الضغط'))}${tg('blobs',tx('Liquid light streaks','شرائط ضوء سائلة'))}${tg('dots',tx('Twinkling dots','نقط لامعة'))}${tg('grid',tx('Background grid','شبكة الخلفية'))}</div>
+   ${grp(tx('Award scene','مشهد الجائزة'),`<div class="fa-sg">${tg('award',tx('Show the award scene','إظهار مشهد الجائزة'))}${tg('awAuto',tx('Take the scene colours from the image','خد ألوان المشهد من الصورة'))}</div>
+     <div class="af"><span>${tx('Award image (logo, badge or trophy — PNG with no background looks best)','صورة الجائزة (لوجو أو شارة أو كأس — PNG من غير خلفية أحسن)')}</span><div class="fa-up">${F.awImg?`<span class="fa-th fm-awth">${imgTag(F.awImg,'','',300)}</span>`:`<span class="muted">${tx('No image yet — a gold laurel is shown instead','لسه مفيش صورة — بيظهر إكليل ذهبي مكانها')}</span>`}<button type="button" class="btn-ghost" data-filmup="awImg">${I.upload}<span>${tx('Upload','رفع')}</span></button>${F.awImg?`<button type="button" class="icon-btn" data-filmclr="awImg" title="${tx('Remove','إزالة')}">${I.trash}</button>`:''}${F.awImg&&F.awC?`<span class="fm-sw" title="${esc(F.awC)}" style="background:${esc(F.awC)}"></span>${F.awC2?`<span class="fm-sw" title="${esc(F.awC2)}" style="background:${esc(F.awC2)}"></span>`:''}`:''}</div></div>
+     <div class="adm-fields">${tl('awT',tx('Award line','سطر الجائزة'))}${tl('awBy',tx('Award name under it','اسم الجائزة تحته'))}</div>
+     <div class="fa-sg">${col('c1',tx('Scene colour when there is no image (or auto is off)','لون المشهد لو مفيش صورة (أو الأخذ من الصورة مقفول)'))}</div>`,1)}
+   ${grp(tx('Scenes & motion','المشاهد والحركات'),`<div class="fa-sg">${tg('mark',tx('Spark mark at the start','علامة النجمة في البداية'))}${tg('line',tx('Glowing steps line','خط المراحل المضيء'))}${tg('words',tx('Moving phrases','الجمل المتحركة'))}${tg('meet',tx('“Meet” word','كلمة التقديم'))}${tg('big',tx('Giant word sweep','الكلمة العملاقة'))}${tg('click',tx('Cursor clicks the button','ماوس يضغط الزرار'))}${tg('panels',tx('Site sections fly in after the click','أقسام الموقع بعد الضغط'))}${tg('blobs',tx('Liquid light streaks','شرائط ضوء سائلة'))}${tg('dots',tx('Twinkling dots','نقط لامعة'))}${tg('grid',tx('Background grid','شبكة الخلفية'))}</div>
      <div class="af"><span>${tx('Phrase animation','حركة الجمل')}</span>${seg('filmFx',[['blur',tx('Glow blur (first video)','ضباب مضيء (الفيديو الأول)')],['mix',tx('Mix (second video)','منوّع (الفيديو التاني)')],['type',tx('Typing','كتابة')],['stretch',tx('Stretch','مطّ')],['pop',tx('Pulse','نبضة')]],F.fx,'seg-sm')}</div>
      <div class="fa-sg">${rg('tilt',tx('3D tilt of the section cards','ميل كروت الأقسام'),0,45,'°')}<div class="af"><span>${tx('Ending','النهاية')}</span>${seg('filmEnd',[['hole',tx('Opening circle','دايرة بتتفتح')],['fade',tx('Fade','تلاشي')]],F.end==='fade'?'fade':'hole','seg-sm')}</div></div>`)}
    ${grp(tx('Sections shown after the click','الأقسام اللي بتتعرض بعد الضغط'),`<div class="af"><span>${tx('How they appear','طريقة الظهور')}</span>${seg('filmPn',[['fade',tx('All together — smooth fade','كلها مع بعض — فيد ناعم')],['glitch',tx('All together — AI glitch','كلها مع بعض — جلتش AI')],['seq',tx('One after another','واحد ورا التاني')]],['glitch','seq'].includes(F.pnMode)?F.pnMode:'fade','seg-sm')}</div><div class="fm-pn">${FILM_PN.map(([id])=>`<div class="fm-pr"><label class="tgl"><input type="checkbox" data-film-pn="${id}" ${F.pn[id].on!==false?'checked':''}><span></span></label><b>${PNL[id]}</b><input class="afi" data-sp="film.pn.${id}.cap" data-l dir="auto" placeholder="${esc(gl(F.pn[id].cap,true))}" value="${esc(gl(F.pn[id].cap,false))}"></div>`).join('')}</div><p class="muted">${tx('The text box is the caption shown above each section.','الخانة هي الاسم اللي بيظهر فوق كل قسم.')}</p>`)}
-   ${grp(tx('Colours','الألوان'),`<div class="fa-sg">${col('c1',tx('Award scene glow (gold)','توهج مشهد الجائزة (الذهبي)'))}${col('c2',tx('Main glow & accents','التوهج الأساسي والكلمات الملوّنة'))}${col('bg',tx('Background','الخلفية'))}</div>`)}
+   ${grp(tx('Colours','الألوان'),`<div class="fa-sg">${col('c2',tx('Main glow & accents','التوهج الأساسي والكلمات الملوّنة'))}${col('bg',tx('Background','الخلفية'))}</div>`)}
    <div class="fm-foot"><button type="button" class="btn-ghost sm" data-filmreset>${I.refresh||''}<span>${tx('Reset the film to defaults','رجّع الفيلم للإعدادات الافتراضية')}</span></button></div></section>`}
 document.addEventListener('input',e=>{const el=e.target;if(!el||!el.dataset)return;if(el.dataset.film){SITE.film=filmNorm(SITE.film);const k=el.dataset.film;SITE.film[k]=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value;const v=el.closest('.af')&&el.closest('.af').querySelector('.fa-v');if(v)v.textContent=el.value+(el.dataset.u||'');const cd=el.parentElement.querySelector('code');if(cd)cd.textContent=el.value;scheduleSite()}
   else if(el.dataset.filmPn){SITE.film=filmNorm(SITE.film);SITE.film.pn[el.dataset.filmPn].on=el.checked;scheduleSite()}});
 document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;if(t.closest('[data-filmprev]')){try{lsSet('qt-site',SITE)}catch(_){}}
   else if(t.closest('[data-filmreset]')){if(!confirm(tx('Reset all film texts and settings?','ترجّع كل نصوص وإعدادات الفيلم للافتراضي؟')))return;SITE.film=filmDef();scheduleSite();rerenderAdm()}},true);
+
+/* ---------- award image for the film: upload + colours taken from the picture ---------- */
+async function imgPalette(file){try{const bm=await createImageBitmap(file);const N=64,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d');x.drawImage(bm,0,0,N,N);const d=x.getImageData(0,0,N,N).data;const B=Array.from({length:24},()=>({w:0,r:0,g:0,b:0}));let gw=0,gr=0,gg=0,gb=0;
+    for(let i=0;i<d.length;i+=4){if(d[i+3]<140)continue;const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),v=mx/255,sat=mx?(mx-mn)/mx:0;if(v>.2&&v<.97){gw++;gr+=r;gg+=g;gb+=b}if(sat<.28||v<.28)continue;let h=0;const dl=mx-mn;if(mx===r)h=((g-b)/dl)%6;else if(mx===g)h=(b-r)/dl+2;else h=(r-g)/dl+4;h=(h*60+360)%360;const k=B[Math.floor(h/15)%24],wt=sat*sat*v;k.w+=wt;k.r+=r*wt;k.g+=g*wt;k.b+=b*wt}
+    const hex=k=>'#'+[k.r/k.w,k.g/k.w,k.b/k.w].map(c=>Math.max(0,Math.min(255,Math.round(c))).toString(16).padStart(2,'0')).join('');
+    const order=B.map((k,i)=>({k,i})).filter(o=>o.k.w>0).sort((a,b)=>b.k.w-a.k.w);if(!order.length){if(!gw)return {};const m={w:1,r:gr/gw,g:gg/gw,b:gb/gw};return {c:hex(m),c2:''}}
+    const a=order[0],b2=order.find(o=>{const dd=Math.abs(o.i-a.i);return Math.min(dd,24-dd)>=3&&o.k.w>a.k.w*.12});return {c:hex(a.k),c2:b2?hex(b2.k):''}}catch(e){return {}}}
+document.addEventListener('click',e=>{const t0=e.target;if(!t0||!t0.closest)return;const up=t0.closest('[data-filmup]'),cl=t0.closest('[data-filmclr]');
+  if(cl){SITE.film=filmNorm(SITE.film);SITE.film.awImg='';SITE.film.awC='';SITE.film.awC2='';scheduleSite();rerenderAdm();return}
+  if(!up)return;const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.hidden=true;document.body.appendChild(fi);
+  fi.addEventListener('change',async()=>{const f=fi.files&&fi.files[0];fi.remove();if(!f)return;toast(tx('Uploading…','جاري الرفع…'),'');
+    try{const [ref,pal]=await Promise.all([upImg(f,1400),imgPalette(f)]);SITE.film=filmNorm(SITE.film);SITE.film.awImg=ref;SITE.film.awC=pal.c||'';SITE.film.awC2=pal.c2||'';scheduleSite();rerenderAdm();toast(pal.c?tx('Award image added — colours taken from it','اتضافت صورة الجائزة وخدنا ألوانها'):tx('Award image added','اتضافت صورة الجائزة'),'')}
+    catch(err){toast(f.type==='image/gif'&&f.size>15e6?tx('GIF is larger than 15 MB','الـ GIF أكبر من 15 ميجا'):tx('Upload failed','الرفع فشل'),'','warn')}});fi.click()},true);
 
 /* =================== interactive flow canvas + dot field =================== */
 /* desktop and mobile keep separate flow settings: SITE.flow (desktop) and SITE.flowM (mobile) */
