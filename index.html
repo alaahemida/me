@@ -2079,6 +2079,20 @@ body.pub .hx-btn,body.pub .pbtn{font-weight:600}
 .flm-ph.aw.has-img p{font-size:clamp(22px,3.8vw,46px)}
 .flm-ph.aw.has-img.on .flm-w{animation-delay:calc((var(--d)*.13s + .85s)*var(--k))}
 .flm-ph.aw.has-img.on .flm-awby{animation-delay:calc(1.45s*var(--k))}
+/* the real 3D trophy (WebGL canvas) takes the picture's place */
+.flm-ph.has-3d .flm-awimg{height:clamp(170px,42vh,460px)}
+.flm-tr3.gl{animation:none!important;opacity:1;transform:none;filter:none}
+.flm-tr3.gl>img{visibility:hidden}
+.flm-tr3.gl .flm-gl{display:none}
+.flm-cv{position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none;pointer-events:none;opacity:0;z-index:1}
+.flm-ph.on .flm-cv{animation:flmCv calc(.95s*var(--k)) ease-out calc(.08s*var(--k)) both}
+@keyframes flmCv{0%{opacity:0;filter:blur(10px)}40%{opacity:1}100%{opacity:1;filter:blur(0) drop-shadow(0 0 22px rgba(var(--c1r),.35))}}
+.flm-ph.has-3d.on .flm-rb3{animation-delay:calc(.95s*var(--k))}
+.flm-ph.has-3d.on .flm-flare{animation-delay:calc(1.35s*var(--k))}
+.flm-ph.has-3d.on .flm-floor{animation-delay:calc(1.4s*var(--k))}
+.flm-ph.has-3d.on .flm-halo,.flm-ph.has-3d.on .flm-rays{animation-delay:calc(1.1s*var(--k)),0s}
+.flm-ph.aw.has-img.has-3d.on .flm-w{animation-delay:calc((var(--d)*.13s + 1.35s)*var(--k))}
+.flm-ph.aw.has-img.has-3d.on .flm-awby{animation-delay:calc(1.95s*var(--k))}
 /* letterbox bars for the award moment */
 .flm-lb{position:absolute;left:0;right:0;height:9.5vh;background:#000;z-index:5;pointer-events:none;transition:transform calc(.55s*var(--k)) cubic-bezier(.3,.7,.2,1)}
 .flm-lb.t{top:0;transform:translateY(-101%)}.flm-lb.b{bottom:0;transform:translateY(101%)}
@@ -4476,10 +4490,82 @@ function skInit(){const box=$('#skBox');if(!box)return;const svg=$('.sk-svg',box
 
 /* =================== intro film (fully configurable from the dashboard) =================== */
 const FILM_PN=[['what','.hx-grid>.hx-card:nth-child(1)'],['award','.hx-grid>.hx-card:nth-child(2)'],['call','.hx-grid>.hx-card:nth-child(3)'],['skills','#skBox'],['work','#work .pj'],['courses','.pcz']];
+/*TRO3D>*/
+/* ---- a real 3D trophy for the award scene (WebGL; three.js is fetched only when needed) ---- */
+let THREE_P=null;
+function ensureThree(){
+  if(window.THREE)return Promise.resolve(true);
+  if(!THREE_P)THREE_P=loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').catch(()=>loadScript('three.min.js')).then(()=>!!window.THREE).catch(()=>false);
+  return THREE_P}
+function tro3dIs(C){return !!(C&&C.award!==false&&C.aw3d!==false&&/(^|\/)trophy-gold\.png$/i.test(String(C.awImg||'')))}
+async function tro3dMake(o){
+  const T=window.THREE;if(!T)return null;o=o||{};
+  const nap=()=>new Promise(r=>setTimeout(r,30));
+  const cv=document.createElement('canvas');cv.className='flm-cv';let R;
+  try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch(e){return null}
+  R.setClearColor(0x000000,0);R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1;
+  const FOV=30,scene=new T.Scene(),cam=new T.PerspectiveCamera(FOV,1,.5,300);
+  /* studio lighting, painted once and turned into reflections */
+  {const ec=document.createElement('canvas');ec.width=1024;ec.height=512;const g=ec.getContext('2d');
+   const lg=g.createLinearGradient(0,0,0,512);lg.addColorStop(0,'#4a3f2c');lg.addColorStop(.38,'#1f1a12');lg.addColorStop(.6,'#0e0c08');lg.addColorStop(1,'#040403');g.fillStyle=lg;g.fillRect(0,0,1024,512);
+   const box=(x,y,w,h,c,b)=>{g.save();g.shadowColor=c;g.shadowBlur=b;g.fillStyle=c;g.fillRect(x,y,w,h);g.restore()};
+   box(540,105,170,200,'#fff4dc',60);box(250,40,34,400,'#ffffff',30);box(800,70,30,360,'#fffaf0',30);box(40,150,70,190,'#ffd58a',50);box(930,120,60,160,'#ffffff',40);box(392,196,64,64,'#ffe9bd',40);box(0,0,1024,26,'#b79d6c',40);
+   const et=new T.CanvasTexture(ec);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;
+   const pm=new T.PMREMGenerator(R);scene.environment=pm.fromEquirectangular(et).texture;pm.dispose();et.dispose()}
+  await nap();
+  /* the trophy: a tapered column whose top is cut as the DA mark, on a black base */
+  const HB=5,WB=.56,WT=.86,KW=(WT-WB)/HB,hw=y=>WB+KW*y,TOP=5.98,BASE=1.1,D=1.5,BV=.03,TP=.7;
+  const S=new T.Shape();S.moveTo(-WB,0);S.lineTo(WB,0);S.lineTo(hw(5.02),5.02);S.lineTo(.56,5.9);S.lineTo(.3,5.9);S.lineTo(.3,5.24);S.absellipse(-.3,5.24,.6,TOP-5.24,0,Math.PI/2,false,0);S.lineTo(-hw(TOP),TOP);S.lineTo(-WB,0);
+  const bg=new T.ExtrudeGeometry(S,{depth:D,bevelEnabled:true,bevelThickness:BV,bevelSize:BV,bevelSegments:3,curveSegments:28});bg.translate(0,0,-D/2);
+  const tz=y=>TP+(1-TP)*Math.max(0,Math.min(1,y/TOP));{const p=bg.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)*tz(p.getY(i)));p.needsUpdate=true;bg.computeVertexNormals()}
+  const gc=new T.Color(/^#[0-9a-f]{6}$/i.test(o.gold||'')?o.gold:'#C7B273');{const h={h:0,s:0,l:0};gc.getHSL(h);gc.setHSL(h.h,Math.min(1,h.s*1.5+.14),Math.min(.6,Math.max(.46,h.l*.92)))}
+  /* brushed-metal grain so the faces are not perfectly uniform */
+  const br=document.createElement('canvas');br.width=br.height=256;{const g=br.getContext('2d');g.fillStyle='rgb(150,150,150)';g.fillRect(0,0,256,256);for(let i=0;i<900;i++){const v=90+Math.random()*130|0;g.fillStyle=`rgba(${v},${v},${v},${(.08+Math.random()*.22).toFixed(2)})`;g.fillRect(Math.random()*256,Math.random()*256-40,1+Math.random()*1.6,30+Math.random()*190)}}
+  const bt=new T.CanvasTexture(br);bt.wrapS=bt.wrapT=T.RepeatWrapping;bt.repeat.set(1.6,.5);
+  const gold=new T.MeshStandardMaterial({color:gc,metalness:1,roughness:.4,roughnessMap:bt,bumpMap:bt,bumpScale:.0025,envMapIntensity:1.25});
+  const G=new T.Group(),M=new T.Group();M.position.y=-(TOP-BASE)/2;G.add(M);scene.add(G);
+  M.add(new T.Mesh(bg,gold));
+  let sg=new T.CylinderGeometry(.82*Math.SQRT2,1.12*Math.SQRT2,BASE,4,1);sg.rotateY(Math.PI/4);sg=sg.toNonIndexed();sg.computeVertexNormals();sg.translate(0,-BASE/2,0);
+  M.add(new T.Mesh(sg,new T.MeshStandardMaterial({color:0x050505,metalness:0,roughness:.2,envMapIntensity:.9})));
+  let cg=new T.CylinderGeometry(.66*Math.SQRT2,.7*Math.SQRT2,.07,4,1);cg.rotateY(Math.PI/4);cg=cg.toNonIndexed();cg.computeVertexNormals();cg.translate(0,.02,0);M.add(new T.Mesh(cg,gold));
+  /* engraving on the front face */
+  {const tc=document.createElement('canvas');tc.width=1024;tc.height=420;const g=tc.getContext('2d');g.textAlign='center';g.textBaseline='alphabetic';
+   const F='"Arial Black","Segoe UI Black","Helvetica Neue",Arial,sans-serif';
+   const fit=(txt,font,px,maxW,sx)=>{g.font=`${font} ${px}px ${F}`;const w=g.measureText(txt).width*sx;return w>maxW?px*maxW/w:px};
+   const l1=String(o.l1||'AWARD').slice(0,18),l2=String(o.l2||'').slice(0,30);
+   let px=fit(l1,'900',190,960,1.28);g.save();g.translate(512,l2?232:290);g.scale(1.28,1);g.font=`900 ${px}px ${F}`;const gr=g.createLinearGradient(0,-px,0,0);gr.addColorStop(0,'#1d1b18');gr.addColorStop(.5,'#6b6a68');gr.addColorStop(.56,'#141311');gr.addColorStop(1,'#2b2824');g.fillStyle=gr;g.fillText(l1,0,0);g.restore();
+   if(l2){const sp=l2.split('').join('\u200a');px=fit(sp,'700',78,900,1.3);g.save();g.translate(512,360);g.scale(1.3,1);g.font=`700 ${px}px ${F}`;g.fillStyle='#1a1815';g.fillText(sp,0,0);g.restore()}
+   const tt=new T.CanvasTexture(tc);tt.encoding=T.sRGBEncoding;tt.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
+   const yc=4.52,pw=1.32,ph=pw*420/1024,zf=y=>(D/2+BV)*tz(y);
+   const pl=new T.Mesh(new T.PlaneGeometry(pw,ph),new T.MeshStandardMaterial({map:tt,transparent:true,metalness:.55,roughness:.32,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));
+   pl.position.set(0,yc,zf(yc)+.006);pl.rotation.x=Math.atan((zf(yc+.5)-zf(yc-.5)));M.add(pl)}
+  const key=new T.DirectionalLight(0xfff0d2,.85);key.position.set(-5,7,9);scene.add(key);
+  const rim=new T.DirectionalLight(0xffd9a0,1.1);rim.position.set(6,3,-7);scene.add(rim);
+  const sw=new T.PointLight(0xffffff,0,0);scene.add(sw);
+  await nap();
+  const TH=TOP+BASE,cl=x=>Math.max(0,Math.min(1,x)),ss=x=>x*x*(3-2*x),lr=(a,b,x)=>a+(b-a)*x;let DIST=24,raf=0,dead=false;
+  /* the move: rises out of the dark from deep in the frame, spinning, settles in a 3/4 view, then keeps turning slowly */
+  const pose=t=>{
+    const a=cl((t-.1)/1.6),e=1-Math.pow(1-a,4),b=Math.max(0,t-1.7);
+    const set=Math.sin(cl((t-1.25)/.75)*Math.PI)*Math.exp(-3*cl((t-1.25)/.75));   /* a small settle after the landing */
+    G.position.set(0,-9.5*(1-e)+set*.22+Math.sin(b*1.4)*.05,-26*(1-e));
+    G.rotation.set(.8*(1-e)-set*.05,-.62-(1-e)*Math.PI*3.25+1.05*ss(cl(b/3.4))+Math.max(0,b-3.4)*.22,-.4*(1-e));
+    const c=ss(cl(t/4.4)),d=DIST*lr(1.1,.95,c),ax=lr(.1,-.03,c),ay=lr(-.2,-.07,c);
+    cam.position.set(Math.sin(ax)*d,Math.sin(ay)*d+.1,Math.cos(ax)*Math.cos(ay)*d);cam.lookAt(0,lr(.35,.05,c),0);
+    R.toneMappingExposure=lr(.1,.82,ss(cl((t-.05)/1.1)))+.26*Math.exp(-Math.pow((t-1.5)/.28,2));
+    const s=cl((t-1.15)/1.1);sw.intensity=2.2*Math.sin(s*Math.PI);sw.position.set(lr(-7,7,s),lr(3.5,.5,s),6)};
+  const api={cv,ok:true,
+    size(w,h,slot){const pr=Math.min(window.devicePixelRatio||1,2);R.setPixelRatio(pr);R.setSize(w,h,false);cv.style.width=w+'px';cv.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();DIST=(h/Math.max(1,slot||h)*TH/2)/Math.tan(FOV*Math.PI/360)},
+    at(t){if(dead)return;pose(t);R.render(scene,cam)},
+    start(sp){if(dead)return;const t0=performance.now(),k=sp||1;cancelAnimationFrame(raf);const tick=()=>{if(dead)return;if(!cv.isConnected&&performance.now()-t0>400){api.dispose();return}api.at((performance.now()-t0)/1000*k);raf=requestAnimationFrame(tick)};tick()},
+    dispose(){if(dead)return;dead=true;cancelAnimationFrame(raf);try{scene.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material){['map','roughnessMap'].forEach(k=>{if(x.material[k])x.material[k].dispose()});x.material.dispose()}});if(scene.environment)scene.environment.dispose();R.dispose();R.forceContextLoss()}catch(e){}try{cv.remove()}catch(e){}}};
+  try{api.size(240,384,240);pose(2);R.compile(scene,cam)}catch(e){api.dispose();return null}
+  return api}
+/*<TRO3D*/
 function filmDef(){return {v:4,replay:'reload',speed:130,skip:true,fx:'blur',pnMode:'fade',tilt:20,end:'hole',mark:false,line:true,words:true,meet:true,big:true,click:true,panels:true,blobs:false,dots:true,grid:true,c1:'#C7B273',c2:'#AEDF22',bg:'#050506',
   l1:L('Your ad needs *more than an idea*','إعلانك محتاج *أكتر من فكرة*'),steps:L('Idea\nDesign\nMotion\nAI\nDirecting','فكرة\nتصميم\nموشن\nAI\nإخراج'),
   words:L('Ideas that *sell*\nDesign that *gets seen*\nVideo made with *AI*','أفكار *تبيع*\nتصميم *يتشاف*\nفيديو *بالذكاء الاصطناعي*'),
-  award:true,awImg:'trophy-gold.png',awImg2:'award-da.svg',awAuto:true,awC:'#C7B273',awC2:'#907B55',awT:L('Best *AI* work of 2026','أفضل عمل *بالذكاء الاصطناعي* في 2026'),awBy:L('GDN Award','GDN Award'),meet:L('Meet','تعرّف على'),bigw:'CREATIVE',name:L('',''),role:L('',''),btn:L('Enter the site','ادخل الموقع'),
+  award:true,aw3d:true,awEng:'2026 EDITION',awImg:'trophy-gold.png',awImg2:'award-da.svg',awAuto:true,awC:'#C7B273',awC2:'#907B55',awT:L('Best *AI* work of 2026','أفضل عمل *بالذكاء الاصطناعي* في 2026'),awBy:L('GDN Award','GDN Award'),meet:L('Meet','تعرّف على'),bigw:'CREATIVE',name:L('',''),role:L('',''),btn:L('Enter the site','ادخل الموقع'),
   pn:{what:{on:true,cap:L('What I do','ماذا أقدم')},award:{on:true,cap:L('The award','الجائزة')},call:{on:true,cap:L('Free call','مكالمة مجانية')},skills:{on:true,cap:L('Skills','مهاراتي')},work:{on:true,cap:L('My work','أعمالي')},courses:{on:true,cap:L('Courses','الكورسات')}}}}
 function filmNorm(x){const d=filmDef();x=x&&typeof x==='object'?x:{};const o=Object.assign({},d,x);if((+x.v||0)<2){o.fx='blur';o.mark=false;o.blobs=false}if((+x.v||0)<3){o.pnMode='fade'}if((+x.v||0)<4){if(!x.awImg){o.awImg='trophy-gold.png';o.awImg2='award-da.svg';o.awC='#C7B273';o.awC2='#907B55'}if(String(o.c1).toUpperCase()==='#FFC53D')o.c1='#C7B273';o.v=4}['l1','steps','words','meet','name','role','btn','awT','awBy'].forEach(k=>o[k]=toL(o[k]));o.bigw=String(o.bigw==null?d.bigw:o.bigw);
   const pn={};Object.keys(d.pn).forEach(k=>{const v=(x.pn&&x.pn[k])||{};pn[k]={on:v.on!==false,cap:toL(v.cap!=null?v.cap:d.pn[k].cap)}});o.pn=pn;return o}
@@ -4500,6 +4586,7 @@ async function siteFilm(){const tok=++BUILD.tok;$$('#flm,#bld').forEach(x=>x.rem
   const nm=fmk((()=>{const a=String(gl(C.name,true)||gl(P.name,true)||'Alaa Hemida').trim().split(/\s+/);return a.length>1?`${a[0]} *${a.slice(1).join(' ')}*`:a[0]})()),role=gl(C.role,true)||gl(P.role,true)||'',btnT=gl(C.btn,true)||tx('Enter the site','ادخل الموقع');
   ov.dir=rtl?'rtl':'ltr';
   const AC=(C.awImg&&C.awAuto!==false&&/^#[0-9a-f]{6}$/i.test(C.awC||''))?C.awC:C.c1,AC2=(AC!==C.c1&&/^#[0-9a-f]{6}$/i.test(C.awC2||''))?C.awC2:AC;if(C.awImg){try{const pi=new Image();pi.referrerPolicy='no-referrer';pi.src=imgUrl(C.awImg,900)}catch(e){}}
+  let TRO=null;if(tro3dIs(C))ensureThree().then(ok=>ok&&ov.isConnected?tro3dMake({gold:AC,l1:'AWARD',l2:C.awEng}):null).then(a=>{if(a&&!ov.isConnected){a.dispose();return}TRO=a}).catch(()=>{});
   [['--k',(1/SP).toFixed(3)],['--c1',AC],['--c1r',hexRgb(AC)],['--c1b',hexRgb(AC2)],['--c2',C.c2],['--c2r',hexRgb(C.c2)],['--fbg',C.bg]].forEach(([k,v])=>ov.style.setProperty(k,v));
   const pts=C.dots?Array.from({length:28},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--s:${(1.5+Math.random()*2.5).toFixed(1)}px;--t:${(2+Math.random()*3).toFixed(1)}s;--dl:-${(Math.random()*4).toFixed(1)}s"></i>`).join(''):'';
   ov.innerHTML=`<div class="flm-bg"><div class="flm-au ag"></div><div class="flm-au al"></div>${C.grid?'<div class="flm-grid"></div>':''}<div class="flm-pt">${pts}</div></div>
@@ -4543,8 +4630,8 @@ async function siteFilm(){const tok=++BUILD.tok;$$('#flm,#bld').forEach(x=>x.rem
       for(let i=0;i<ws.length;i++){if(!alive())return;const fx=cyc[i%cyc.length];if(fx==='pop')pulse();if(i%2===0)swoosh();const el=phrase(ws[i],fx);await wait(fx==='type'?300+fmk(ws[i]).n*130+260:640);if(!alive())return;await out(el,i%2)}}
     /* gold moment — the award */
     const awT=C.award!==false?gl(C.awT,true):'';
-    if(awT){if(!alive())return;ov.classList.remove('g2');await wait(200);if(!alive())return;const by=gl(C.awBy,true);const el=phrase(awT,'blur',by?`<div class="flm-awby"><i></i><span>${esc(by)}</span><i></i></div>`:'');el.classList.add('aw');el.insertAdjacentHTML('afterbegin',C.awImg?`<div class="flm-awimg"><i class="flm-rays"></i><i class="flm-halo"></i><i class="flm-flare"></i>${C.awImg2?`<span class="flm-rb3">${imgTag(C.awImg2,'','',500,1)}</span>`:''}<span class="flm-tr3">${imgTag(C.awImg,'','',900,1)}<i class="flm-gl"></i><i class="flm-floor"></i></span></div>`:`<div class="flm-laurel">${filmLaurel()}</div>`);if(C.awImg){el.classList.add('has-img');ov.classList.add('cine');try{resolveMedia(el)}catch(e){}const im=$('.flm-tr3 img',el),gl2=$('.flm-gl',el);const setM=()=>{try{const u=im.currentSrc||im.src;if(u){gl2.style.webkitMaskImage=`url("${u}")`;gl2.style.maskImage=`url("${u}")`}}catch(e){}};if(im){im.complete&&im.naturalWidth?setM():im.addEventListener('load',setM);try{el.animate([{transform:'scale(1)'},{transform:'scale(1.07)'}],{duration:(2600+fmk(awT).n*120)/SP,easing:'cubic-bezier(.3,0,.4,1)',fill:'forwards'})}catch(e){}}}
-      await wait((C.awImg?2150:1500)+fmk(awT).n*120);if(!alive())return;ov.classList.remove('cine');await out(el);ov.classList.add('g2');await wait(140)}
+    if(awT){if(!alive())return;ov.classList.remove('g2');await wait(200);if(!alive())return;const by=gl(C.awBy,true);const el=phrase(awT,'blur',by?`<div class="flm-awby"><i></i><span>${esc(by)}</span><i></i></div>`:'');el.classList.add('aw');el.insertAdjacentHTML('afterbegin',C.awImg?`<div class="flm-awimg"><i class="flm-rays"></i><i class="flm-halo"></i><i class="flm-flare"></i>${C.awImg2?`<span class="flm-rb3">${imgTag(C.awImg2,'','',500,1)}</span>`:''}<span class="flm-tr3">${imgTag(C.awImg,'','',900,1)}<i class="flm-gl"></i><i class="flm-floor"></i></span></div>`:`<div class="flm-laurel">${filmLaurel()}</div>`);if(C.awImg){el.classList.add('has-img');ov.classList.add('cine');try{resolveMedia(el)}catch(e){}const im=$('.flm-tr3 img',el),gl2=$('.flm-gl',el);const setM=()=>{try{const u=im.currentSrc||im.src;if(u){gl2.style.webkitMaskImage=`url("${u}")`;gl2.style.maskImage=`url("${u}")`}}catch(e){}};if(TRO&&TRO.ok){try{const sl=$('.flm-tr3',el);sl.classList.add('gl');el.classList.add('has-3d');const h=sl.offsetHeight||240;TRO.size(Math.round(h*1.1),Math.round(h*1.6),h);sl.insertBefore(TRO.cv,sl.firstChild);TRO.start(SP)}catch(e){}}if(im){im.complete&&im.naturalWidth?setM():im.addEventListener('load',setM);try{el.animate([{transform:'scale(1)'},{transform:'scale(1.07)'}],{duration:(2600+fmk(awT).n*120)/SP,easing:'cubic-bezier(.3,0,.4,1)',fill:'forwards'})}catch(e){}}}
+      await wait((C.awImg?(el.classList.contains('has-3d')?2750:2150):1500)+fmk(awT).n*120);if(!alive()){if(TRO)TRO.dispose();return}ov.classList.remove('cine');await out(el);if(TRO){TRO.dispose();TRO=null}ov.classList.add('g2');await wait(140)}
     /* C — "meet" + giant word */
     const meet=C.meet?gl(C.meet,true):'';
     if(meet){const el=phrase(meet,'intro');if(C.big&&C.bigw)ov.classList.add('big');swoosh();await wait(560);if(!alive())return;await out(el)}else if(C.big&&C.bigw){ov.classList.add('big');await wait(380)}
@@ -4604,6 +4691,7 @@ function filmAdminHTML(){const F=SITE.film=filmNorm(SITE.film);const P=SITE.prof
    ${grp(tx('Award scene','مشهد الجائزة'),`<div class="fa-sg">${tg('award',tx('Show the award scene','إظهار مشهد الجائزة'))}${tg('awAuto',tx('Take the scene colours from the image','خد ألوان المشهد من الصورة'))}</div>
      <div class="af"><span>${tx('Award image (logo, badge or trophy — PNG with no background looks best)','صورة الجائزة (لوجو أو شارة أو كأس — PNG من غير خلفية أحسن)')}</span><div class="fa-up">${F.awImg?`<span class="fa-th fm-awth">${imgTag(F.awImg,'','',300)}</span>`:`<span class="muted">${tx('No image yet — a gold laurel is shown instead','لسه مفيش صورة — بيظهر إكليل ذهبي مكانها')}</span>`}<button type="button" class="btn-ghost" data-filmup="awImg">${I.upload}<span>${tx('Upload','رفع')}</span></button>${F.awImg?`<button type="button" class="icon-btn" data-filmclr="awImg" title="${tx('Remove','إزالة')}">${I.trash}</button>`:''}${F.awImg&&F.awC?`<span class="fm-sw" title="${esc(F.awC)}" style="background:${esc(F.awC)}"></span>${F.awC2?`<span class="fm-sw" title="${esc(F.awC2)}" style="background:${esc(F.awC2)}"></span>`:''}`:''}</div></div>
      <div class="adm-fields">${tl('awT',tx('Award line','سطر الجائزة'))}${tl('awBy',tx('Award name under it','اسم الجائزة تحته'))}</div>
+     <div class="fa-sg">${tg('aw3d',tx('Real 3D trophy (the DA trophy model)','كأس 3D حقيقي (مجسّم كأس DA)'))}<label class="af"><span>${tx('Small line engraved on the 3D trophy','السطر الصغير المحفور على الكأس')}</span><input class="afi" dir="ltr" data-film="awEng" maxlength="30" value="${esc(F.awEng||'')}"></label></div>${F.awImg&&!tro3dIs(F)&&F.aw3d!==false?`<p class="fs-tip">${tx('The 3D model is the DA trophy. With another image uploaded, that image is shown as it is — remove it to get the 3D trophy back.','المجسّم الـ3D هو كأس DA. لو رفعت صورة تانية هتتعرض الصورة زي ما هي — احذفها عشان يرجع الكأس الـ3D.')}</p>`:''}
      <div class="fa-sg">${col('c1',tx('Scene colour when there is no image (or auto is off)','لون المشهد لو مفيش صورة (أو الأخذ من الصورة مقفول)'))}</div>`,1)}
    ${grp(tx('Scenes & motion','المشاهد والحركات'),`<div class="fa-sg">${tg('mark',tx('Spark mark at the start','علامة النجمة في البداية'))}${tg('line',tx('Glowing steps line','خط المراحل المضيء'))}${tg('words',tx('Moving phrases','الجمل المتحركة'))}${tg('meet',tx('“Meet” word','كلمة التقديم'))}${tg('big',tx('Giant word sweep','الكلمة العملاقة'))}${tg('click',tx('Cursor clicks the button','ماوس يضغط الزرار'))}${tg('panels',tx('Site sections fly in after the click','أقسام الموقع بعد الضغط'))}${tg('blobs',tx('Liquid light streaks','شرائط ضوء سائلة'))}${tg('dots',tx('Twinkling dots','نقط لامعة'))}${tg('grid',tx('Background grid','شبكة الخلفية'))}</div>
      <div class="af"><span>${tx('Phrase animation','حركة الجمل')}</span>${seg('filmFx',[['blur',tx('Glow blur (first video)','ضباب مضيء (الفيديو الأول)')],['mix',tx('Mix (second video)','منوّع (الفيديو التاني)')],['type',tx('Typing','كتابة')],['stretch',tx('Stretch','مطّ')],['pop',tx('Pulse','نبضة')]],F.fx,'seg-sm')}</div>
