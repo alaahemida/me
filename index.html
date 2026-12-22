@@ -2044,13 +2044,45 @@ body.pub .hx-btn,body.pub .pbtn{font-weight:600}
 .flm-awby i{display:block;width:clamp(28px,6vw,80px);height:1px;background:linear-gradient(90deg,transparent,var(--c1))}
 .flm-awby i:last-child{transform:scaleX(-1)}
 [dir="rtl"] .flm-awby i:first-child{transform:scaleX(-1)}[dir="rtl"] .flm-awby i:last-child{transform:none}
-.flm-awimg{height:clamp(130px,30vh,300px);max-width:min(72vw,520px);margin-bottom:clamp(16px,3vh,30px);filter:drop-shadow(0 0 26px rgba(var(--c1r),.55)) drop-shadow(0 18px 40px rgba(0,0,0,.6));opacity:0}
-.flm-awimg{display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,2.6vw,36px);direction:ltr}
+/* award image: a cinematic 3D entrance */
+.flm-awimg{position:relative;height:clamp(150px,36vh,380px);max-width:min(78vw,560px);margin-bottom:clamp(18px,3.4vh,34px);display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,2.6vw,36px);direction:ltr;perspective:900px;perspective-origin:50% 40%}
 .flm-awimg img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;margin:0}
-.flm-awimg img.flm-awrb{height:66%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
-.flm-ph.on .flm-awimg{animation:flmAw calc(.8s*var(--k)) cubic-bezier(.2,.8,.2,1) both}
-@keyframes flmAw{from{opacity:0;filter:blur(18px);transform:scale(1.25) translateY(10px)}to{opacity:1;transform:none}}
+.flm-tr3,.flm-rb3{position:relative;display:block;height:100%;transform-style:preserve-3d;will-change:transform,opacity,filter;opacity:0}
+.flm-rb3{height:74%;transform-origin:50% 0;filter:drop-shadow(0 14px 26px rgba(0,0,0,.6))}
+.flm-ph.on .flm-tr3{animation:flmTro calc(1.35s*var(--k)) cubic-bezier(.16,.84,.24,1) calc(.12s*var(--k)) both,flmTroIdle calc(3.6s*var(--k)) ease-in-out calc(1.47s*var(--k)) infinite alternate}
+@keyframes flmTro{0%{opacity:0;transform:translate3d(0,70%,-700px) rotateY(-150deg) rotateX(22deg) scale(.55);filter:blur(12px) brightness(.25)}
+ 38%{opacity:1;filter:blur(1px) brightness(1.7)}
+ 58%{opacity:1;transform:translate3d(0,-5%,70px) rotateY(24deg) rotateX(-5deg) scale(1.1);filter:blur(0) brightness(1.45)}
+ 80%{transform:translate3d(0,1%,0) rotateY(-9deg) rotateX(1deg) scale(.99);filter:brightness(1.1)}
+ 100%{opacity:1;transform:none;filter:brightness(1) drop-shadow(0 0 26px rgba(var(--c1r),.5))}}
+@keyframes flmTroIdle{from{opacity:1;transform:rotateY(-9deg) translateY(0);filter:brightness(1) drop-shadow(0 0 26px rgba(var(--c1r),.5))}to{opacity:1;transform:rotateY(10deg) translateY(-2.5%);filter:brightness(1.12) drop-shadow(0 0 34px rgba(var(--c1r),.65))}}
+.flm-ph.on .flm-rb3{animation:flmRb calc(1.15s*var(--k)) cubic-bezier(.2,.8,.2,1) calc(.5s*var(--k)) both}
+@keyframes flmRb{0%{opacity:0;transform:translateY(-90%) rotateX(-100deg)}45%{opacity:1;transform:translateY(0) rotateX(26deg) rotateZ(3.5deg)}68%{transform:rotateX(-12deg) rotateZ(-2.4deg)}85%{transform:rotateX(5deg) rotateZ(1deg)}100%{opacity:1;transform:none}}
+/* light sweep that stays inside the trophy's own shape */
+.flm-gl{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) 160% 0/260% 100% no-repeat;mix-blend-mode:screen;opacity:0}
+.flm-ph.on .flm-gl{animation:flmGlint calc(1.1s*var(--k)) ease-in-out calc(1.15s*var(--k)) both,flmGlint calc(1.1s*var(--k)) ease-in-out calc(3s*var(--k)) both}
+@keyframes flmGlint{0%{opacity:0;background-position:160% 0}15%{opacity:1}85%{opacity:1}100%{opacity:0;background-position:-60% 0}}
+.flm-floor{position:absolute;left:50%;top:99%;width:230%;height:16%;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--c1r),.55),rgba(var(--c1r),.12) 55%,transparent);filter:blur(6px);opacity:0;pointer-events:none;z-index:-1}
+.flm-ph.on .flm-floor{animation:flmFloor calc(.9s*var(--k)) ease-out calc(.75s*var(--k)) both}
+@keyframes flmFloor{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:none}}
+.flm-rays{position:absolute;left:50%;top:48%;width:max(190%,520px);aspect-ratio:1;translate:-50% -50%;z-index:-2;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(var(--c1r),.2) 0 3deg,transparent 3deg 13deg);-webkit-mask:radial-gradient(closest-side,#000 8%,transparent 74%);mask:radial-gradient(closest-side,#000 8%,transparent 74%);opacity:0}
+.flm-ph.on .flm-rays{animation:flmRaysIn calc(1.2s*var(--k)) ease-out calc(.55s*var(--k)) both,flmRays 14s linear infinite}
+@keyframes flmRaysIn{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@keyframes flmRays{to{rotate:360deg}}
+.flm-halo{position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;translate:-50% -50%;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--c1r),.45),rgba(var(--c1r),.1) 45%,transparent 70%);opacity:0}
+.flm-ph.on .flm-halo{animation:flmHalo calc(1.5s*var(--k)) ease-out calc(.6s*var(--k)) both}
+@keyframes flmHalo{0%{opacity:0;scale:.2}40%{opacity:1;scale:1.25}100%{opacity:.75;scale:1}}
+.flm-flare{position:absolute;left:50%;top:44%;width:150vw;height:3px;translate:-50% -50%;pointer-events:none;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(var(--c1r),.0) 12%,rgba(255,255,255,.95) 50%,rgba(var(--c1r),0) 88%,transparent);box-shadow:0 0 22px 5px rgba(var(--c1r),.55);opacity:0;z-index:2}
+.flm-ph.on .flm-flare{animation:flmFlare calc(1s*var(--k)) cubic-bezier(.2,.8,.2,1) calc(.78s*var(--k)) both}
+@keyframes flmFlare{0%{opacity:0;transform:scaleX(0)}28%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.25) scaleY(.3)}}
+.flm-ph.aw.has-img{will-change:transform}
 .flm-ph.aw.has-img p{font-size:clamp(22px,3.8vw,46px)}
+.flm-ph.aw.has-img.on .flm-w{animation-delay:calc((var(--d)*.13s + .85s)*var(--k))}
+.flm-ph.aw.has-img.on .flm-awby{animation-delay:calc(1.45s*var(--k))}
+/* letterbox bars for the award moment */
+.flm-lb{position:absolute;left:0;right:0;height:9.5vh;background:#000;z-index:5;pointer-events:none;transition:transform calc(.55s*var(--k)) cubic-bezier(.3,.7,.2,1)}
+.flm-lb.t{top:0;transform:translateY(-101%)}.flm-lb.b{bottom:0;transform:translateY(101%)}
+#flm.cine .flm-lb{transform:none}
 .fm-awth{background:repeating-conic-gradient(#2a2d33 0 25%,#1b1d22 0 50%) 0 0/14px 14px}
 .fm-awth img{object-fit:contain!important}
 .fm-sw{width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.25);flex:none}
@@ -4472,7 +4504,7 @@ async function siteFilm(){const tok=++BUILD.tok;$$('#flm,#bld').forEach(x=>x.rem
   const pts=C.dots?Array.from({length:28},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--s:${(1.5+Math.random()*2.5).toFixed(1)}px;--t:${(2+Math.random()*3).toFixed(1)}s;--dl:-${(Math.random()*4).toFixed(1)}s"></i>`).join(''):'';
   ov.innerHTML=`<div class="flm-bg"><div class="flm-au ag"></div><div class="flm-au al"></div>${C.grid?'<div class="flm-grid"></div>':''}<div class="flm-pt">${pts}</div></div>
    <div class="flm-shape">${FLM_STAR}</div><div class="flm-big" aria-hidden="true">${esc(C.bigw)}</div><div class="flm-mark">${FLM_STAR}</div>
-   <div class="flm-stage"></div><div class="flm-pns"></div><div class="flm-cap"></div>
+   <div class="flm-stage"></div><i class="flm-lb t"></i><i class="flm-lb b"></i><div class="flm-pns"></div><div class="flm-cap"></div>
    <div class="flm-sc s3"><p class="flm-name">${nm.html}</p>${role?`<p class="flm-role">${esc(role)}</p>`:''}<span class="flm-btn">${esc(btnT)}</span></div>
    <svg class="flm-cur" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 2l6.6 18.5 2.7-7.6 7.7-2.6z" fill="#fff" stroke="#0B0C0F" stroke-width="1.6" stroke-linejoin="round"/></svg>
    ${C.skip!==false?`<button type="button" class="flm-skip">${tx('Skip','تخطي')}</button>`:''}`;
@@ -4511,8 +4543,8 @@ async function siteFilm(){const tok=++BUILD.tok;$$('#flm,#bld').forEach(x=>x.rem
       for(let i=0;i<ws.length;i++){if(!alive())return;const fx=cyc[i%cyc.length];if(fx==='pop')pulse();if(i%2===0)swoosh();const el=phrase(ws[i],fx);await wait(fx==='type'?300+fmk(ws[i]).n*130+260:640);if(!alive())return;await out(el,i%2)}}
     /* gold moment — the award */
     const awT=C.award!==false?gl(C.awT,true):'';
-    if(awT){if(!alive())return;ov.classList.remove('g2');await wait(200);if(!alive())return;const by=gl(C.awBy,true);const el=phrase(awT,'blur',by?`<div class="flm-awby"><i></i><span>${esc(by)}</span><i></i></div>`:'');el.classList.add('aw');el.insertAdjacentHTML('afterbegin',C.awImg?`<div class="flm-awimg">${C.awImg2?imgTag(C.awImg2,'flm-awrb','',500,1):''}${imgTag(C.awImg,'','',900,1)}</div>`:`<div class="flm-laurel">${filmLaurel()}</div>`);if(C.awImg){el.classList.add('has-img');try{resolveMedia(el)}catch(e){}}
-      await wait(1500+fmk(awT).n*120);if(!alive())return;await out(el);ov.classList.add('g2');await wait(140)}
+    if(awT){if(!alive())return;ov.classList.remove('g2');await wait(200);if(!alive())return;const by=gl(C.awBy,true);const el=phrase(awT,'blur',by?`<div class="flm-awby"><i></i><span>${esc(by)}</span><i></i></div>`:'');el.classList.add('aw');el.insertAdjacentHTML('afterbegin',C.awImg?`<div class="flm-awimg"><i class="flm-rays"></i><i class="flm-halo"></i><i class="flm-flare"></i>${C.awImg2?`<span class="flm-rb3">${imgTag(C.awImg2,'','',500,1)}</span>`:''}<span class="flm-tr3">${imgTag(C.awImg,'','',900,1)}<i class="flm-gl"></i><i class="flm-floor"></i></span></div>`:`<div class="flm-laurel">${filmLaurel()}</div>`);if(C.awImg){el.classList.add('has-img');ov.classList.add('cine');try{resolveMedia(el)}catch(e){}const im=$('.flm-tr3 img',el),gl2=$('.flm-gl',el);const setM=()=>{try{const u=im.currentSrc||im.src;if(u){gl2.style.webkitMaskImage=`url("${u}")`;gl2.style.maskImage=`url("${u}")`}}catch(e){}};if(im){im.complete&&im.naturalWidth?setM():im.addEventListener('load',setM);try{el.animate([{transform:'scale(1)'},{transform:'scale(1.07)'}],{duration:(2600+fmk(awT).n*120)/SP,easing:'cubic-bezier(.3,0,.4,1)',fill:'forwards'})}catch(e){}}}
+      await wait((C.awImg?2150:1500)+fmk(awT).n*120);if(!alive())return;ov.classList.remove('cine');await out(el);ov.classList.add('g2');await wait(140)}
     /* C — "meet" + giant word */
     const meet=C.meet?gl(C.meet,true):'';
     if(meet){const el=phrase(meet,'intro');if(C.big&&C.bigw)ov.classList.add('big');swoosh();await wait(560);if(!alive())return;await out(el)}else if(C.big&&C.bigw){ov.classList.add('big');await wait(380)}
