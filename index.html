@@ -2044,8 +2044,10 @@ body.pub .hx-btn,body.pub .pbtn{font-weight:600}
 .flm-awby i{display:block;width:clamp(28px,6vw,80px);height:1px;background:linear-gradient(90deg,transparent,var(--c1))}
 .flm-awby i:last-child{transform:scaleX(-1)}
 [dir="rtl"] .flm-awby i:first-child{transform:scaleX(-1)}[dir="rtl"] .flm-awby i:last-child{transform:none}
-.flm-awimg{height:clamp(120px,27vh,280px);max-width:min(72vw,520px);margin-bottom:clamp(10px,2vh,22px);filter:drop-shadow(0 0 26px rgba(var(--c1r),.55)) drop-shadow(0 18px 40px rgba(0,0,0,.6));opacity:0}
-.flm-awimg img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}
+.flm-awimg{height:clamp(130px,30vh,300px);max-width:min(72vw,520px);margin-bottom:clamp(16px,3vh,30px);filter:drop-shadow(0 0 26px rgba(var(--c1r),.55)) drop-shadow(0 18px 40px rgba(0,0,0,.6));opacity:0}
+.flm-awimg{display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,2.6vw,36px);direction:ltr}
+.flm-awimg img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;margin:0}
+.flm-awimg img.flm-awrb{height:66%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
 .flm-ph.on .flm-awimg{animation:flmAw calc(.8s*var(--k)) cubic-bezier(.2,.8,.2,1) both}
 @keyframes flmAw{from{opacity:0;filter:blur(18px);transform:scale(1.25) translateY(10px)}to{opacity:1;transform:none}}
 .flm-ph.aw.has-img p{font-size:clamp(22px,3.8vw,46px)}
@@ -4442,12 +4444,12 @@ function skInit(){const box=$('#skBox');if(!box)return;const svg=$('.sk-svg',box
 
 /* =================== intro film (fully configurable from the dashboard) =================== */
 const FILM_PN=[['what','.hx-grid>.hx-card:nth-child(1)'],['award','.hx-grid>.hx-card:nth-child(2)'],['call','.hx-grid>.hx-card:nth-child(3)'],['skills','#skBox'],['work','#work .pj'],['courses','.pcz']];
-function filmDef(){return {v:3,replay:'reload',speed:130,skip:true,fx:'blur',pnMode:'fade',tilt:20,end:'hole',mark:false,line:true,words:true,meet:true,big:true,click:true,panels:true,blobs:false,dots:true,grid:true,c1:'#FFC53D',c2:'#AEDF22',bg:'#050506',
+function filmDef(){return {v:4,replay:'reload',speed:130,skip:true,fx:'blur',pnMode:'fade',tilt:20,end:'hole',mark:false,line:true,words:true,meet:true,big:true,click:true,panels:true,blobs:false,dots:true,grid:true,c1:'#C7B273',c2:'#AEDF22',bg:'#050506',
   l1:L('Your ad needs *more than an idea*','إعلانك محتاج *أكتر من فكرة*'),steps:L('Idea\nDesign\nMotion\nAI\nDirecting','فكرة\nتصميم\nموشن\nAI\nإخراج'),
   words:L('Ideas that *sell*\nDesign that *gets seen*\nVideo made with *AI*','أفكار *تبيع*\nتصميم *يتشاف*\nفيديو *بالذكاء الاصطناعي*'),
-  award:true,awImg:'',awAuto:true,awC:'',awC2:'',awT:L('Best *AI* work of 2026','أفضل عمل *بالذكاء الاصطناعي* في 2026'),awBy:L('GDN Award','GDN Award'),meet:L('Meet','تعرّف على'),bigw:'CREATIVE',name:L('',''),role:L('',''),btn:L('Enter the site','ادخل الموقع'),
+  award:true,awImg:'trophy-gold.png',awImg2:'award-da.svg',awAuto:true,awC:'#C7B273',awC2:'#907B55',awT:L('Best *AI* work of 2026','أفضل عمل *بالذكاء الاصطناعي* في 2026'),awBy:L('GDN Award','GDN Award'),meet:L('Meet','تعرّف على'),bigw:'CREATIVE',name:L('',''),role:L('',''),btn:L('Enter the site','ادخل الموقع'),
   pn:{what:{on:true,cap:L('What I do','ماذا أقدم')},award:{on:true,cap:L('The award','الجائزة')},call:{on:true,cap:L('Free call','مكالمة مجانية')},skills:{on:true,cap:L('Skills','مهاراتي')},work:{on:true,cap:L('My work','أعمالي')},courses:{on:true,cap:L('Courses','الكورسات')}}}}
-function filmNorm(x){const d=filmDef();x=x&&typeof x==='object'?x:{};const o=Object.assign({},d,x);if((+x.v||0)<2){o.fx='blur';o.mark=false;o.blobs=false}if((+x.v||0)<3){o.pnMode='fade';o.v=3}['l1','steps','words','meet','name','role','btn','awT','awBy'].forEach(k=>o[k]=toL(o[k]));o.bigw=String(o.bigw==null?d.bigw:o.bigw);
+function filmNorm(x){const d=filmDef();x=x&&typeof x==='object'?x:{};const o=Object.assign({},d,x);if((+x.v||0)<2){o.fx='blur';o.mark=false;o.blobs=false}if((+x.v||0)<3){o.pnMode='fade'}if((+x.v||0)<4){if(!x.awImg){o.awImg='trophy-gold.png';o.awImg2='award-da.svg';o.awC='#C7B273';o.awC2='#907B55'}if(String(o.c1).toUpperCase()==='#FFC53D')o.c1='#C7B273';o.v=4}['l1','steps','words','meet','name','role','btn','awT','awBy'].forEach(k=>o[k]=toL(o[k]));o.bigw=String(o.bigw==null?d.bigw:o.bigw);
   const pn={};Object.keys(d.pn).forEach(k=>{const v=(x.pn&&x.pn[k])||{};pn[k]={on:v.on!==false,cap:toL(v.cap!=null?v.cap:d.pn[k].cap)}});o.pn=pn;return o}
 function filmLaurel(){let l='';for(let sd=-1;sd<=1;sd+=2)for(let i=0;i<7;i++){const ph=-70+i*22,r=ph*Math.PI/180,x=50+sd*38*Math.cos(r),y=50-38*Math.sin(r),rot=sd*(-ph+22);l+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})"><ellipse rx="4.3" ry="9.6" style="--i:${i}"/></g>`}
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor">${l}</g><path fill="currentColor" d="M50 33l5 11 12 1.3-9 8.2 2.5 11.8L50 59.3l-10.5 6 2.5-11.8-9-8.2 12-1.3z"/></svg>`}
@@ -4509,7 +4511,7 @@ async function siteFilm(){const tok=++BUILD.tok;$$('#flm,#bld').forEach(x=>x.rem
       for(let i=0;i<ws.length;i++){if(!alive())return;const fx=cyc[i%cyc.length];if(fx==='pop')pulse();if(i%2===0)swoosh();const el=phrase(ws[i],fx);await wait(fx==='type'?300+fmk(ws[i]).n*130+260:640);if(!alive())return;await out(el,i%2)}}
     /* gold moment — the award */
     const awT=C.award!==false?gl(C.awT,true):'';
-    if(awT){if(!alive())return;ov.classList.remove('g2');await wait(200);if(!alive())return;const by=gl(C.awBy,true);const el=phrase(awT,'blur',by?`<div class="flm-awby"><i></i><span>${esc(by)}</span><i></i></div>`:'');el.classList.add('aw');el.insertAdjacentHTML('afterbegin',C.awImg?`<div class="flm-awimg">${imgTag(C.awImg,'','',900,1)}</div>`:`<div class="flm-laurel">${filmLaurel()}</div>`);if(C.awImg){el.classList.add('has-img');try{resolveMedia(el)}catch(e){}}
+    if(awT){if(!alive())return;ov.classList.remove('g2');await wait(200);if(!alive())return;const by=gl(C.awBy,true);const el=phrase(awT,'blur',by?`<div class="flm-awby"><i></i><span>${esc(by)}</span><i></i></div>`:'');el.classList.add('aw');el.insertAdjacentHTML('afterbegin',C.awImg?`<div class="flm-awimg">${C.awImg2?imgTag(C.awImg2,'flm-awrb','',500,1):''}${imgTag(C.awImg,'','',900,1)}</div>`:`<div class="flm-laurel">${filmLaurel()}</div>`);if(C.awImg){el.classList.add('has-img');try{resolveMedia(el)}catch(e){}}
       await wait(1500+fmk(awT).n*120);if(!alive())return;await out(el);ov.classList.add('g2');await wait(140)}
     /* C — "meet" + giant word */
     const meet=C.meet?gl(C.meet,true):'';
@@ -4589,10 +4591,10 @@ async function imgPalette(file){try{const bm=await createImageBitmap(file);const
     const order=B.map((k,i)=>({k,i})).filter(o=>o.k.w>0).sort((a,b)=>b.k.w-a.k.w);if(!order.length){if(!gw)return {};const m={w:1,r:gr/gw,g:gg/gw,b:gb/gw};return {c:hex(m),c2:''}}
     const a=order[0],b2=order.find(o=>{const dd=Math.abs(o.i-a.i);return Math.min(dd,24-dd)>=3&&o.k.w>a.k.w*.12});return {c:hex(a.k),c2:b2?hex(b2.k):''}}catch(e){return {}}}
 document.addEventListener('click',e=>{const t0=e.target;if(!t0||!t0.closest)return;const up=t0.closest('[data-filmup]'),cl=t0.closest('[data-filmclr]');
-  if(cl){SITE.film=filmNorm(SITE.film);SITE.film.awImg='';SITE.film.awC='';SITE.film.awC2='';scheduleSite();rerenderAdm();return}
+  if(cl){SITE.film=filmNorm(SITE.film);SITE.film.awImg='';SITE.film.awImg2='';SITE.film.awC='';SITE.film.awC2='';scheduleSite();rerenderAdm();return}
   if(!up)return;const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.hidden=true;document.body.appendChild(fi);
   fi.addEventListener('change',async()=>{const f=fi.files&&fi.files[0];fi.remove();if(!f)return;toast(tx('Uploading…','جاري الرفع…'),'');
-    try{const [ref,pal]=await Promise.all([upImg(f,1400),imgPalette(f)]);SITE.film=filmNorm(SITE.film);SITE.film.awImg=ref;SITE.film.awC=pal.c||'';SITE.film.awC2=pal.c2||'';scheduleSite();rerenderAdm();toast(pal.c?tx('Award image added — colours taken from it','اتضافت صورة الجائزة وخدنا ألوانها'):tx('Award image added','اتضافت صورة الجائزة'),'')}
+    try{const [ref,pal]=await Promise.all([upImg(f,1400),imgPalette(f)]);SITE.film=filmNorm(SITE.film);SITE.film.awImg=ref;SITE.film.awImg2='';SITE.film.awC=pal.c||'';SITE.film.awC2=pal.c2||'';scheduleSite();rerenderAdm();toast(pal.c?tx('Award image added — colours taken from it','اتضافت صورة الجائزة وخدنا ألوانها'):tx('Award image added','اتضافت صورة الجائزة'),'')}
     catch(err){toast(f.type==='image/gif'&&f.size>15e6?tx('GIF is larger than 15 MB','الـ GIF أكبر من 15 ميجا'):tx('Upload failed','الرفع فشل'),'','warn')}});fi.click()},true);
 
 /* =================== interactive flow canvas + dot field =================== */
