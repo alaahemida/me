@@ -2105,6 +2105,8 @@ body.pub .hx-btn,body.pub .pbtn{font-weight:600}
 .hx-title:has(.hl2-tag){margin-top:14px}
 .hl.hw-color{color:var(--wc)}.hl.hw-color:not(.nofx){text-shadow:0 0 34px rgba(var(--wr),.45)}
 .hl.hw-none{padding:0;margin:0}
+.rv-try{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}.rv-try figure{margin:0;width:200px;max-width:44%}.rv-try figcaption{margin-top:6px;font-size:12.5px;color:var(--muted);text-align:center}
+.rv-box{aspect-ratio:1;border-radius:22px;overflow:hidden;border:1px solid var(--line-2);position:relative}.rv-box>img{width:100%;height:100%;object-fit:cover;display:block}.rv-box .rvl-cv{border-radius:inherit}
 /* dashboard: hero settings + live preview */
 .hp-wrap{position:sticky;top:74px;z-index:6;margin:0 0 14px;padding:10px;border-radius:16px;background:#0B0C0F;border:1px solid var(--line-2);box-shadow:0 18px 40px -22px #000}
 .hp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#9aa0aa;font-size:12.5px}
@@ -4578,9 +4580,14 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.datas
 document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;const c=t.closest('[data-heroclr]');
   if(c){heroSet(c.dataset.heroclr,'');scheduleSite();rerenderAdm();return}
   if(t.closest('[data-heroreset]')){if(!confirm(tx('Reset the sizes, shapes and buttons of this section? Your texts stay.','ترجّع أحجام وأشكال وأزرار الجزء ده للافتراضي؟ النصوص هتفضل زي ما هي.')))return;const o=heroCfg(),d=heroDef();d.badge.t=o.badge.t;d.b1.t=o.b1.t;d.b2.t=o.b2.t;Object.assign(d.cnt,{n1:o.cnt.n1,l1:o.cnt.l1,n2:o.cnt.n2,l2:o.cnt.l2});SITE.hero=d;scheduleSite();rerenderAdm()}},true);
+/* try the reveal right inside the dashboard, with both pictures side by side */
+function rvTry(){const a=SITE.profile.avatar,b=flImg2('avatar');if(!a||!b)return '';
+  return `<div class="rv-try"><figure><div class="rv-box rvl" data-rid="avatar">${imgTag(a,'','',500,1)}${rvlTop(b)}</div><figcaption>${tx('Try it here: move the mouse over it','جرّب هنا: حرّك الماوس عليها')}</figcaption></figure>
+   <figure><div class="rv-box">${imgTag(a,'','',500,1)}</div><figcaption>${tx('Main photo','الصورة الأساسية')}</figcaption></figure><figure><div class="rv-box">${imgTag(b,'','',500,1)}</div><figcaption>${tx('Reveal photo','صورة الكشف')}</figcaption></figure></div>
+   <p class="fs-tip">${a===b?tx('Both are the same photo, so nothing will show. Upload a different one.','الاتنين نفس الصورة، فمش هيبان حاجة. ارفع صورة مختلفة.'):tx('The two photos must be different. If they look the same, the effect runs but you cannot see it.','لازم الصورتين يكونوا مختلفين. لو هما نفس الصورة، الحركة بتشتغل بس مش هتبان.')}</p>`}
 function homeSetHTML(){if(!SITE.skills)SITE.skills=skDef();const SK=SITE.skills;['title','badge','items'].forEach(k=>SK[k]=toL(SK[k]));
   return `${heroAdminHTML()}${filmAdminHTML()}<section class="card adm-card"><h3>${tx('My photo on the home page','صورتي في الرئيسية')}</h3>
-   ${upCtl('avatar','img2',tx('Reveal photo — appears under the cursor on your photo','صورة الكشف — بتظهر تحت الماوس على صورتك'))}${flImg2('avatar')?rvCtl('avatar'):''}</section>
+   ${upCtl('avatar','img2',tx('Reveal photo — appears under the cursor on your photo','صورة الكشف — بتظهر تحت الماوس على صورتك'))}${rvTry()}${flImg2('avatar')?rvCtl('avatar'):''}</section>
   <section class="card adm-card"><div class="adm-h"><h3>${tx('Skills & services','مهاراتي وخدماتي')}</h3><label class="tgl"><input type="checkbox" data-skshow ${SK.show!==false?'checked':''}><span></span></label></div>
    <div class="adm-fields">${afL('skills.title',tx('Big title the lines lead to','العنوان الكبير اللي الخطوط بتوصله'))}${afL('skills.badge',tx('Small badge','الشارة الصغيرة'))}
    <label class="af full"><span>${tx('Skills — one per line (up to 10)','المهارات — كل مهارة في سطر (حتى 10)')}</span><textarea class="afi" data-sp="skills.items" data-l dir="auto" rows="8" placeholder="${esc(gl(SK.items,true))}">${esc(gl(SK.items,false))}</textarea></label></div></section>
