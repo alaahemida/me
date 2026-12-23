@@ -2230,7 +2230,8 @@ body.pub .hx-btn,body.pub .pbtn{font-weight:600}
 /* =================== visual editor · items added to the public site =================== */
 .vx-hid{display:none!important}
 .vx-l{position:absolute;inset:0;pointer-events:none}
-.vx-a{position:absolute;translate:-50% 0;box-sizing:border-box;pointer-events:auto;color:var(--ink);text-decoration:none;text-align:center;line-height:1.45}
+a.vx-a,.vx-video,.vx-a[data-hv],html.vxed .vx-a{pointer-events:auto}
+.vx-a{position:absolute;translate:-50% 0;box-sizing:border-box;color:var(--ink);text-decoration:none;text-align:center;line-height:1.45}
 .vx-text{white-space:normal}.vx-text>span{display:block}
 .vx-btn{display:grid;place-items:center;padding:12px 26px;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-weight:700}
 .vx-img{overflow:hidden}.vx-img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -4947,7 +4948,7 @@ function vxNav(){const n=vxModel(SITE.vx).nav;if(!n)return null;return n.filter(
 function vxNavDef(){return [{i:'n1',t:L(tEn('pNavWork'),tAr('pNavWork')),to:'#work'},{i:'n2',t:L('Blog','المدونة'),to:'blog'},{i:'n3',t:L('Courses','الكورسات'),to:'courses'},{i:'n4',t:L(tEn('pNavContact'),tAr('pNavContact')),to:'#contact'}]}
 const tIn=(l,k)=>{const o=S.lang;S.lang=l;try{return t(k)}finally{S.lang=o}},tEn=k=>tIn('en',k),tAr=k=>tIn('ar',k);
 const VX_IC=()=>({star:I.star,spark:I.sparkle||I.star,play:I.play,video:WCAT_I.directing,bulb:I.bulb,brush:WCAT_I.design,ai:WCAT_I.ai,cube:SK_CUBE,cut:SK_CUT,mic:I.mic,music:I.music,img:I.img,script:I.script,cal:I.cal,mail:I.mail,wa:I.wa,link:I.link,check:I.check,clock:I.clock,user:I.user,globe:I.globe,search:I.search,send:I.send,lock:I.lock});
-function vxAddHTML(a){const txt=esc(gl(toL(a.t),true)).replace(/\n/g,'<br>'),h=vxHref(a.to,a.url),at=`class="vx-a vx-${a.k}${a.k==='shape'?' s-'+esc(a.s||'box'):''}" data-a="${esc(a.i)}"`;const wrap=(inner,x)=>h?`<a ${at} ${vxAttr(h)}${x||''}>${inner}</a>`:`<div ${at}${x||''}>${inner}</div>`;
+function vxAddHTML(a){const txt=esc(gl(toL(a.t),true)).replace(/\n/g,'<br>'),h=vxHref(a.to,a.url),at=`class="vx-a vx-${a.k}${a.k==='shape'?' s-'+esc(a.s||'box'):''}" data-a="${esc(a.i)}"${a.hv&&Object.keys(a.hv).length?' data-hv':''}`;const wrap=(inner,x)=>h?`<a ${at} ${vxAttr(h)}${x||''}>${inner}</a>`:`<div ${at}${x||''}>${inner}</div>`;
   if(a.k==='img')return wrap(a.img?imgTag(a.img,'','',1600,1):'<span class="vx-ph">+</span>');if(a.k==='icon')return wrap(VX_IC()[a.ic]||I.star);
   if(a.k==='video'){const v=vidInfo(a.url);return `<div ${at}>${v&&v.embed?`<iframe src="${esc(v.embed.replace('autoplay=1','autoplay=0'))}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen title="video"></iframe>`:`<span class="vx-ph">${I.play}</span>`}</div>`}
   if(a.k==='shape')return wrap((VX_CLIP[a.s]?`<i style="clip-path:${VX_CLIP[a.s]}"></i>`:'')+(txt?`<span>${txt}</span>`:''),VX_CLIP[a.s]?' data-cut':'');
