@@ -19,7 +19,7 @@
 <style>html{background:#040506}</style>
 <script>
 (function(){var k=new URLSearchParams(location.search).get('k')||'';
-location.replace(location.href.split('?')[0].replace(/[^\/]*$/,'')+(/^[a-f0-9]{48}$/.test(k)?'?plan='+k:'?plan=x'));})();
+location.replace(location.href.split('?')[0].replace(/[^\/]*$/,'')+(/^[a-f0-9]{48}$/.test(k)?'?plan='+k:'?plan=x')+(/[?&]l=en\b/.test(location.search)?'&l=en':''));})();
 </script>
 </head>
 <body></body>
