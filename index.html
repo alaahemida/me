@@ -1948,22 +1948,23 @@ html.bld-on,html.bld-on body{overflow:hidden}
 .sk.in .sk-p,.sk.in .sk-hub{opacity:1}
 .sk-p{filter:drop-shadow(0 0 5px currentColor)}
 .sk-hub{fill:#D9FF7A;filter:drop-shadow(0 0 8px #AEDF22)}
-.sk-src{grid-column:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(12px,1.9vw,22px);align-items:flex-end}
-.sk-src li{display:flex;align-items:center;gap:10px;margin-inline-end:calc(var(--o)*clamp(10px,4vw,54px));opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i)*60ms)}
+.sk-src{grid-column:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(12px,1.9vw,22px);align-items:stretch}
+.sk-src li{display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i)*60ms)}
 .sk.in .sk-src li{opacity:1;transform:none}
 .sk-src b{font-weight:600;font-size:clamp(13px,1.25vw,16.5px);color:#EEF0F6;white-space:nowrap}
 .sk-ic{width:clamp(26px,2.4vw,32px);height:clamp(26px,2.4vw,32px);border-radius:9px;display:grid;place-items:center;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#0D0D14);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
 .sk-ic svg{width:58%;height:58%}
-.sk-dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent),0 0 12px var(--c);margin-inline-start:4px}
+.sk-ld{flex:1 1 auto;min-width:10px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,var(--c),transparent);opacity:.55}[dir="ltr"] .sk-ld{transform:scaleX(-1)}
+.sk-dot{position:relative;width:8px;height:8px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent),0 0 12px var(--c);margin-inline-start:-6px}
 .sk-tgt{grid-column:3;position:relative;display:flex;flex-direction:column;align-items:flex-start;max-width:min(430px,38vw);opacity:0;filter:blur(10px);transform:translateY(6px);transition:opacity .7s 1.2s,filter .7s 1.2s,transform .7s 1.2s}
 .sk.in .sk-tgt{opacity:1;filter:none;transform:none}
 .sk-tgt h3{margin:0;font-size:clamp(22px,3.6vw,46px);line-height:1.2;font-weight:600;letter-spacing:-.02em;color:#F1F2F8;text-shadow:0 0 30px rgba(190,180,255,.28)}
-.sk-badge{align-self:flex-end;margin-bottom:6px;padding:3px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.3);color:#E7E8F0;font-size:clamp(11px,1vw,13.5px);font-weight:500;background:rgba(255,255,255,.04)}
-.sk-ul{display:block;width:100%;height:4px;border-radius:9px;margin-top:10px;background:linear-gradient(90deg,#AEDF22,#FFB020,#FF4D8D,#8B6CFF,#22D3EE);box-shadow:0 0 18px rgba(139,108,255,.55);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1) 1.5s}
+.sk-badge{align-self:flex-start;margin-bottom:6px;padding:3px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.3);color:#E7E8F0;font-size:clamp(11px,1vw,13.5px);font-weight:500;background:rgba(255,255,255,.04)}
+.sk-ul{display:block;width:100%;height:4px;border-radius:9px;margin-top:18px;background:linear-gradient(90deg,#AEDF22,#FFB020,#FF4D8D,#8B6CFF,#22D3EE);box-shadow:0 0 18px rgba(139,108,255,.55);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1) 1.5s}
 [dir="rtl"] .sk-ul{transform-origin:right;background:linear-gradient(270deg,#AEDF22,#FFB020,#FF4D8D,#8B6CFF,#22D3EE)}
 .sk.in .sk-ul{transform:none}
 :root[data-theme="light"] .sk{background:#0B0B14}
-@media (max-width:700px){.sk{grid-template-columns:1fr;row-gap:44px;padding:26px 16px 30px;min-height:0}.sk-src{grid-column:1;align-items:flex-start;gap:14px}.sk-src li{gap:8px;margin-inline-end:0}.sk-src b{font-size:13.5px;white-space:normal;max-width:150px;line-height:1.3}.sk-ic{width:26px;height:26px;border-radius:8px}.sk-tgt{grid-column:1;justify-self:end;max-width:62%}.sk-tgt h3{font-size:23px}.sk-badge{font-size:10.5px;padding:2px 9px;margin-bottom:8px}.sk-ul{height:3px}}
+@media (max-width:700px){.sk{grid-template-columns:1fr;row-gap:44px;padding:26px 16px 30px;min-height:0}.sk-src{grid-column:1;justify-self:start;gap:14px}.sk-src li{gap:9px}.sk-src b{font-size:13.5px;white-space:normal;max-width:150px;line-height:1.3}.sk-ic{width:26px;height:26px;border-radius:8px}.sk-tgt{grid-column:1;justify-self:end;max-width:62%}.sk-tgt h3{font-size:23px}.sk-badge{font-size:10.5px;padding:2px 9px;margin-bottom:8px}.sk-ul{height:3px}}
 @media (prefers-reduced-motion:reduce){.sk-l,.sk-src li,.sk-tgt,.sk-ul{transition:none}}
 
 
@@ -4598,22 +4599,23 @@ document.addEventListener('change',e=>{const el=e.target;if(el&&el.matches&&el.m
 const SK_COL=['#AEDF22','#22D3EE','#8B6CFF','#FF4D8D','#FFB020','#4C93FF','#25D366','#E879F9','#FF6B4A','#5EEAD4'];
 function skDef(){return {show:true,title:L('One complete creative solution','حل إبداعي متكامل'),badge:L('Available','متاح'),items:L('Creative concepts\nAd copywriting\nDesign & branding\nMotion graphics\n3D\nAI video\nDirecting & shooting\nEditing','الأفكار الإبداعية\nكتابة الإعلانات\nالتصميم والهوية\nموشن جرافيك\nثري دي\nفيديو بالذكاء الاصطناعي\nالإخراج والتصوير\nالمونتاج')}}
 const SK_CUBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></svg>';
+const SK_CUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>';
 function skIcon(x){const s=String(x).toLowerCase();const pick=(...a)=>a.find(Boolean)||I.star;
   if(/(^|[^a-z])ai([^a-z]|$)|ذكاء/.test(s))return pick(WCAT_I.ai);if(/3d|ثري|ثلاثي/.test(s))return SK_CUBE;if(/motion|موشن|animat|تحريك/.test(s))return pick(I.play);if(/direct|إخراج|اخراج|shoot|تصوير/.test(s))return pick(WCAT_I.directing);
-  if(/edit|مونتاج/.test(s))return pick(I.video,I.frame,I.play);if(/copy|كتابة|script|سكريبت|نصوص/.test(s))return pick(I.script);if(/idea|concept|فكر|أفكار|افكار|creativ|إبداع|ابداع/.test(s))return pick(I.bulb,WCAT_I.creative);if(/design|تصميم|brand|هوية/.test(s))return pick(WCAT_I.design);if(/voice|صوت/.test(s))return pick(I.mic);return I.star}
+  if(/edit|مونتاج/.test(s))return SK_CUT;if(/copy|كتابة|script|سكريبت|نصوص/.test(s))return pick(I.script);if(/idea|concept|فكر|أفكار|افكار|creativ|إبداع|ابداع/.test(s))return pick(I.bulb,WCAT_I.creative);if(/design|تصميم|brand|هوية/.test(s))return pick(WCAT_I.design);if(/voice|صوت/.test(s))return pick(I.mic);return I.star}
 function skillsHTML(){const SK=Object.assign(skDef(),SITE.skills||{});if(SK.show===false)return '';const items=String(gl(SK.items,true)||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,10);if(!items.length)return '';
   const mid=(items.length-1)/2||1;
   return `<section class="ps sk-sec" id="skills"><div class="ps-h"><div><h2>${tx('Skills & services','مهاراتي وخدماتي')}</h2><p>${tx('Everything your ad needs, from one person.','كل اللي إعلانك محتاجه، من شخص واحد.')}</p></div></div>
    <div class="sk" id="skBox"><span class="sk-au"></span><svg class="sk-svg" aria-hidden="true"></svg>
-    <ul class="sk-src">${items.map((x,i)=>`<li style="--c:${SK_COL[i%SK_COL.length]};--i:${i};--o:${(Math.pow(Math.abs(i-mid)/mid,2)).toFixed(3)}"><span class="sk-ic">${skIcon(x)}</span><b>${esc(x)}</b><i class="sk-dot"></i></li>`).join('')}</ul>
+    <ul class="sk-src">${items.map((x,i)=>`<li style="--c:${SK_COL[i%SK_COL.length]};--i:${i};--o:${(Math.pow(Math.abs(i-mid)/mid,2)).toFixed(3)}"><span class="sk-ic">${skIcon(x)}</span><b>${esc(x)}</b><i class="sk-ld"></i><i class="sk-dot"></i></li>`).join('')}</ul>
     <div class="sk-tgt">${gl(SK.badge,true)?`<span class="sk-badge">${esc(gl(SK.badge,true))}</span>`:''}<h3>${esc(gl(SK.title,true))}</h3><span class="sk-ul"></span></div>
    </div></section>`}
 function skInit(){const box=$('#skBox');if(!box)return;const svg=$('.sk-svg',box),h=$('.sk-tgt h3',box);if(!svg||!h)return;
-  const draw=()=>{if(!box.isConnected)return;const br=box.getBoundingClientRect();if(br.width<10)return;const W=br.width,H=br.height;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    const tr=h.getBoundingClientRect();const dots=$$('.sk-dot',box).map(d=>{const r=d.getBoundingClientRect();return {x:r.left+r.width/2-br.left,y:r.top+r.height/2-br.top,c:getComputedStyle(d.parentElement).getPropertyValue('--c').trim()||'#AEDF22'}});if(!dots.length)return;
-    const vert=tr.top-br.top>dots[dots.length-1].y+6;box.classList.toggle('vert',vert);
-    const rtl=dots[0].x>tr.left+tr.width/2-br.left;let ty=tr.top+tr.height/2-br.top,edge=rtl?tr.right-br.left+12:tr.left-br.left-12;const gap=Math.max(18,Math.min(46,Math.abs(dots[0].x-edge)*.22));let hx=rtl?edge+gap:edge-gap,ex=edge,ey=ty;
-    if(vert){hx=tr.left+tr.width/2-br.left;ey=tr.top-br.top-8;ty=ey-20;ex=hx}
+  const draw=()=>{if(!box.isConnected)return;const W=box.clientWidth,H=box.clientHeight;if(W<10)return;const pos=el=>{let x=0,y=0,n=el;while(n&&n!==box){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return {left:x,top:y,width:el.offsetWidth,height:el.offsetHeight,right:x+el.offsetWidth}};svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const tr=pos(h);const dots=$$('.sk-dot',box).map(d=>{const r=pos(d);return {x:r.left+r.width/2,y:r.top+r.height/2,c:getComputedStyle(d.parentElement).getPropertyValue('--c').trim()||'#AEDF22'}});if(!dots.length)return;
+    const vert=tr.top>dots[dots.length-1].y+6;box.classList.toggle('vert',vert);
+    const rtl=dots[0].x>tr.left+tr.width/2;let ty=tr.top+tr.height/2,edge=rtl?tr.right+12:tr.left-12;const gap=Math.max(18,Math.min(46,Math.abs(dots[0].x-edge)*.22));let hx=rtl?edge+gap:edge-gap,ex=edge,ey=ty;
+    if(vert){hx=tr.left+tr.width/2;ey=tr.top-8;ty=ey-20;ex=hx}
     let defs='',g='';dots.forEach((d,i)=>{const dx=hx-d.x;const p=vert?`M${d.x.toFixed(1)} ${d.y.toFixed(1)} C${(d.x+dx*.9).toFixed(1)} ${d.y.toFixed(1)} ${hx.toFixed(1)} ${(d.y+(ty-d.y)*.45).toFixed(1)} ${hx.toFixed(1)} ${ty.toFixed(1)}`:`M${d.x.toFixed(1)} ${d.y.toFixed(1)} C${(d.x+dx*.5).toFixed(1)} ${d.y.toFixed(1)} ${(hx-dx*.42).toFixed(1)} ${ty.toFixed(1)} ${hx.toFixed(1)} ${ty.toFixed(1)}`;
       defs+=`<linearGradient id="skg${i}" gradientUnits="userSpaceOnUse" x1="${vert?0:d.x}" y1="${vert?d.y:0}" x2="${vert?0:hx}" y2="${vert?ty:0}"><stop offset="0" stop-color="${d.c}"/><stop offset=".55" stop-color="#22D3EE"/><stop offset="1" stop-color="#AEDF22"/></linearGradient>`;
       g+=`<path class="sk-l g" d="${p}" stroke="url(#skg${i})" pathLength="1" style="--i:${i}"/><path class="sk-l" id="skp${i}" d="${p}" stroke="url(#skg${i})" pathLength="1" style="--i:${i}"/><circle class="sk-p" r="2.4" fill="${d.c}"><animateMotion dur="${(2.6+(i%4)*.45).toFixed(2)}s" begin="${(i*.37).toFixed(2)}s" repeatCount="indefinite"><mpath href="#skp${i}"/></animateMotion></circle>`});
