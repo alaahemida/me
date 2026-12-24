@@ -33,9 +33,8 @@ svg{display:block}
 .top{position:sticky;top:12px;z-index:20;margin-top:12px}
 .bar{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:999px;background:rgba(15,17,21,.86);box-shadow:inset 0 0 0 1px var(--line)}
 [dir="rtl"] .bar{padding:8px 12px 8px 8px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;margin-inline-end:auto;min-width:0}
-.brand svg{width:34px;height:34px;flex:none}
-.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand{display:inline-flex;align-items:baseline;gap:.1em;font:600 20px/1.2 "Inter Tight",sans-serif;letter-spacing:-.015em;margin-inline-end:auto;padding-inline:6px;white-space:nowrap}
+.brand svg{height:.73em;width:auto;fill:currentColor;flex:none}
 .lang{display:flex;padding:3px;border-radius:999px;background:var(--surface-2)}
 .lang button{min-width:44px;height:38px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#0B0C0F}
@@ -153,7 +152,7 @@ footer{padding:0 0 34px;text-align:center;font-size:14px;color:var(--muted)}
  .tags,.pad{padding:18px}.tool{grid-template-columns:1fr}.bar .btn span{display:none}.bar .btn{width:44px;padding:0}
  .aw{grid-template-columns:1fr;justify-items:start}.aw img{height:120px}
 }
-@media (max-width:420px){.wrap{width:calc(100% - 28px)}.stat{padding:18px 16px}.brand span{display:none}}
+@media (max-width:420px){.wrap{width:calc(100% - 28px)}.stat{padding:18px 16px}.brand{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 /* printing gives a clean paper CV with everything open */
 @media print{
@@ -171,7 +170,7 @@ footer{padding:0 0 34px;text-align:center;font-size:14px;color:var(--muted)}
 <body>
 <div class="bg" aria-hidden="true"></div>
 <header class="top wrap"><div class="bar">
- <a class="brand" href="./" id="home"><svg viewBox="60 60 168 168" aria-hidden="true"><rect x="60" y="60" width="168" height="168" rx="52" fill="#97EB31"/><path d="M117 99H192V189H162V129H117Z" fill="#19362D"/><path d="M96 145H161L149 189H96Z" fill="#19362D"/></svg><span id="brandT"></span></a>
+ <a class="brand" href="./" id="home" dir="ltr" aria-label="Alaa Hemida"><svg viewBox="96 99 96 90" aria-hidden="true"><path d="M117 99H192V189H162V129H117Z"/><path d="M96 145H161L149 189H96Z"/></svg><span aria-hidden="true">laa Hemida</span></a>
  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ar">عربي</button></div>
  <a class="btn btn-a" href="Alaa-Hemida-CV.pdf" download id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span></span></a>
 </div></header>
@@ -244,7 +243,7 @@ function watch(){if(io)io.disconnect();if(!('IntersectionObserver' in window)||R
  $$('.rv').forEach(function(e,i){e.style.transitionDelay=Math.min(i%5,4)*50+'ms';io.observe(e)})}
 function line(){var tl=$('.tl'),f=$('.tl-line i');if(!tl||!f)return;var r=tl.getBoundingClientRect(),p=(innerHeight*.62-r.top)/r.height;f.style.setProperty('--p',Math.max(0,Math.min(1,p))*100+'%')}
 function draw(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t(D.name)+' · CV';
- $('#brandT').textContent=t(D.name);$('#dl span').textContent=t(T.dl);$('#dl').setAttribute('aria-label',t(T.dl));$$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
+ $('#dl span').textContent=t(T.dl);$('#dl').setAttribute('aria-label',t(T.dl));$$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
  $('#app').innerHTML=html();$('#foot').textContent=t(T.foot);typeRoles();watch();line()}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.l){if(b.dataset.l===lang)return;lang=b.dataset.l;try{localStorage.setItem('cv-lang',lang)}catch(_){}var y=scrollY;draw();scrollTo(0,y);return}
