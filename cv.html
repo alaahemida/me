@@ -254,6 +254,7 @@ if(matchMedia('(hover:hover)').matches&&!REDUCE){var raf=0;addEventListener('poi
 addEventListener('beforeprint',function(){$$('.rv').forEach(function(e){e.classList.add('in')});$$('[data-n]').forEach(function(e){e.textContent=e.dataset.n});var r=$('#role');if(r){clearTimeout(typeT);r.textContent=D.roles.map(t).join(' · ')}});
 addEventListener('afterprint',typeRoles);
 draw();
+try{var dd=new Date().toISOString().slice(0,10),ff=localStorage.getItem('qt-seen')!==dd;if(!navigator.webdriver&&!sessionStorage.getItem('qt-pin')){if(ff)localStorage.setItem('qt-seen',dd);var rr='';try{var uu=new URL(document.referrer);if(uu.host!==location.host)rr=uu.host}catch(e){}setTimeout(function(){fetch('https://script.google.com/macros/s/AKfycbzTiBYW18p10Bbu0L6VkUD3He88p3ZzoZcOAEQ3bP6-5OAUpgD2LV_z3D3Klml2GOYn/exec',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'hit',page:'cv',ref:rr,first:ff?1:0})}).catch(function(){})},1500)}}catch(e){}
 })();
 </script>
 </body>
