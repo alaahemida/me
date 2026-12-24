@@ -171,7 +171,7 @@ footer{padding:0 0 34px;text-align:center;font-size:14px;color:var(--muted)}
 :is(a,button,summary,select,label[for],[role=button],[role=tab],[data-act],[data-bf],[data-bfx],[data-gift],[data-id],[data-w],input[type=checkbox],input[type=radio],input[type=file],input[type=submit],input[type=button]),:is(a,button,summary,[data-act],[data-id],label[for]) :where(*){cursor:var(--cur-p)}
 :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=submit]):not([type=button]):not([type=color]),textarea,[contenteditable=true],[contenteditable=""]){cursor:var(--cur-t)}
 :is(.tp-row,.tp-track,[data-drag],input[type=range]),:is(.tp-row,.tp-track) :is(a,*){cursor:var(--cur-g)!important}
-</style></head>
+</style><style>.bar .brand{margin-inline:0}[dir="rtl"] .bar .brand{margin-left:auto;margin-right:0}[dir="ltr"] .bar .brand{margin-right:auto;margin-left:0}</style></head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <header class="top wrap"><div class="bar">
@@ -194,7 +194,7 @@ var I={wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>'};
 var D={
- name:L('Alaa Hemida','علاء حميدة'),
+ name:L('Alaa Hemida','علاء حميده'),
  open:L('Advertising · Branding · AI video','إعلان · هوية · فيديو بالذكاء الاصطناعي'),
  roles:[L('Creative Design Manager','مدير تصميم إبداعي'),L('Creative Art Director','آرت دايركتور إبداعي'),L('Brand Art Director','آرت دايركتور للعلامات التجارية'),L('Creative Lead','قائد فريق إبداعي')],
  sum:L('Creative Design Manager and Art Director with 8+ years in advertising, branding, TVC production and motion graphics. I lead campaigns from the idea to the final frame across digital and TV, for Gulf and Egyptian markets.','مدير تصميم إبداعي وآرت دايركتور بخبرة أكثر من 8 سنوات في الإعلان وبناء العلامات التجارية وإنتاج الإعلانات التلفزيونية والموشن جرافيك. أقود الحملات من الفكرة إلى آخر لقطة، رقميًا وتلفزيونيًا، في أسواق الخليج ومصر.'),
@@ -223,7 +223,7 @@ var D={
 var T={exp:L('Experience','الخبرة'),comp:L('Core competencies','المهارات الأساسية'),tools:L('Tools','الأدوات'),edu:L('Education','التعليم'),aw:L('Award','جائزة'),
  dl:L('Download PDF','حمّل PDF'),work:L('See my work','شوف أعمالي'),talk:L('WhatsApp me','كلّمني واتساب'),
  endH:L('Have a brand that needs a strong idea?','عندك علامة محتاجة فكرة قوية؟'),endP:L('Tell me about the project or the role, and we take it from there.','احكيلي عن المشروع أو الوظيفة، ونكمّل من هناك.'),
- site:L('Portfolio','موقع الأعمال'),call:L('Book a call','احجز مكالمة'),foot:L('Alaa Hemida · Giza, Egypt','علاء حميدة · الجيزة، مصر')};
+ site:L('Portfolio','موقع الأعمال'),call:L('Book a call','احجز مكالمة'),foot:L('Alaa Hemida · Giza, Egypt','علاء حميده · الجيزة، مصر')};
 var s=function(v){return typeof v==='string'?v:t(v)};
 function html(){
  return '<div class="hero"><div class="hero-g"><div><span class="eyebrow rv"><i></i>'+esc(t(D.open))+'</span><h1 class="rv">'+esc(t(D.name))+'</h1><p class="role rv" aria-label="'+esc(D.roles.map(t).join(', '))+'"><b id="role" aria-hidden="true"></b><i aria-hidden="true"></i></p><p class="sum rv">'+esc(t(D.sum))+'</p>'+
