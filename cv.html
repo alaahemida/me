@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alaa Hemida · CV</title>
+<title>Alaa Hemida CV | السيرة الذاتية لعلاء حميده، مدير فني إبداعي</title>
 <meta name="description" content="Creative Design Manager and Art Director. 8+ years in advertising, branding, TVC production, motion graphics and AI video.">
 <meta property="og:title" content="Alaa Hemida · CV">
 <meta property="og:description" content="Creative Design Manager and Art Director. 8+ years, 30+ campaigns, Gulf and Egypt.">
 <meta property="og:type" content="profile">
+<meta property="og:image" content="https://alaahemida.com/share-en.jpg">
+<link rel="canonical" href="https://alaahemida.com/cv.html">
 <meta name="theme-color" content="#06070A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='60 60 168 168'%3E%3Crect x='60' y='60' width='168' height='168' rx='52' fill='%2397EB31'/%3E%3Cpath d='M117 99H192V189H162V129H117Z' fill='%2319362D'/%3E%3Cpath d='M96 145H161L149 189H96Z' fill='%2319362D'/%3E%3C/svg%3E">
 <style>
@@ -264,7 +266,7 @@ function watch(){if(io)io.disconnect();if(!('IntersectionObserver' in window)||R
  io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');if(el.classList.contains('job'))el.classList.add('seen');$$('[data-n]',el).forEach(count);io.unobserve(el)})},{rootMargin:'0px 0px -8% 0px'});
  $$('.rv').forEach(function(e,i){e.style.transitionDelay=Math.min(i%5,4)*50+'ms';io.observe(e)})}
 function line(){var tl=$('.tl'),f=$('.tl-line i');if(!tl||!f)return;var r=tl.getBoundingClientRect(),p=(innerHeight*.62-r.top)/r.height;f.style.setProperty('--p',Math.max(0,Math.min(1,p))*100+'%')}
-function draw(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t(D.name)+' · CV';
+function draw(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t(D.name)+(lang==='ar'?' | السيرة الذاتية، مدير فني إبداعي':' | CV, Creative Art Director');
  $('#dl span').textContent=t(T.dl);$('#dl').setAttribute('aria-label',t(T.dl));$$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
  $('#app').innerHTML=html();$('#foot').textContent=t(T.foot);typeRoles();watch();line()}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
