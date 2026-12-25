@@ -32,31 +32,31 @@
  },
  "pages": {
   "": {
-   "h": "5acee5bc57ae",
+   "h": "25791fc8d2d8",
    "m": "2026-12-25"
   },
   "en/": {
-   "h": "86b3cee8613e",
+   "h": "ef61e1320c94",
    "m": "2026-12-25"
   },
   "services/": {
-   "h": "19f21a0fc283",
+   "h": "279d93663023",
    "m": "2026-12-25"
   },
   "en/services/": {
-   "h": "ac0f424d2fb3",
+   "h": "a5b0d34a8c45",
    "m": "2026-12-25"
   },
   "services/ai-video-ads/": {
-   "h": "22eef7d39229",
+   "h": "095c9fb49bc2",
    "m": "2026-12-25"
   },
   "en/services/ai-video-ads/": {
-   "h": "e9b58728a747",
+   "h": "aae2f6cef2c7",
    "m": "2026-12-25"
   },
   "services/ad-directing-and-shooting/": {
-   "h": "cd793ab8b9b5",
+   "h": "4763142c49c8",
    "m": "2026-12-25"
   },
   "en/services/ad-directing-and-shooting/": {
@@ -96,35 +96,35 @@
    "m": "2026-12-25"
   },
   "book/": {
-   "h": "ea82ab5965d8",
+   "h": "e3458c7a320a",
    "m": "2026-12-25"
   },
   "en/book/": {
-   "h": "dd9a019eb7c5",
+   "h": "8bca5df75a7a",
    "m": "2026-12-25"
   },
   "work/one-more-round/": {
-   "h": "70c4235abf2c",
+   "h": "01bfc459ec2e",
    "m": "2026-12-25"
   },
   "en/work/one-more-round/": {
-   "h": "88ab516de433",
+   "h": "8b9d5d57f6bc",
    "m": "2026-12-25"
   },
   "work/mims/": {
-   "h": "58da8d7a1c15",
+   "h": "b6066dfa65ba",
    "m": "2026-12-25"
   },
   "en/work/mims/": {
-   "h": "70ea579ecafa",
+   "h": "800fc9da54e6",
    "m": "2026-12-25"
   },
   "work/this-is-no-time-for-jokes/": {
-   "h": "c710f4503fca",
+   "h": "13d0ed6ed7e0",
    "m": "2026-12-25"
   },
   "en/work/this-is-no-time-for-jokes/": {
-   "h": "8cfa44f47b0b",
+   "h": "a4847d0ce4ec",
    "m": "2026-12-25"
   },
   "work/anyone-anything-except-the-inventory-campaign/": {
@@ -136,51 +136,51 @@
    "m": "2026-12-25"
   },
   "work/manual-and-paper-interviews/": {
-   "h": "dc280579726b",
+   "h": "24517ecc937d",
    "m": "2026-12-25"
   },
   "en/work/manual-and-paper-interviews/": {
-   "h": "b1e924374815",
-   "m": "2026-12-25"
-  },
-  "work/maharah-social-creative-and-design/": {
-   "h": "b09131ad9bdc",
-   "m": "2026-12-25"
-  },
-  "en/work/maharah-social-creative-and-design/": {
-   "h": "4b4cfb327da1",
+   "h": "76f7c73322f2",
    "m": "2026-12-25"
   },
   "work/daftra-news/": {
-   "h": "3db0b475b642",
+   "h": "5db76ac73ddf",
    "m": "2026-12-25"
   },
   "en/work/daftra-news/": {
-   "h": "fd62de6a161e",
+   "h": "a3f84b6ce419",
+   "m": "2026-12-25"
+  },
+  "work/maharah-social-creative-and-design/": {
+   "h": "8b5eac3bd605",
+   "m": "2026-12-25"
+  },
+  "en/work/maharah-social-creative-and-design/": {
+   "h": "590dba97c061",
    "m": "2026-12-25"
   },
   "work/daftra-clinics-management/": {
-   "h": "73b3688d15eb",
+   "h": "b1a505fd5aba",
    "m": "2026-12-25"
   },
   "en/work/daftra-clinics-management/": {
-   "h": "34ff7bdb5d3e",
+   "h": "67b1295747db",
    "m": "2026-12-25"
   },
   "work/daftra-erp/": {
-   "h": "086acc9bc2d7",
+   "h": "e74936ef5322",
    "m": "2026-12-25"
   },
   "en/work/daftra-erp/": {
-   "h": "3ba3d77f6b72",
+   "h": "0107c5e2617d",
    "m": "2026-12-25"
   },
   "work/daftra-for-shops/": {
-   "h": "d1e1ab0c8683",
+   "h": "e8fbd7fee182",
    "m": "2026-12-25"
   },
   "en/work/daftra-for-shops/": {
-   "h": "8abbf92c270e",
+   "h": "cfc5aac1dffa",
    "m": "2026-12-25"
   },
   "work/try-see-them-in-reality/": {
@@ -200,19 +200,19 @@
    "m": "2026-12-25"
   },
   "work/maharah/": {
-   "h": "7dc2e6c147b0",
+   "h": "a03be426a847",
    "m": "2026-12-25"
   },
   "en/work/maharah/": {
-   "h": "06d7172023db",
+   "h": "74f6cc6d989f",
    "m": "2026-12-25"
   },
   "work/daftra-erp-explainer-video-3d-motion/": {
-   "h": "5952e6c74124",
+   "h": "bda654380e5b",
    "m": "2026-12-25"
   },
   "en/work/daftra-erp-explainer-video-3d-motion/": {
-   "h": "89472f7a2f40",
+   "h": "144983eaf30c",
    "m": "2026-12-25"
   },
   "work/oeau-3d-key-visual/": {
@@ -224,11 +224,11 @@
    "m": "2026-12-25"
   },
   "work/daftra-video-summer-2024/": {
-   "h": "05331739d49c",
+   "h": "eb82f52b94c3",
    "m": "2026-12-25"
   },
   "en/work/daftra-video-summer-2024/": {
-   "h": "96eb2556bb5c",
+   "h": "d18f61aff83e",
    "m": "2026-12-25"
   },
   "work/6-october-1973-anniversary/": {
@@ -288,11 +288,11 @@
    "m": "2026-12-25"
   },
   "work/daftra-erp-system-ui-video-animation/": {
-   "h": "967890db720c",
+   "h": "e1f4522d5ceb",
    "m": "2026-12-25"
   },
   "en/work/daftra-erp-system-ui-video-animation/": {
-   "h": "6fca68d9664e",
+   "h": "5a2ad8769d0b",
    "m": "2026-12-25"
   },
   "blog/": {
@@ -306,15 +306,15 @@
    "no": 1
   },
   "courses/": {
-   "h": "3dae310e42b6",
+   "h": "b9ba1e731a30",
    "m": "2026-12-25"
   },
   "en/courses/": {
-   "h": "c4d2e2c002e4",
+   "h": "be4f11552505",
    "m": "2026-12-25"
   },
   "courses/ai-video-course/": {
-   "h": "3d5317f7904c",
+   "h": "537db83f1f15",
    "m": "2026-12-25"
   },
   "privacy/": {
