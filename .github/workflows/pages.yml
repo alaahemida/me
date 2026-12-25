@@ -1,0 +1,24 @@
+# Once a day (or when you press "Run workflow"): open the site, and refresh the pages that search engines read.
+name: Refresh pages for search engines
+on:
+  schedule: [{cron: '17 2 * * *'}]
+  workflow_dispatch:
+permissions: {contents: write, pages: write}
+concurrency: {group: seo}
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node tools/seo.mjs
+        env: {PW: /tmp/pw/package.json}
+      - run: |
+          git add -A
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git -c user.name="site-bot" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "Refresh pages for search engines"
+          git pull -q --rebase && git push -q
+          curl -fsS -X POST -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/${{ github.repository }}/pages/builds || true
