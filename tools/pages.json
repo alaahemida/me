@@ -32,11 +32,11 @@
  },
  "pages": {
   "": {
-   "h": "25791fc8d2d8",
+   "h": "5acee5bc57ae",
    "m": "2026-12-25"
   },
   "en/": {
-   "h": "ef61e1320c94",
+   "h": "86b3cee8613e",
    "m": "2026-12-25"
   },
   "services/": {
@@ -64,7 +64,7 @@
    "m": "2026-12-25"
   },
   "services/ad-directing-and-shooting/": {
-   "h": "4763142c49c8",
+   "h": "cd793ab8b9b5",
    "m": "2026-12-25"
   },
   "en/services/ad-directing-and-shooting/": {
@@ -96,11 +96,11 @@
    "m": "2026-12-25"
   },
   "book/": {
-   "h": "e3458c7a320a",
+   "h": "ea82ab5965d8",
    "m": "2026-12-25"
   },
   "en/book/": {
-   "h": "8bca5df75a7a",
+   "h": "dd9a019eb7c5",
    "m": "2026-12-25"
   },
   "work/one-more-round/": {
@@ -120,11 +120,11 @@
    "m": "2026-12-25"
   },
   "work/this-is-no-time-for-jokes/": {
-   "h": "c841d31c0944",
+   "h": "c710f4503fca",
    "m": "2026-12-25"
   },
   "en/work/this-is-no-time-for-jokes/": {
-   "h": "1caeb40d88ad",
+   "h": "8cfa44f47b0b",
    "m": "2026-12-25"
   },
   "work/anyone-anything-except-the-inventory-campaign/": {
@@ -136,35 +136,35 @@
    "m": "2026-12-25"
   },
   "work/manual-and-paper-interviews/": {
-   "h": "7d5e2615a0c5",
+   "h": "dc280579726b",
    "m": "2026-12-25"
   },
   "en/work/manual-and-paper-interviews/": {
-   "h": "1f283f9271cd",
-   "m": "2026-12-25"
-  },
-  "work/daftra-news/": {
-   "h": "8eeb7ae0e2db",
-   "m": "2026-12-25"
-  },
-  "en/work/daftra-news/": {
-   "h": "281f690d3cce",
+   "h": "b1e924374815",
    "m": "2026-12-25"
   },
   "work/maharah-social-creative-and-design/": {
-   "h": "8b5eac3bd605",
+   "h": "b09131ad9bdc",
    "m": "2026-12-25"
   },
   "en/work/maharah-social-creative-and-design/": {
-   "h": "590dba97c061",
+   "h": "4b4cfb327da1",
+   "m": "2026-12-25"
+  },
+  "work/daftra-news/": {
+   "h": "3db0b475b642",
+   "m": "2026-12-25"
+  },
+  "en/work/daftra-news/": {
+   "h": "fd62de6a161e",
    "m": "2026-12-25"
   },
   "work/daftra-clinics-management/": {
-   "h": "552d517549cf",
+   "h": "73b3688d15eb",
    "m": "2026-12-25"
   },
   "en/work/daftra-clinics-management/": {
-   "h": "96d0eb35e417",
+   "h": "34ff7bdb5d3e",
    "m": "2026-12-25"
   },
   "work/daftra-erp/": {
@@ -306,15 +306,15 @@
    "no": 1
   },
   "courses/": {
-   "h": "b9ba1e731a30",
+   "h": "3dae310e42b6",
    "m": "2026-12-25"
   },
   "en/courses/": {
-   "h": "be4f11552505",
+   "h": "c4d2e2c002e4",
    "m": "2026-12-25"
   },
   "courses/ai-video-course/": {
-   "h": "83c30adf5afb",
+   "h": "a6cbd01271c9",
    "m": "2026-12-25"
   },
   "privacy/": {
