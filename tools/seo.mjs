@@ -51,13 +51,13 @@ const grab=([O,cover,EN])=>{const BL=/^(H[1-6]|P|LI|BLOCKQUOTE|SUMMARY|FIGCAPTIO
 
 // ---- the list of pages
 let p=await open('','en');const L=await p.evaluate(()=>window.__seo.list());live=1;await p.close();
-L.works.forEach(w=>PGX.w[w.id]=give('w',w.id,w.n));L.posts.forEach(x=>PGX.post[x.id]=[give('post',x.id,x.n),[x.l]]);L.courses.forEach(c=>PGX.c[c.id]=[give('c',c.id,c.n),c.l]);PGX.svc=L.svc?L.services:[];
+L.works.forEach(w=>PGX.w[w.id]=give('w',w.id,w.n));L.posts.forEach(x=>PGX.post[x.id]=[give('post',x.id,x.n),[x.l]]);L.courses.forEach(c=>PGX.c[c.id]=[give('c',c.id,c.n),c.l]);PGX.svc=L.svc?L.services:[];if(L.off&&L.off.length)PGX.off=L.off;const on=k=>!(L.off||[]).includes(k);
 const both=['ar','en'],R=[{q:'',p:'',l:both,pr:1}];
-if(L.svc){R.push({q:'services',p:'services/',l:both},{q:'brief',p:'brief/',l:both});L.services.forEach(s=>R.push({q:'svc='+s,p:'services/'+s+'/',l:both}))}
-if(L.co)R.push({q:'companies',p:'companies/',l:both});if(L.book)R.push({q:'book',p:'book/',l:both});
+if(L.svc){R.push({q:'services',p:'services/',l:both});L.services.forEach(s=>R.push({q:'svc='+s,p:'services/'+s+'/',l:both}))}
+if(on('brief'))R.push({q:'brief',p:'brief/',l:both});if(L.co)R.push({q:'companies',p:'companies/',l:both});if(L.book)R.push({q:'book',p:'book/',l:both});
 L.works.forEach(w=>R.push({q:'w='+w.id,p:'work/'+PGX.w[w.id]+'/',l:both}));
-R.push({q:'blog',p:'blog/',l:both,no:!L.posts.length});L.posts.forEach(x=>R.push({q:'post='+encodeURIComponent(x.id),p:'blog/'+PGX.post[x.id][0]+'/',l:[x.l]}));
-R.push({q:'courses',p:'courses/',l:both,no:!L.courses.length});L.courses.forEach(c=>R.push({q:'c='+c.id,p:'courses/'+PGX.c[c.id][0]+'/',l:c.l}));
+if(on('blog'))R.push({q:'blog',p:'blog/',l:both,no:!L.posts.length});L.posts.forEach(x=>R.push({q:'post='+encodeURIComponent(x.id),p:'blog/'+PGX.post[x.id][0]+'/',l:[x.l]}));
+if(on('courses'))R.push({q:'courses',p:'courses/',l:both,no:!L.courses.length});L.courses.forEach(c=>R.push({q:'c='+c.id,p:'courses/'+PGX.c[c.id][0]+'/',l:c.l}));
 R.push({q:'privacy',p:'privacy/',l:both});
 
 const vid=async k=>{if(vids[k])return vids[k];if(data)return null;try{const [s,id]=k.split(':');if(s!=='vimeo')return null;const j=await (await fetch('https://vimeo.com/api/oembed.json?url=https://vimeo.com/'+id)).json();if(!j.upload_date)return null;return vids[k]={d:j.upload_date.slice(0,10),s:j.duration||0,t:(String(j.thumbnail_url).match(/video\/(.*?)-d_/)||[])[1]||''}}catch(e){return null}};
@@ -82,7 +82,7 @@ for(const [f,x] of Object.entries(out)){fs.mkdirSync(F(f),{recursive:true});fs.w
 // a page that is gone sends its visitors to the list it was in
 for(const f of Object.keys(old.pages||{}))if(!pages[f]&&f){const up=f.replace(/[^/]+\/$/,'').replace(/work\/$/,'');const to=BASE+up;fs.mkdirSync(F(f),{recursive:true});fs.writeFileSync(F(f+'index.html'),`<!DOCTYPE html><meta charset="utf-8"><title>…</title><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0;url=${to}">`)}
 const map=Object.entries(pages).filter(x=>!x[1].no).map(([f,x])=>`<url><loc>${BASE}${f}</loc><lastmod>${x.m}</lastmod>${out[f].alt.length>1?out[f].alt.concat([['x-default',out[f].alt[1][1]]]).map(a=>`<xhtml:link rel="alternate" hreflang="${a[0]}" href="${a[1]}"/>`).join(''):''}</url>`);
-map.push(`<url><loc>${BASE}cv.html</loc></url>`);
+if(on('cv'))map.push(`<url><loc>${BASE}cv.html</loc></url>`);
 fs.writeFileSync(F('sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${map.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(F('robots.txt'),PREVIEW?'User-agent: *\nDisallow: /\n':`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
 const rootPath=new URL(BASE).pathname;
