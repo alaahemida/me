@@ -21,7 +21,7 @@ let PGX={w:{},post:{},c:{},svc:[]},live=null;
 async function ctx(lang){const c=await br.newContext({bypassCSP:true,viewport:{width:1280,height:900},reducedMotion:'reduce',locale:lang});
   await c.route('**/*',async r=>{const q=r.request(),u=q.url();if(u.startsWith(O))return r.continue();
     if(/script\.google(usercontent)?\.com|api\.test/.test(u)){let a='';try{a=JSON.parse(q.postData()||'{}').action}catch(e){}
-      if(data)return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(a==='site'?{site:data}:{error:'offline'})});
+      if(data)return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(a==='site'?{site:data}:a==='post'&&data._posts?{kind:'blocks',content:JSON.stringify(data._posts[JSON.parse(q.postData()).id]||[])}:{error:'offline'})});
       return a==='site'||a==='post'||!a?r.continue():r.abort()}
     return r.abort()});
   await c.addInitScript(([l])=>{try{localStorage.setItem('qt-lang',JSON.stringify(l))}catch(e){}},[lang]);return c}
@@ -37,10 +37,11 @@ const grab=([O,cover,EN])=>{const BL=/^(H[1-6]|P|LI|BLOCKQUOTE|SUMMARY|FIGCAPTIO
   const txt=n=>n.textContent.replace(/\s+/g,' ').trim(),bad=n=>SK.test(n.nodeName)||n.hidden||n.getAttribute('aria-hidden')==='true'||n.matches('.seg,.ck,.wk-pn small,.wk-back,.tp-nav,.pn-r,.rm-n,.hl-tag,.hx-tag');
   const inl=n=>{let o='';for(const c of n.childNodes){if(c.nodeType===3)o+=E(c.data.replace(/\s+/g,' '));else if(c.nodeType===1&&!bad(c)){if(c.nodeName==='BR')o+=' ';else{const i=inl(c);o+=c.nodeName==='A'?lk(c,i):(/^(DIV|SMALL|B|SPAN|EM|SECTION)$/.test(c.nodeName)?' '+i+' ':i)}}}return o};
   const lk=(a,i)=>{i=i.replace(/\s+/g,' ').trim()||E(a.getAttribute('aria-label')||'');if(!i)return '';let h=a.href;if(h.startsWith(O))h=h.slice(O.length).replace(/^\?[^#]*nobuild(?=#|$)/,EN?'en/':'')||'./',h=h[0]==='#'?'./'+h:h;else if(!/^https?:/.test(h))return i;return `<a href="${E(h)}">${i}</a>`};
-  const hasB=n=>[...n.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,blockquote,summary,pre')].length>0;
+  const hasB=n=>[...n.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,blockquote,summary,pre,table')].length>0;
   const go=n=>{if(bad(n))return '';const N=n.nodeName;if(N==='IMG')return '';
     if(N==='NAV'||n.matches('.pn,.pf')){const l=[...n.querySelectorAll('a[href]')].map(a=>lk(a,inl(a))).filter(Boolean);return l.length?`<nav>${l.join(' ')}</nav>`:''}
     if(BL.test(N)){const i=inl(n).replace(/\s+/g,' ').trim();if(!i)return '';const T=N==='SUMMARY'?'h3':N==='FIGCAPTION'?'p':N.toLowerCase();return `<${T}>${i}</${T}>`}
+    if(N==='TABLE')return '<table>'+[...n.rows].map(r=>'<tr>'+[...r.cells].map(c=>{const t=c.nodeName.toLowerCase();return `<${t}>${inl(c).trim()}</${t}>`}).join('')+'</tr>').join('')+'</table>';
     if(N==='A'&&!hasB(n)){const l=lk(n,inl(n));return l?`<p>${l}</p>`:''}
     if(N==='UL'||N==='OL'){const i=[...n.children].map(go).join('');return i?`<${N.toLowerCase()}>${i}</${N.toLowerCase()}>`:''}
     if(!hasB(n)&&!n.querySelector('a[href]')){const i=inl(n).replace(/\s+/g,' ').trim();return i?`<p>${i}</p>`:''}
@@ -67,7 +68,7 @@ const BARJS=`document.addEventListener('click',function(e){var b=document.queryS
 const putBar=(h,l,here,g)=>h.replace(/<!--bar-->[\s\S]*?<!--\/bar-->/,()=>`<!--bar--><style>${barCSS(l)}</style>${barHTML(l,here,g)}<script>${BARJS}</script><!--/bar-->`);
 
 // ---- the list of pages
-let p=await open('','en');const L=await p.evaluate(()=>window.__seo.list());live=1;await p.close();
+let p=await open('','en');const L=await p.evaluate(()=>window.__seo.list());live=1;await p.close();let LLMS='';
 L.works.forEach(w=>PGX.w[w.id]=give('w',w.id,w.n));L.posts.forEach(x=>PGX.post[x.id]=[give('post',x.id,x.n),[x.l]]);L.courses.forEach(c=>PGX.c[c.id]=[give('c',c.id,c.n),c.l]);PGX.tl={};(L.tools||[]).forEach(x=>PGX.tl[x.id]=[give('tl',x.id,x.n),x.l]);PGX.svc=L.svc?L.services:[];if(L.off&&L.off.length)PGX.off=L.off;const on=k=>!(L.off||[]).includes(k);
 const both=['ar','en'],R=[{q:'',p:'',l:both,pr:1}];
 if(L.svc){R.push({q:'services',p:'services/',l:both});L.services.forEach(s=>R.push({q:'svc='+s,p:'services/'+s+'/',l:both}))}
@@ -93,6 +94,7 @@ for(const r of R)for(const l of r.l){const file=(l==='en'?'en/':'')+r.p;
   if(up)h=h.replace('<head data-own>',`<head data-own><base href="${up}">`);
   const sum=crypto.createHash('sha1').update(s.t+s.d+html).digest('hex').slice(0,12),was=(old.pages||{})[file];
   pages[file]={h:sum,m:was&&was.h===sum?was.m:today,...(r.no?{no:1}:{})};out[file]={h,alt:r.l.map(x=>[x,BASE+(x==='en'?'en/':'')+r.p]),t:s.t,d:s.d}}
+{const q=await open('','en');LLMS=await q.evaluate(()=>window.__seo.llms());await q.close()}
 await br.close();srv.close();
 
 // ---- everything worked: write the files
@@ -103,6 +105,7 @@ const map=Object.entries(pages).filter(x=>!x[1].no).map(([f,x])=>`<url><loc>${BA
 if(on('cv'))map.push(`<url><loc>${BASE}cv.html</loc></url>`);
 fs.writeFileSync(F('sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${map.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(F('robots.txt'),PREVIEW?'User-agent: *\nDisallow: /\n':`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
+if(LLMS&&!PREVIEW)fs.writeFileSync(F('llms.txt'),LLMS.split(O).join(BASE));
 if(fs.existsSync(F('cv.html')))fs.writeFileSync(F('cv.html'),rd('cv.html').replace(/\/\*nav\*\/[\s\S]*?\/\*\/nav\*\//,()=>'/*nav*/'+JSON.stringify(Object.fromEntries(both.map(l=>[l,`<style>${barCSS(l)}</style>`+barHTML(l,'cv.html')]))).replace(/</g,'\\u003c')+'/*/nav*/'));
 for(const x of ['fontmark/','fontmark/license/'])for(const l of both){const f=F((l==='en'?'en/':'')+x+'index.html');if(fs.existsSync(f))fs.writeFileSync(f,putBar(fs.readFileSync(f,'utf8'),l,'tools/',{ar:RP+x,en:RP+'en/'+x}))}
 const rootPath=new URL(BASE).pathname;
