@@ -213,7 +213,7 @@ try{if(self===top&&!navigator.webdriver&&!sessionStorage.getItem('qt-pin'))setTi
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 /* the same menu as the site. The list between the two marks is written by the site itself every time it is published */
-var NAV=/*nav*/{"ar":[["الأعمال","./#work"],["الخدمات","./"],["الكورسات","./"],["الأدوات","tools/"],["السيرة الذاتية","cv.html?l=ar"],["تواصل","./#contact"]],"en":[["Work","en/#work"],["Services","en/"],["Courses","en/"],["Tools","en/tools/"],["CV","cv.html?l=en"],["Contact","en/#contact"]]}/*/nav*/;
+var NAV=/*nav*/{"ar":[["الأعمال","./#work"],["الخدمات","services/"],["الكورسات","courses/"],["الأدوات","tools/"],["السيرة الذاتية","cv.html?l=ar"],["تواصل","./#contact"]],"en":[["Work","en/#work"],["Services","en/services/"],["Courses","en/courses/"],["Tools","en/tools/"],["CV","cv.html?l=en"],["Contact","en/#contact"]]}/*/nav*/;
 var REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches,lang='en';
 try{var q=new URLSearchParams(location.search).get('l'),st=localStorage.getItem('cv-lang');lang=/^(ar|en)$/.test(q)?q:/^(ar|en)$/.test(st)?st:/^ar/i.test(navigator.language||'')?'ar':'en'}catch(e){}
 var L=function(en,ar){return {en:en,ar:ar}},t=function(o){return o[lang]},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
