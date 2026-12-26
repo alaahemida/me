@@ -69,12 +69,12 @@ const putBar=(h,l,here,g)=>h.replace(/<!--bar-->[\s\S]*?<!--\/bar-->/,()=>`<!--b
 
 // ---- the list of pages
 let p=await open('','en');const L=await p.evaluate(()=>window.__seo.list());live=1;await p.close();let LLMS='';
-L.works.forEach(w=>PGX.w[w.id]=give('w',w.id,w.n));L.posts.forEach(x=>PGX.post[x.id]=[give('post',x.id,x.n),[x.l]]);L.courses.forEach(c=>PGX.c[c.id]=[give('c',c.id,c.n),c.l]);PGX.tl={};(L.tools||[]).forEach(x=>PGX.tl[x.id]=[give('tl',x.id,x.n),x.l]);PGX.svc=L.svc?L.services:[];if(L.off&&L.off.length)PGX.off=L.off;const on=k=>!(L.off||[]).includes(k);
+L.works.forEach(w=>PGX.w[w.id]=give('w',w.id,w.n));L.posts.forEach(x=>PGX.post[x.id]=[give('post',x.id,x.n),x.l]);L.courses.forEach(c=>PGX.c[c.id]=[give('c',c.id,c.n),c.l]);PGX.tl={};(L.tools||[]).forEach(x=>PGX.tl[x.id]=[give('tl',x.id,x.n),x.l]);PGX.svc=L.svc?L.services:[];if(L.off&&L.off.length)PGX.off=L.off;const on=k=>!(L.off||[]).includes(k);
 const both=['ar','en'],R=[{q:'',p:'',l:both,pr:1}];
 if(L.svc){R.push({q:'services',p:'services/',l:both});L.services.forEach(s=>R.push({q:'svc='+s,p:'services/'+s+'/',l:both}))}
 if(on('brief'))R.push({q:'brief',p:'brief/',l:both});if(L.co)R.push({q:'companies',p:'companies/',l:both});if(L.book)R.push({q:'book',p:'book/',l:both});
 L.works.forEach(w=>R.push({q:'w='+w.id,p:'work/'+PGX.w[w.id]+'/',l:both}));
-if(on('blog'))R.push({q:'blog',p:'blog/',l:both,no:!L.posts.length});L.posts.forEach(x=>R.push({q:'post='+encodeURIComponent(x.id),p:'blog/'+PGX.post[x.id][0]+'/',l:[x.l]}));
+if(on('blog'))R.push({q:'blog',p:'blog/',l:both,no:!L.posts.length});L.posts.forEach(x=>R.push({q:'post='+encodeURIComponent(x.id),p:'blog/'+PGX.post[x.id][0]+'/',l:x.l}));
 if(on('courses'))R.push({q:'courses',p:'courses/',l:both,no:!L.courses.length});L.courses.forEach(c=>R.push({q:'c='+c.id,p:'courses/'+PGX.c[c.id][0]+'/',l:c.l}));
 if(on('tools')){R.push({q:'tools',p:'tools/',l:both,no:!(L.tools||[]).length&&!L.plug});(L.tools||[]).forEach(x=>R.push({q:'tool='+encodeURIComponent(x.id),p:'tools/'+PGX.tl[x.id][0]+'/',l:x.l}))}
 R.push({q:'privacy',p:'privacy/',l:both});
