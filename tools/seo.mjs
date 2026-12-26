@@ -51,19 +51,20 @@ const grab=([O,cover,EN])=>{const BL=/^(H[1-6]|P|LI|BLOCKQUOTE|SUMMARY|FIGCAPTIO
 
 // ---- the list of pages
 let p=await open('','en');const L=await p.evaluate(()=>window.__seo.list());live=1;await p.close();
-L.works.forEach(w=>PGX.w[w.id]=give('w',w.id,w.n));L.posts.forEach(x=>PGX.post[x.id]=[give('post',x.id,x.n),[x.l]]);L.courses.forEach(c=>PGX.c[c.id]=[give('c',c.id,c.n),c.l]);PGX.svc=L.svc?L.services:[];if(L.off&&L.off.length)PGX.off=L.off;const on=k=>!(L.off||[]).includes(k);
+L.works.forEach(w=>PGX.w[w.id]=give('w',w.id,w.n));L.posts.forEach(x=>PGX.post[x.id]=[give('post',x.id,x.n),[x.l]]);L.courses.forEach(c=>PGX.c[c.id]=[give('c',c.id,c.n),c.l]);PGX.tl={};(L.tools||[]).forEach(x=>PGX.tl[x.id]=[give('tl',x.id,x.n),x.l]);PGX.svc=L.svc?L.services:[];if(L.off&&L.off.length)PGX.off=L.off;const on=k=>!(L.off||[]).includes(k);
 const both=['ar','en'],R=[{q:'',p:'',l:both,pr:1}];
 if(L.svc){R.push({q:'services',p:'services/',l:both});L.services.forEach(s=>R.push({q:'svc='+s,p:'services/'+s+'/',l:both}))}
 if(on('brief'))R.push({q:'brief',p:'brief/',l:both});if(L.co)R.push({q:'companies',p:'companies/',l:both});if(L.book)R.push({q:'book',p:'book/',l:both});
 L.works.forEach(w=>R.push({q:'w='+w.id,p:'work/'+PGX.w[w.id]+'/',l:both}));
 if(on('blog'))R.push({q:'blog',p:'blog/',l:both,no:!L.posts.length});L.posts.forEach(x=>R.push({q:'post='+encodeURIComponent(x.id),p:'blog/'+PGX.post[x.id][0]+'/',l:[x.l]}));
 if(on('courses'))R.push({q:'courses',p:'courses/',l:both,no:!L.courses.length});L.courses.forEach(c=>R.push({q:'c='+c.id,p:'courses/'+PGX.c[c.id][0]+'/',l:c.l}));
+if(on('tools')){R.push({q:'tools',p:'tools/',l:both,no:!(L.tools||[]).length});(L.tools||[]).forEach(x=>R.push({q:'tool='+encodeURIComponent(x.id),p:'tools/'+PGX.tl[x.id][0]+'/',l:x.l}))}
 R.push({q:'privacy',p:'privacy/',l:both});
 
 const vid=async k=>{if(vids[k])return vids[k];if(data)return null;try{const [s,id]=k.split(':');if(s!=='vimeo')return null;const j=await (await fetch('https://vimeo.com/api/oembed.json?url=https://vimeo.com/'+id)).json();if(!j.upload_date)return null;return vids[k]={d:j.upload_date.slice(0,10),s:j.duration||0,t:(String(j.thumbnail_url).match(/video\/(.*?)-d_/)||[])[1]||''}}catch(e){return null}};
 const pg=JSON.stringify(PGX),out={},pages={};
 for(const r of R)for(const l of r.l){const file=(l==='en'?'en/':'')+r.p;
-  p=await open(r.q,l);const {s,ld}=await p.evaluate(()=>window.__seo.now()),html=await p.evaluate(grab,[O,/^(w|svc|post|c)=/.test(r.q),l==='en']);await p.close();if(!s||!s.t)throw new Error('no title: '+file+' '+l);
+  p=await open(r.q,l);const {s,ld}=await p.evaluate(()=>window.__seo.now()),html=await p.evaluate(grab,[O,/^(w|svc|post|c|tool)=/.test(r.q),l==='en']);await p.close();if(!s||!s.t)throw new Error('no title: '+file+' '+l);
   const url=BASE+file;
   for(const g of ld['@graph']){const v=g.video;if(v){const m=await vid(v._v);if(!m)delete g.video;else{delete v._v;v.uploadDate=m.d;if(m.s)v.duration=`PT${m.s/60|0}M${m.s%60}S`;if(m.t)v.thumbnailUrl=[`https://i.vimeocdn.com/video/${m.t}-d_1280`]}}}
   const fix=x=>JSON.parse(JSON.stringify(x).split(O).join(BASE));const LD=fix(ld);for(const g of LD['@graph']){if(g['@type']==='BreadcrumbList')g.itemListElement[g.itemListElement.length-1].item=url;if(g.url&&g['@type']!=='Person'&&g['@type']!=='WebSite')g.url=url}
