@@ -50,6 +50,8 @@ const grab=([O,cover,EN])=>{const BL=/^(H[1-6]|P|LI|BLOCKQUOTE|SUMMARY|FIGCAPTIO
   return h.replace(/\u0640/g,'').replace(/ +([,.،؟!])/g,'$1')};
 
 // ---- the list of pages
+// the CV is a page of its own: it gets the same menu as the site
+const NAV={};for(const l of ['ar','en']){const q=await open('',l);NAV[l]=(await q.evaluate(()=>[...document.querySelectorAll('.pn-links a')].map(a=>[a.textContent.trim(),a.getAttribute('href')||'',a.target==='_blank'?1:0]))).map(([t,h,b])=>{const pre=l==='en'?'en/':'',m=h.match(/\?(services|courses|blog|tools|brief|companies|book|privacy)\b/),k=h.match(/#([\w-]+)$/);if(/cv\.html/.test(h))h='cv.html?l='+l;else if(m)h=pre+m[1]+'/';else if(k)h=(pre||'./')+'#'+k[1];else if(!/^(https?|mailto|tel):/.test(h)||h.startsWith(O))h=pre||'./';return b?[t,h,1]:[t,h]}).filter(x=>x[0]);await q.close()}
 let p=await open('','en');const L=await p.evaluate(()=>window.__seo.list());live=1;await p.close();
 L.works.forEach(w=>PGX.w[w.id]=give('w',w.id,w.n));L.posts.forEach(x=>PGX.post[x.id]=[give('post',x.id,x.n),[x.l]]);L.courses.forEach(c=>PGX.c[c.id]=[give('c',c.id,c.n),c.l]);PGX.tl={};(L.tools||[]).forEach(x=>PGX.tl[x.id]=[give('tl',x.id,x.n),x.l]);PGX.svc=L.svc?L.services:[];if(L.off&&L.off.length)PGX.off=L.off;const on=k=>!(L.off||[]).includes(k);
 const both=['ar','en'],R=[{q:'',p:'',l:both,pr:1}];
@@ -58,7 +60,7 @@ if(on('brief'))R.push({q:'brief',p:'brief/',l:both});if(L.co)R.push({q:'companie
 L.works.forEach(w=>R.push({q:'w='+w.id,p:'work/'+PGX.w[w.id]+'/',l:both}));
 if(on('blog'))R.push({q:'blog',p:'blog/',l:both,no:!L.posts.length});L.posts.forEach(x=>R.push({q:'post='+encodeURIComponent(x.id),p:'blog/'+PGX.post[x.id][0]+'/',l:[x.l]}));
 if(on('courses'))R.push({q:'courses',p:'courses/',l:both,no:!L.courses.length});L.courses.forEach(c=>R.push({q:'c='+c.id,p:'courses/'+PGX.c[c.id][0]+'/',l:c.l}));
-if(on('tools')){R.push({q:'tools',p:'tools/',l:both,no:!(L.tools||[]).length});(L.tools||[]).forEach(x=>R.push({q:'tool='+encodeURIComponent(x.id),p:'tools/'+PGX.tl[x.id][0]+'/',l:x.l}))}
+if(on('tools')){R.push({q:'tools',p:'tools/',l:both,no:!(L.tools||[]).length&&!L.plug});(L.tools||[]).forEach(x=>R.push({q:'tool='+encodeURIComponent(x.id),p:'tools/'+PGX.tl[x.id][0]+'/',l:x.l}))}
 R.push({q:'privacy',p:'privacy/',l:both});
 
 const vid=async k=>{if(vids[k])return vids[k];if(data)return null;try{const [s,id]=k.split(':');if(s!=='vimeo')return null;const j=await (await fetch('https://vimeo.com/api/oembed.json?url=https://vimeo.com/'+id)).json();if(!j.upload_date)return null;return vids[k]={d:j.upload_date.slice(0,10),s:j.duration||0,t:(String(j.thumbnail_url).match(/video\/(.*?)-d_/)||[])[1]||''}}catch(e){return null}};
@@ -86,6 +88,7 @@ const map=Object.entries(pages).filter(x=>!x[1].no).map(([f,x])=>`<url><loc>${BA
 if(on('cv'))map.push(`<url><loc>${BASE}cv.html</loc></url>`);
 fs.writeFileSync(F('sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${map.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(F('robots.txt'),PREVIEW?'User-agent: *\nDisallow: /\n':`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
+if(fs.existsSync(F('cv.html'))&&NAV.ar.length&&NAV.en.length)fs.writeFileSync(F('cv.html'),rd('cv.html').replace(/\/\*nav\*\/[\s\S]*?\/\*\/nav\*\//,()=>'/*nav*/'+JSON.stringify(NAV).replace(/</g,'\\u003c')+'/*/nav*/'));
 const rootPath=new URL(BASE).pathname;
 fs.writeFileSync(F('404.html'),fs.readFileSync(HERE+'/404.html','utf8').split('{{root}}').join(PREVIEW&&arg('at')||rootPath));
 fs.mkdirSync(F('tools'),{recursive:true});fs.writeFileSync(F(MF),JSON.stringify({slugs,pages},null,1));if(!data)fs.writeFileSync(HERE+'/seo-video.json',JSON.stringify(vids,null,1));
