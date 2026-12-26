@@ -1,7 +1,7 @@
 // Makes a real page for every work, service, course and article, in Arabic and English, plus sitemap.xml, robots.txt and 404.html.
 // It opens the site itself in a browser and writes down what a visitor sees, so the pages always match the site.
 //   node tools/seo.mjs [--root .] [--data site.json] [--preview]
-import fs from 'fs';import path from 'path';import http from 'http';import crypto from 'crypto';import {createRequire} from 'module';
+import fs from 'fs';import path from 'path';import http from 'http';import crypto from 'crypto';import {createRequire} from 'module';import {cspAll} from './csp.mjs';
 const arg=k=>{const i=process.argv.indexOf('--'+k);return i<0?null:process.argv[i+1]&&!process.argv[i+1].startsWith('--')?process.argv[i+1]:true};
 const HERE=path.dirname(new URL(import.meta.url).pathname),ROOT=path.resolve(arg('root')||path.join(HERE,'..')),BASE=(arg('base')||JSON.parse(fs.readFileSync(HERE+'/site.json')).base).replace(/\/*$/,'/'),PREVIEW=!!arg('preview');
 const {chromium}=createRequire(process.env.PW||import.meta.url)('playwright');
@@ -18,7 +18,7 @@ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]
 await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));const O=`http://127.0.0.1:${srv.address().port}/`;
 const br=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{}),data=arg('data')?JSON.parse(fs.readFileSync(arg('data'))):null;
 let PGX={w:{},post:{},c:{},svc:[]},live=null;
-async function ctx(lang){const c=await br.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce',locale:lang});
+async function ctx(lang){const c=await br.newContext({bypassCSP:true,viewport:{width:1280,height:900},reducedMotion:'reduce',locale:lang});
   await c.route('**/*',async r=>{const q=r.request(),u=q.url();if(u.startsWith(O))return r.continue();
     if(/script\.google(usercontent)?\.com|api\.test/.test(u)){let a='';try{a=JSON.parse(q.postData()||'{}').action}catch(e){}
       if(data)return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(a==='site'?{site:data}:{error:'offline'})});
@@ -79,7 +79,7 @@ if(on('tools')){R.push({q:'tools',p:'tools/',l:both,no:!(L.tools||[]).length&&!L
 R.push({q:'privacy',p:'privacy/',l:both});
 
 const vid=async k=>{if(vids[k])return vids[k];if(data)return null;try{const [s,id]=k.split(':');if(s!=='vimeo')return null;const j=await (await fetch('https://vimeo.com/api/oembed.json?url=https://vimeo.com/'+id)).json();if(!j.upload_date)return null;return vids[k]={d:j.upload_date.slice(0,10),s:j.duration||0,t:(String(j.thumbnail_url).match(/video\/(.*?)-d_/)||[])[1]||''}}catch(e){return null}};
-const pg=JSON.stringify(PGX),out={},pages={};
+const pg=JSON.stringify(PGX).replace(/</g,'\\u003c'),out={},pages={};
 for(const r of R)for(const l of r.l){const file=(l==='en'?'en/':'')+r.p;
   p=await open(r.q,l);const {s,ld}=await p.evaluate(()=>window.__seo.now()),html=await p.evaluate(grab,[O,/^(w|svc|post|c|tool)=/.test(r.q),l==='en']);await p.close();if(!s||!s.t)throw new Error('no title: '+file+' '+l);
   const url=BASE+file;
@@ -108,4 +108,5 @@ for(const x of ['fontmark/','fontmark/license/'])for(const l of both){const f=F(
 const rootPath=new URL(BASE).pathname;
 fs.writeFileSync(F('404.html'),putBar(fs.readFileSync(HERE+'/404.html','utf8'),'ar','',{ar:RP,en:RP+'en/'}).split('{{root}}').join(PREVIEW&&arg('at')||rootPath));
 fs.mkdirSync(F('tools'),{recursive:true});fs.writeFileSync(F(MF),JSON.stringify({slugs,pages},null,1));if(!data)fs.writeFileSync(HERE+'/seo-video.json',JSON.stringify(vids,null,1));
+cspAll(ROOT,String(process.env.CSP_EXTRA||'').split(' ').filter(Boolean));
 console.log(Object.keys(pages).length+' pages, '+map.length+' in the sitemap');

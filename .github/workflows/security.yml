@@ -1,0 +1,23 @@
+# On every change and once a week: no secret in the files or in the history, no private file, content rules on every page, no known hole in the tools.
+name: Security checks
+on:
+  push:
+  pull_request:
+  schedule: [{cron: '23 3 * * 1'}]
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: 'security-${{ github.ref }}', cancel-in-progress: true}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Get gitleaks 8.30.1 and check its fingerprint
+        run: |
+          curl -fsSL -o /tmp/gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gl.tgz" | sha256sum -c -
+          tar -xzf /tmp/gl.tgz -C /tmp gitleaks
+      - run: GITLEAKS=/tmp/gitleaks bash tools/check.sh
+      - run: cd tools/ci && npm audit --audit-level=high

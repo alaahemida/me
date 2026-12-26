@@ -1,0 +1,1 @@
+{"name":"site-pages","private":true,"description":"What the daily page refresh needs. Installed with npm ci, so the exact same files every time.","dependencies":{"playwright":"1.63.0"}}

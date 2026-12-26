@@ -1,0 +1,16 @@
+# Rules of the secret scan: everything gitleaks knows, plus the words of this project.
+title = "alaahemida.com"
+[extend]
+useDefault = true
+[[rules]]
+id = "dashboard-code"
+description = "The dashboard code written inside Code.gs"
+regex = '''NEW_PIN\s*=\s*['"][^'"]{3,}['"]'''
+[[rules]]
+id = "plugins-shared-word"
+description = "The word shared by the site server and the plugins server"
+regex = '''(PLG_SECRET|SITE_SECRET|\bSECRET)\s*=\s*['"][A-Za-z0-9_-]{24,}['"]'''
+[[rules]]
+id = "ed25519-private-jwk"
+description = "Private half of the plugin signing key"
+regex = '''"d"\s*:\s*"[A-Za-z0-9_-]{43}"'''

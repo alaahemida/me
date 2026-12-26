@@ -1,0 +1,32 @@
+# Private files of this project. They never belong in this public repository.
+Code.gs
+*Code*.gs
+plugins-server*.js
+cloudflare-*.js
+keys.json
+*secret*.txt
+*PRIVATE*
+SECURITY_*.md
+# secrets, certificates, data, logs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+pass.txt
+*.sql
+*.sqlite*
+*.db
+*.log
+site-backup-*.json
+snapshot.json
+# work files
+node_modules/
+*.map
+*.bak*
+.DS_Store
+Thumbs.db
+.wrangler/
+.dev.vars
