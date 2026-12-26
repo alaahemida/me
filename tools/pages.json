@@ -32,32 +32,32 @@
  },
  "pages": {
   "": {
-   "h": "5acee5bc57ae",
-   "m": "2026-12-25"
+   "h": "25791fc8d2d8",
+   "m": "2026-12-26"
   },
   "en/": {
-   "h": "86b3cee8613e",
-   "m": "2026-12-25"
+   "h": "ef61e1320c94",
+   "m": "2026-12-26"
   },
   "services/": {
-   "h": "19f21a0fc283",
-   "m": "2026-12-25"
+   "h": "140c9a8a1700",
+   "m": "2026-12-26"
   },
   "en/services/": {
-   "h": "ac0f424d2fb3",
-   "m": "2026-12-25"
+   "h": "90cd26479033",
+   "m": "2026-12-26"
   },
   "services/ai-video-ads/": {
-   "h": "22eef7d39229",
-   "m": "2026-12-25"
+   "h": "095c9fb49bc2",
+   "m": "2026-12-26"
   },
   "en/services/ai-video-ads/": {
-   "h": "e9b58728a747",
-   "m": "2026-12-25"
+   "h": "aae2f6cef2c7",
+   "m": "2026-12-26"
   },
   "services/ad-directing-and-shooting/": {
-   "h": "cd793ab8b9b5",
-   "m": "2026-12-25"
+   "h": "4763142c49c8",
+   "m": "2026-12-26"
   },
   "en/services/ad-directing-and-shooting/": {
    "h": "3bdef13d697d",
@@ -96,12 +96,12 @@
    "m": "2026-12-25"
   },
   "book/": {
-   "h": "ea82ab5965d8",
-   "m": "2026-12-25"
+   "h": "e3458c7a320a",
+   "m": "2026-12-26"
   },
   "en/book/": {
-   "h": "dd9a019eb7c5",
-   "m": "2026-12-25"
+   "h": "8bca5df75a7a",
+   "m": "2026-12-26"
   },
   "work/one-more-round/": {
    "h": "01bfc459ec2e",
@@ -120,12 +120,12 @@
    "m": "2026-12-25"
   },
   "work/this-is-no-time-for-jokes/": {
-   "h": "bf0ca218e310",
-   "m": "2026-12-25"
+   "h": "13d0ed6ed7e0",
+   "m": "2026-12-26"
   },
   "en/work/this-is-no-time-for-jokes/": {
-   "h": "7c3621d3bcde",
-   "m": "2026-12-25"
+   "h": "a4847d0ce4ec",
+   "m": "2026-12-26"
   },
   "work/anyone-anything-except-the-inventory-campaign/": {
    "h": "5dc9aef1c7c2",
@@ -136,36 +136,36 @@
    "m": "2026-12-25"
   },
   "work/manual-and-paper-interviews/": {
-   "h": "3c6cc0eddccd",
-   "m": "2026-12-25"
+   "h": "24517ecc937d",
+   "m": "2026-12-26"
   },
   "en/work/manual-and-paper-interviews/": {
-   "h": "a3e99ef9cf92",
-   "m": "2026-12-25"
-  },
-  "work/maharah-social-creative-and-design/": {
-   "h": "b09131ad9bdc",
-   "m": "2026-12-25"
-  },
-  "en/work/maharah-social-creative-and-design/": {
-   "h": "4b4cfb327da1",
-   "m": "2026-12-25"
+   "h": "76f7c73322f2",
+   "m": "2026-12-26"
   },
   "work/daftra-news/": {
-   "h": "93973bd26421",
-   "m": "2026-12-25"
+   "h": "5db76ac73ddf",
+   "m": "2026-12-26"
   },
   "en/work/daftra-news/": {
-   "h": "58d301e23245",
-   "m": "2026-12-25"
+   "h": "a3f84b6ce419",
+   "m": "2026-12-26"
+  },
+  "work/maharah-social-creative-and-design/": {
+   "h": "8b5eac3bd605",
+   "m": "2026-12-26"
+  },
+  "en/work/maharah-social-creative-and-design/": {
+   "h": "590dba97c061",
+   "m": "2026-12-26"
   },
   "work/daftra-clinics-management/": {
-   "h": "bc20d84bcf19",
-   "m": "2026-12-25"
+   "h": "b1a505fd5aba",
+   "m": "2026-12-26"
   },
   "en/work/daftra-clinics-management/": {
-   "h": "f74817e1a678",
-   "m": "2026-12-25"
+   "h": "67b1295747db",
+   "m": "2026-12-26"
   },
   "work/daftra-erp/": {
    "h": "e74936ef5322",
@@ -306,16 +306,16 @@
    "no": 1
   },
   "courses/": {
-   "h": "3dae310e42b6",
-   "m": "2026-12-25"
+   "h": "b9ba1e731a30",
+   "m": "2026-12-26"
   },
   "en/courses/": {
-   "h": "c4d2e2c002e4",
-   "m": "2026-12-25"
+   "h": "be4f11552505",
+   "m": "2026-12-26"
   },
   "courses/ai-video-course/": {
-   "h": "1d13661997a5",
-   "m": "2026-12-25"
+   "h": "537db83f1f15",
+   "m": "2026-12-26"
   },
   "privacy/": {
    "h": "71b93dcbeae7",
