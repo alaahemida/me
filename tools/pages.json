@@ -32,59 +32,51 @@
  },
  "pages": {
   "": {
-   "h": "5acee5bc57ae",
+   "h": "25791fc8d2d8",
    "m": "2026-12-26"
   },
   "en/": {
-   "h": "86b3cee8613e",
+   "h": "ef61e1320c94",
    "m": "2026-12-26"
   },
   "services/": {
-   "h": "ddc0c865d5f8",
+   "h": "140c9a8a1700",
    "m": "2026-12-26"
   },
   "en/services/": {
-   "h": "0b813c946457",
+   "h": "90cd26479033",
    "m": "2026-12-26"
   },
   "services/ai-video-ads/": {
-   "h": "55ae254568c1",
+   "h": "095c9fb49bc2",
    "m": "2026-12-26"
   },
   "en/services/ai-video-ads/": {
-   "h": "75691db24035",
+   "h": "aae2f6cef2c7",
    "m": "2026-12-26"
   },
   "services/ad-directing-and-shooting/": {
-   "h": "8d19b15510a1",
+   "h": "4763142c49c8",
    "m": "2026-12-26"
   },
   "en/services/ad-directing-and-shooting/": {
-   "h": "5e193249a187",
+   "h": "3bdef13d697d",
    "m": "2026-12-26"
   },
   "services/motion-graphics-and-3d/": {
-   "h": "2047b3e2b310",
+   "h": "44dd82b94baa",
    "m": "2026-12-26"
   },
   "en/services/motion-graphics-and-3d/": {
-   "h": "4a88f729d014",
+   "h": "92b392759c57",
    "m": "2026-12-26"
   },
   "services/campaign-ideas-and-creative-direction/": {
-   "h": "da45413ce02e",
+   "h": "2601b89ac783",
    "m": "2026-12-26"
   },
   "en/services/campaign-ideas-and-creative-direction/": {
-   "h": "ea2b1551df2f",
-   "m": "2026-12-26"
-  },
-  "services/graphic-design/": {
-   "h": "51946621130b",
-   "m": "2026-12-26"
-  },
-  "en/services/graphic-design/": {
-   "h": "20d59b9af053",
+   "h": "7219705c35e3",
    "m": "2026-12-26"
   },
   "brief/": {
@@ -96,27 +88,27 @@
    "m": "2026-12-25"
   },
   "companies/": {
-   "h": "692a48eb42dd",
+   "h": "84fa26fdd7ca",
    "m": "2026-12-26"
   },
   "en/companies/": {
-   "h": "ac54d1a92e8f",
+   "h": "9a326169259d",
    "m": "2026-12-26"
   },
   "book/": {
-   "h": "ea82ab5965d8",
+   "h": "e3458c7a320a",
    "m": "2026-12-26"
   },
   "en/book/": {
-   "h": "dd9a019eb7c5",
+   "h": "8bca5df75a7a",
    "m": "2026-12-26"
   },
   "work/one-more-round/": {
-   "h": "31d761b4a04c",
+   "h": "01bfc459ec2e",
    "m": "2026-12-26"
   },
   "en/work/one-more-round/": {
-   "h": "a8dc87da9be8",
+   "h": "8b9d5d57f6bc",
    "m": "2026-12-26"
   },
   "work/mims/": {
@@ -128,11 +120,11 @@
    "m": "2026-12-25"
   },
   "work/this-is-no-time-for-jokes/": {
-   "h": "bf0ca218e310",
+   "h": "13d0ed6ed7e0",
    "m": "2026-12-26"
   },
   "en/work/this-is-no-time-for-jokes/": {
-   "h": "7c3621d3bcde",
+   "h": "a4847d0ce4ec",
    "m": "2026-12-26"
   },
   "work/anyone-anything-except-the-inventory-campaign/": {
@@ -144,35 +136,35 @@
    "m": "2026-12-25"
   },
   "work/manual-and-paper-interviews/": {
-   "h": "3c6cc0eddccd",
+   "h": "24517ecc937d",
    "m": "2026-12-26"
   },
   "en/work/manual-and-paper-interviews/": {
-   "h": "a3e99ef9cf92",
-   "m": "2026-12-26"
-  },
-  "work/maharah-social-creative-and-design/": {
-   "h": "b09131ad9bdc",
-   "m": "2026-12-26"
-  },
-  "en/work/maharah-social-creative-and-design/": {
-   "h": "4b4cfb327da1",
+   "h": "76f7c73322f2",
    "m": "2026-12-26"
   },
   "work/daftra-news/": {
-   "h": "93973bd26421",
+   "h": "5db76ac73ddf",
    "m": "2026-12-26"
   },
   "en/work/daftra-news/": {
-   "h": "58d301e23245",
+   "h": "a3f84b6ce419",
+   "m": "2026-12-26"
+  },
+  "work/maharah-social-creative-and-design/": {
+   "h": "8b5eac3bd605",
+   "m": "2026-12-26"
+  },
+  "en/work/maharah-social-creative-and-design/": {
+   "h": "590dba97c061",
    "m": "2026-12-26"
   },
   "work/daftra-clinics-management/": {
-   "h": "bc20d84bcf19",
+   "h": "b1a505fd5aba",
    "m": "2026-12-26"
   },
   "en/work/daftra-clinics-management/": {
-   "h": "f74817e1a678",
+   "h": "67b1295747db",
    "m": "2026-12-26"
   },
   "work/daftra-erp/": {
@@ -288,11 +280,19 @@
    "m": "2026-12-25"
   },
   "work/why-dont-come-to-egypt/": {
-   "h": "0b7642b823e3",
+   "h": "47f94675998f",
    "m": "2026-12-26"
   },
   "en/work/why-dont-come-to-egypt/": {
-   "h": "8916049abde0",
+   "h": "2b26e8339ed1",
+   "m": "2026-12-26"
+  },
+  "work/daftra-erp-system-ui-video-animation/": {
+   "h": "e1f4522d5ceb",
+   "m": "2026-12-26"
+  },
+  "en/work/daftra-erp-system-ui-video-animation/": {
+   "h": "5a2ad8769d0b",
    "m": "2026-12-26"
   },
   "blog/": {
@@ -306,15 +306,15 @@
    "no": 1
   },
   "courses/": {
-   "h": "3dae310e42b6",
+   "h": "b9ba1e731a30",
    "m": "2026-12-26"
   },
   "en/courses/": {
-   "h": "c4d2e2c002e4",
+   "h": "be4f11552505",
    "m": "2026-12-26"
   },
   "courses/ai-video-course/": {
-   "h": "1d13661997a5",
+   "h": "537db83f1f15",
    "m": "2026-12-26"
   },
   "tools/": {
