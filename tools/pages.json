@@ -43,305 +43,375 @@
  },
  "pages": {
   "": {
-   "h": "f3af5031e67f",
+   "h": "21808d36d1fc",
    "m": "2026-12-27"
   },
   "en/": {
-   "h": "194b3d04ee09",
+   "h": "80ee50be009f",
    "m": "2026-12-27"
   },
   "services/": {
-   "h": "9cf6b498f884",
+   "h": "c543b34844c3",
    "m": "2026-12-27"
   },
   "en/services/": {
-   "h": "d8cae0714330",
+   "h": "ef0168da20cb",
    "m": "2026-12-27"
   },
   "services/ai-video-ads/": {
-   "h": "f354e42793d3",
+   "h": "23106c75c10e",
    "m": "2026-12-27"
   },
   "en/services/ai-video-ads/": {
-   "h": "5e4d9c685a7e",
+   "h": "3088872b3d81",
    "m": "2026-12-27"
   },
   "services/ad-directing-and-shooting/": {
-   "h": "8573384192c5",
+   "h": "e3f6d603d335",
    "m": "2026-12-27"
   },
   "en/services/ad-directing-and-shooting/": {
-   "h": "0e8772a023e2",
+   "h": "e373798e3764",
    "m": "2026-12-27"
   },
   "services/motion-graphics-and-3d/": {
-   "h": "80a5323bdcc9",
+   "h": "c687c500dce5",
    "m": "2026-12-27"
   },
   "en/services/motion-graphics-and-3d/": {
-   "h": "231be4e58d5f",
+   "h": "8904c8432c98",
    "m": "2026-12-27"
   },
   "services/campaign-ideas-and-creative-direction/": {
-   "h": "bbb49bef0035",
+   "h": "6e1f1bf75e6d",
    "m": "2026-12-27"
   },
   "en/services/campaign-ideas-and-creative-direction/": {
-   "h": "f2fd8112f06e",
+   "h": "209fdce93e58",
+   "m": "2026-12-27"
+  },
+  "services/graphic-design/": {
+   "h": "1424c2fe351e",
+   "m": "2026-12-27"
+  },
+  "en/services/graphic-design/": {
+   "h": "d880a4796e5b",
    "m": "2026-12-27"
   },
   "brief/": {
-   "h": "42a390005b18",
+   "h": "40709e50f405",
    "m": "2026-12-27"
   },
   "en/brief/": {
-   "h": "040248d098c2",
+   "h": "224e8fd128c3",
    "m": "2026-12-27"
   },
   "companies/": {
-   "h": "c40e3eb30e6e",
+   "h": "d66d65425f8f",
    "m": "2026-12-27"
   },
   "en/companies/": {
-   "h": "eddcbdfc97ca",
+   "h": "a6ccef6b0e61",
    "m": "2026-12-27"
   },
   "book/": {
-   "h": "e873fee79f95",
+   "h": "9b4339662de4",
    "m": "2026-12-27"
   },
   "en/book/": {
-   "h": "c7415fa6602d",
+   "h": "bc4cab3d1eb5",
    "m": "2026-12-27"
   },
   "work/one-more-round/": {
-   "h": "3a2841d3b7a8",
+   "h": "97b32effcd53",
    "m": "2026-12-27"
   },
   "en/work/one-more-round/": {
-   "h": "c6f853fc381a",
+   "h": "1f722cc52fff",
    "m": "2026-12-27"
   },
   "work/mims/": {
-   "h": "05feec017e70",
+   "h": "4a7ae4555195",
    "m": "2026-12-27"
   },
   "en/work/mims/": {
-   "h": "26cdb67a3c20",
+   "h": "4452cef07fe7",
    "m": "2026-12-27"
   },
   "work/this-is-no-time-for-jokes/": {
-   "h": "fe5f5a478921",
+   "h": "f46e5d714b9b",
    "m": "2026-12-27"
   },
   "en/work/this-is-no-time-for-jokes/": {
-   "h": "1ae1b6fe7ae9",
+   "h": "907846647cf1",
+   "m": "2026-12-27"
+  },
+  "work/tanqeeb-saudi-version/": {
+   "h": "eb3be5919fc4",
+   "m": "2026-12-27"
+  },
+  "en/work/tanqeeb-saudi-version/": {
+   "h": "f1f94607b1f1",
+   "m": "2026-12-27"
+  },
+  "work/tanqeeb-egyptian-version/": {
+   "h": "573b6b9f93c8",
+   "m": "2026-12-27"
+  },
+  "en/work/tanqeeb-egyptian-version/": {
+   "h": "ff2b8483fdd3",
+   "m": "2026-12-27"
+  },
+  "work/this-is-no-time-for-jokes-saudi-version/": {
+   "h": "9861791dba3a",
+   "m": "2026-12-27"
+  },
+  "en/work/this-is-no-time-for-jokes-saudi-version/": {
+   "h": "dd69f989a940",
+   "m": "2026-12-27"
+  },
+  "work/saudi-national-day-96-daftra/": {
+   "h": "7472ba4d7acd",
+   "m": "2026-12-27"
+  },
+  "en/work/saudi-national-day-96-daftra/": {
+   "h": "707d04dcbe4c",
    "m": "2026-12-27"
   },
   "work/anyone-anything-except-the-inventory-campaign/": {
-   "h": "baffff375775",
+   "h": "30fdc6677406",
    "m": "2026-12-27"
   },
   "en/work/anyone-anything-except-the-inventory-campaign/": {
-   "h": "8ca7dc846972",
+   "h": "de6ffcce8d74",
    "m": "2026-12-27"
   },
   "work/manual-and-paper-interviews/": {
-   "h": "79d224008c6a",
+   "h": "26dfe969930b",
    "m": "2026-12-27"
   },
   "en/work/manual-and-paper-interviews/": {
-   "h": "cc2e5a19f098",
-   "m": "2026-12-27"
-  },
-  "work/daftra-news/": {
-   "h": "580d43837b46",
-   "m": "2026-12-27"
-  },
-  "en/work/daftra-news/": {
-   "h": "9edcc8165c0b",
+   "h": "a6b7f1b45168",
    "m": "2026-12-27"
   },
   "work/maharah-social-creative-and-design/": {
-   "h": "66af55fdd127",
+   "h": "09cc720a3a46",
    "m": "2026-12-27"
   },
   "en/work/maharah-social-creative-and-design/": {
-   "h": "d314db80f968",
+   "h": "f352d9a131f4",
+   "m": "2026-12-27"
+  },
+  "work/daftra-news/": {
+   "h": "2cb44032234b",
+   "m": "2026-12-27"
+  },
+  "en/work/daftra-news/": {
+   "h": "2e0ead04026d",
    "m": "2026-12-27"
   },
   "work/daftra-clinics-management/": {
-   "h": "c76b1a57bdfe",
+   "h": "e24609042567",
    "m": "2026-12-27"
   },
   "en/work/daftra-clinics-management/": {
-   "h": "b298b02bbdf7",
+   "h": "c4b38cc9170e",
    "m": "2026-12-27"
   },
   "work/daftra-erp/": {
-   "h": "c60d4febd7a9",
+   "h": "737c9a9b137b",
    "m": "2026-12-27"
   },
   "en/work/daftra-erp/": {
-   "h": "ae0c33767bea",
+   "h": "20b64e732361",
    "m": "2026-12-27"
   },
   "work/daftra-for-shops/": {
-   "h": "36b0f9055c69",
+   "h": "553c008cdb3c",
    "m": "2026-12-27"
   },
   "en/work/daftra-for-shops/": {
-   "h": "8913d36e3e81",
+   "h": "92048d13df47",
    "m": "2026-12-27"
   },
   "work/try-see-them-in-reality/": {
-   "h": "7c25df930bb7",
+   "h": "846fe1b6dfd7",
    "m": "2026-12-27"
   },
   "en/work/try-see-them-in-reality/": {
-   "h": "df665d8fc1f3",
+   "h": "afd810d0fdeb",
    "m": "2026-12-27"
   },
   "work/call-us-we-will-save-you/": {
-   "h": "f376775bf608",
+   "h": "6649121387e0",
    "m": "2026-12-27"
   },
   "en/work/call-us-we-will-save-you/": {
-   "h": "d62dc8b6ff02",
+   "h": "6e16f8cb1b0d",
    "m": "2026-12-27"
   },
   "work/maharah/": {
-   "h": "6cdf9be9aaf0",
+   "h": "3d86a906aaf9",
    "m": "2026-12-27"
   },
   "en/work/maharah/": {
-   "h": "76017245d71e",
+   "h": "fd4a3b2e3a7a",
    "m": "2026-12-27"
   },
   "work/daftra-erp-explainer-video-3d-motion/": {
-   "h": "845411276cc4",
+   "h": "548db5003897",
    "m": "2026-12-27"
   },
   "en/work/daftra-erp-explainer-video-3d-motion/": {
-   "h": "f5b561c708c6",
+   "h": "6d599f121142",
    "m": "2026-12-27"
   },
   "work/oeau-3d-key-visual/": {
-   "h": "101e2d0695ba",
+   "h": "fdd22836ccfd",
    "m": "2026-12-27"
   },
   "en/work/oeau-3d-key-visual/": {
-   "h": "70d4ba7472f0",
+   "h": "7982af8b6b1c",
    "m": "2026-12-27"
   },
   "work/daftra-video-summer-2024/": {
-   "h": "0a0908117d0e",
+   "h": "4c1888b359b0",
    "m": "2026-12-27"
   },
   "en/work/daftra-video-summer-2024/": {
-   "h": "fe3f97163614",
+   "h": "9a94a7ff13aa",
    "m": "2026-12-27"
   },
   "work/6-october-1973-anniversary/": {
-   "h": "c91881b81309",
+   "h": "82b9c41f3733",
    "m": "2026-12-27"
   },
   "en/work/6-october-1973-anniversary/": {
-   "h": "c8ca202c87fa",
+   "h": "02d814384d0e",
    "m": "2026-12-27"
   },
   "work/total-x-valu-summer-campaign-2023/": {
-   "h": "97db5537add9",
+   "h": "b57d69028930",
    "m": "2026-12-27"
   },
   "en/work/total-x-valu-summer-campaign-2023/": {
-   "h": "6de023f2fdde",
+   "h": "d7783158c0bb",
    "m": "2026-12-27"
   },
   "work/aura-ac-summer-campaign-2023/": {
-   "h": "ce0aecbb19d7",
+   "h": "ee5d1bd6bbe7",
    "m": "2026-12-27"
   },
   "en/work/aura-ac-summer-campaign-2023/": {
-   "h": "decb3ffb6a28",
+   "h": "fa7afde5a8e7",
    "m": "2026-12-27"
   },
   "work/last-night-24-january-2011/": {
-   "h": "f02dfa157d8e",
+   "h": "4081d1ee3abb",
    "m": "2026-12-27"
   },
   "en/work/last-night-24-january-2011/": {
-   "h": "30a9061a7a01",
+   "h": "05ef880f8132",
    "m": "2026-12-27"
   },
   "work/gramophone-trip/": {
-   "h": "50d70abc58c2",
+   "h": "bdae2be70569",
    "m": "2026-12-27"
   },
   "en/work/gramophone-trip/": {
-   "h": "eec587046e23",
+   "h": "6d39fd8bbec2",
    "m": "2026-12-27"
   },
   "work/jump-to-escape/": {
-   "h": "3f385077802f",
+   "h": "f8e08bd8a337",
    "m": "2026-12-27"
   },
   "en/work/jump-to-escape/": {
-   "h": "dd43e24db982",
+   "h": "fac7a3bb52e8",
    "m": "2026-12-27"
   },
   "work/why-dont-come-to-egypt/": {
-   "h": "a2c60e4e2147",
+   "h": "7755d74ba64b",
    "m": "2026-12-27"
   },
   "en/work/why-dont-come-to-egypt/": {
-   "h": "e32b56843bc1",
-   "m": "2026-12-27"
-  },
-  "work/daftra-erp-system-ui-video-animation/": {
-   "h": "c79d776c6b4b",
-   "m": "2026-12-27"
-  },
-  "en/work/daftra-erp-system-ui-video-animation/": {
-   "h": "66acc802e3c0",
+   "h": "6c571c8dc208",
    "m": "2026-12-27"
   },
   "blog/": {
-   "h": "cd1cb9600bfe",
-   "m": "2026-12-27",
-   "no": 1
+   "h": "be4551f21795",
+   "m": "2026-12-27"
   },
   "en/blog/": {
-   "h": "2ae2d94bbe4d",
-   "m": "2026-12-27",
-   "no": 1
+   "h": "3d820c1dad02",
+   "m": "2026-12-27"
+  },
+  "blog/choose-ai-ad-creator/": {
+   "h": "ea2e1135be75",
+   "m": "2026-12-27"
+  },
+  "en/blog/choose-ai-ad-creator/": {
+   "h": "c576ba358938",
+   "m": "2026-12-27"
+  },
+  "blog/ai-video-ad-cost/": {
+   "h": "365416f4bad9",
+   "m": "2026-12-27"
+  },
+  "en/blog/ai-video-ad-cost/": {
+   "h": "083c97d5b934",
+   "m": "2026-12-27"
+  },
+  "blog/ramadan-2027-ads/": {
+   "h": "19f20dcd78ec",
+   "m": "2026-12-27"
+  },
+  "en/blog/ramadan-2027-ads/": {
+   "h": "942f814fd31f",
+   "m": "2026-12-27"
+  },
+  "blog/mims-da-award-2026/": {
+   "h": "31d73e564451",
+   "m": "2026-12-27"
+  },
+  "en/blog/mims-da-award-2026/": {
+   "h": "3a3b921687d2",
+   "m": "2026-12-27"
+  },
+  "blog/alaa-hemida/": {
+   "h": "a2891e71e328",
+   "m": "2026-12-27"
+  },
+  "en/blog/alaa-hemida/": {
+   "h": "97d4e36bad57",
+   "m": "2026-12-27"
   },
   "courses/": {
-   "h": "5c8dbddb4045",
+   "h": "4eaa59a8ea63",
    "m": "2026-12-27"
   },
   "en/courses/": {
-   "h": "748ddf1e7584",
+   "h": "8bc83cb01782",
    "m": "2026-12-27"
   },
   "courses/ai-video-course/": {
-   "h": "c516d10ad34b",
+   "h": "b3558f06c471",
    "m": "2026-12-27"
   },
   "tools/": {
-   "h": "fc3ea471433f",
+   "h": "ceefce414ca1",
    "m": "2026-12-27"
   },
   "en/tools/": {
-   "h": "a55602b83dc8",
+   "h": "1cdf6c94aa2d",
    "m": "2026-12-27"
   },
   "privacy/": {
-   "h": "780efbfc4a1b",
+   "h": "1ec47b55fd9f",
    "m": "2026-12-27"
   },
   "en/privacy/": {
-   "h": "9902254011c3",
+   "h": "71b2222416bd",
    "m": "2026-12-27"
   }
  }
