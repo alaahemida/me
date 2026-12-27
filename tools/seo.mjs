@@ -109,7 +109,7 @@ fs.writeFileSync(F('sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urls
 fs.writeFileSync(F('robots.txt'),PREVIEW?'User-agent: *\nDisallow: /\n':`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
 if(LLMS&&!PREVIEW)fs.writeFileSync(F('llms.txt'),LLMS.split(O).join(BASE));
 if(fs.existsSync(F('cv.html')))fs.writeFileSync(F('cv.html'),rd('cv.html').replace(/\/\*nav\*\/[\s\S]*?\/\*\/nav\*\//,()=>'/*nav*/'+JSON.stringify(Object.fromEntries(both.map(l=>[l,`<style>${barCSS(l)}</style>`+barHTML(l,'cv.html')]))).replace(/</g,'\\u003c')+'/*/nav*/'));
-for(const x of ['fontmark/','fontmark/license/'])for(const l of both){const f=F((l==='en'?'en/':'')+x+'index.html');if(fs.existsSync(f))fs.writeFileSync(f,putBar(fs.readFileSync(f,'utf8'),l,'tools/',{ar:RP+x,en:RP+'en/'+x}))}
+for(const x of ['fontmark/','fontmark/license/','zonemark/','zonemark/license/'])for(const l of both){const f=F((l==='en'?'en/':'')+x+'index.html');if(fs.existsSync(f))fs.writeFileSync(f,putBar(fs.readFileSync(f,'utf8'),l,'tools/',{ar:RP+x,en:RP+'en/'+x}))}
 const rootPath=new URL(BASE).pathname;
 fs.writeFileSync(F('404.html'),putBar(fs.readFileSync(HERE+'/404.html','utf8'),'ar','',{ar:RP,en:RP+'en/'}).split('{{root}}').join(PREVIEW&&arg('at')||rootPath));
 fs.mkdirSync(F('tools'),{recursive:true});fs.writeFileSync(F(MF),JSON.stringify({slugs,pages},null,1));if(!data)fs.writeFileSync(HERE+'/seo-video.json',JSON.stringify(vids,null,1));
