@@ -79,7 +79,9 @@ if(on('courses'))R.push({q:'courses',p:'courses/',l:both,no:!L.courses.length});
 if(on('tools')){R.push({q:'tools',p:'tools/',l:both,no:!(L.tools||[]).length&&!L.plug});(L.tools||[]).forEach(x=>R.push({q:'tool='+encodeURIComponent(x.id),p:'tools/'+PGX.tl[x.id][0]+'/',l:x.l}))}
 R.push({q:'privacy',p:'privacy/',l:both});
 
-const vid=async k=>{if(vids[k])return vids[k];if(data)return null;try{const [s,id]=k.split(':');if(s!=='vimeo')return null;const j=await (await fetch('https://vimeo.com/api/oembed.json?url=https://vimeo.com/'+id)).json();if(!j.upload_date)return null;return vids[k]={d:j.upload_date.slice(0,10),s:j.duration||0,t:(String(j.thumbnail_url).match(/video\/(.*?)-d_/)||[])[1]||''}}catch(e){return null}};
+// Google wants the full moment with its time zone. Vimeo gives New York time with no zone written: turn it into UTC
+const utc=t=>{const g=new Date(String(t).replace(' ','T')+'Z');if(isNaN(g))return '';const ny=x=>new Date(new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',dateStyle:'short',timeStyle:'medium'}).format(x).replace(' ','T')+'Z');let u=new Date(+g+(g-ny(g)));u=new Date(+u+(g-ny(u)));return u.toISOString().slice(0,19)+'+00:00'};
+const vid=async k=>{const had=vids[k],old=had?{...had,d:had.d.length>10?had.d:had.d+'T00:00:00+00:00'}:null;if(had&&had.d.length>10)return had;if(data)return old;try{const [s,id]=k.split(':');if(s!=='vimeo')return old;const j=await (await fetch('https://vimeo.com/api/oembed.json?url=https://vimeo.com/'+id)).json();const d=utc(j.upload_date);if(!d)return old;return vids[k]={d,s:j.duration||0,t:(String(j.thumbnail_url).match(/video\/(.*?)-d_/)||[])[1]||''}}catch(e){return old}};
 const pg=JSON.stringify(PGX).replace(/</g,'\\u003c'),out={},pages={};
 for(const r of R)for(const l of r.l){const file=(l==='en'?'en/':'')+r.p;
   p=await open(r.q,l);const {s,ld}=await p.evaluate(()=>window.__seo.now()),html=await p.evaluate(grab,[O,/^(w|svc|post|c|tool)=/.test(r.q),l==='en']);await p.close();if(!s||!s.t)throw new Error('no title: '+file+' '+l);
