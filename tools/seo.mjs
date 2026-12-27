@@ -105,6 +105,7 @@ for(const [f,x] of Object.entries(out)){fs.mkdirSync(F(f),{recursive:true});fs.w
 for(const f of Object.keys(old.pages||{}))if(!pages[f]&&f){const up=f.replace(/[^/]+\/$/,'').replace(/work\/$/,'');const to=BASE+up;fs.mkdirSync(F(f),{recursive:true});fs.writeFileSync(F(f+'index.html'),`<!DOCTYPE html><meta charset="utf-8"><title>…</title><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0;url=${to}">`)}
 const map=Object.entries(pages).filter(x=>!x[1].no).map(([f,x])=>`<url><loc>${BASE}${f}</loc><lastmod>${x.m}</lastmod>${out[f].alt.length>1?out[f].alt.concat([['x-default',out[f].alt[1][1]]]).map(a=>`<xhtml:link rel="alternate" hreflang="${a[0]}" href="${a[1]}"/>`).join(''):''}</url>`);
 if(on('cv'))map.push(`<url><loc>${BASE}cv.html</loc></url>`);
+for(const x of ['zonemark/','fontmark/'])if(on('tools')&&fs.existsSync(F(x+'index.html')))for(const l of both)map.push(`<url><loc>${BASE}${l==='en'?'en/':''}${x}</loc>${[['ar',''],['en','en/'],['x-default','en/']].map(a=>`<xhtml:link rel="alternate" hreflang="${a[0]}" href="${BASE}${a[1]}${x}"/>`).join('')}</url>`);   // his plugins have pages of their own
 fs.writeFileSync(F('sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${map.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(F('robots.txt'),PREVIEW?'User-agent: *\nDisallow: /\n':`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
 if(LLMS&&!PREVIEW)fs.writeFileSync(F('llms.txt'),LLMS.split(O).join(BASE));
