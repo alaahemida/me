@@ -38,65 +38,66 @@
    "4sap12y": "ai-video-ad-cost",
    "pcfpvuh": "ramadan-2027-ads",
    "b0o42r9": "mims-da-award-2026",
-   "l35rygu": "alaa-hemida"
+   "l35rygu": "alaa-hemida",
+   "3rgxj33": "ai-character-consistency"
   }
  },
  "pages": {
   "": {
-   "h": "24100f36ebbe",
-   "m": "2026-12-27"
+   "h": "89c67de55b0f",
+   "m": "2026-12-29"
   },
   "en/": {
    "h": "425752b9bb79",
    "m": "2026-12-27"
   },
   "services/": {
-   "h": "c6f34cde0956",
-   "m": "2026-12-27"
+   "h": "97462d8241a1",
+   "m": "2026-12-29"
   },
   "en/services/": {
-   "h": "4056835b279b",
-   "m": "2026-12-27"
+   "h": "82ddf98e5f40",
+   "m": "2026-12-29"
   },
   "services/ai-video-ads/": {
-   "h": "9f766c18967e",
-   "m": "2026-12-27"
+   "h": "b8e6dbb19193",
+   "m": "2026-12-29"
   },
   "en/services/ai-video-ads/": {
-   "h": "b0bb1911e983",
-   "m": "2026-12-27"
+   "h": "3786b6821413",
+   "m": "2026-12-29"
   },
   "services/ad-directing-and-shooting/": {
-   "h": "1beea48a1fb6",
-   "m": "2026-12-27"
+   "h": "636eaa2aad97",
+   "m": "2026-12-29"
   },
   "en/services/ad-directing-and-shooting/": {
-   "h": "6f9cbd72e51b",
-   "m": "2026-12-27"
+   "h": "b88cd91cec45",
+   "m": "2026-12-29"
   },
   "services/motion-graphics-and-3d/": {
-   "h": "631b9cc6eaf2",
-   "m": "2026-12-27"
+   "h": "144968bb28bb",
+   "m": "2026-12-29"
   },
   "en/services/motion-graphics-and-3d/": {
-   "h": "66d390f61d61",
-   "m": "2026-12-27"
+   "h": "6f346fd28bd3",
+   "m": "2026-12-29"
   },
   "services/campaign-ideas-and-creative-direction/": {
-   "h": "1eca26be2416",
-   "m": "2026-12-27"
+   "h": "04168ab21cdd",
+   "m": "2026-12-29"
   },
   "en/services/campaign-ideas-and-creative-direction/": {
-   "h": "ab94c8c628dc",
-   "m": "2026-12-27"
+   "h": "1b263d821f81",
+   "m": "2026-12-29"
   },
   "services/graphic-design/": {
-   "h": "1055af68f134",
-   "m": "2026-12-27"
+   "h": "5adc0146baaf",
+   "m": "2026-12-29"
   },
   "en/services/graphic-design/": {
-   "h": "6f7499d6e74b",
-   "m": "2026-12-27"
+   "h": "cd799c7e17c6",
+   "m": "2026-12-29"
   },
   "brief/": {
    "h": "20d0c57cb94c",
@@ -107,12 +108,12 @@
    "m": "2026-12-27"
   },
   "companies/": {
-   "h": "248d6ddd4769",
-   "m": "2026-12-27"
+   "h": "290139f511d9",
+   "m": "2026-12-29"
   },
   "en/companies/": {
-   "h": "6f3d648a4bb5",
-   "m": "2026-12-27"
+   "h": "dec6ff300504",
+   "m": "2026-12-29"
   },
   "book/": {
    "h": "405a819042c0",
@@ -339,48 +340,52 @@
    "m": "2026-12-27"
   },
   "blog/": {
-   "h": "1a431ef1eebf",
-   "m": "2026-12-27"
+   "h": "298dd018e50e",
+   "m": "2026-12-29"
   },
   "en/blog/": {
    "h": "3f2ad4a40b11",
    "m": "2026-12-27"
   },
+  "blog/ai-character-consistency/": {
+   "h": "fcd93b030e8a",
+   "m": "2026-12-29"
+  },
   "blog/choose-ai-ad-creator/": {
-   "h": "9cf05f02437e",
-   "m": "2026-12-27"
+   "h": "f55008d2bc53",
+   "m": "2026-12-29"
   },
   "en/blog/choose-ai-ad-creator/": {
    "h": "e5ec8a8dc8d6",
    "m": "2026-12-27"
   },
   "blog/ai-video-ad-cost/": {
-   "h": "dc524ff1593a",
-   "m": "2026-12-27"
+   "h": "af32eb7f57bf",
+   "m": "2026-12-29"
   },
   "en/blog/ai-video-ad-cost/": {
    "h": "3dbe17a2427f",
    "m": "2026-12-27"
   },
   "blog/ramadan-2027-ads/": {
-   "h": "6e055bd05863",
-   "m": "2026-12-27"
+   "h": "3982cafb831e",
+   "m": "2026-12-29"
   },
   "en/blog/ramadan-2027-ads/": {
    "h": "7aeef8bd6037",
    "m": "2026-12-27"
   },
   "blog/mims-da-award-2026/": {
-   "h": "fd8c80dc4a9d",
-   "m": "2026-12-27"
+   "h": "ae926fbc51ef",
+   "m": "2026-12-29"
   },
   "en/blog/mims-da-award-2026/": {
    "h": "addd91be1b7b",
    "m": "2026-12-27"
   },
   "blog/alaa-hemida/": {
-   "h": "93d4867bb2df",
-   "m": "2026-12-27"
+   "h": "f8d17a9dbb31",
+   "m": "2026-12-29"
   },
   "en/blog/alaa-hemida/": {
    "h": "5765416dfb21",
