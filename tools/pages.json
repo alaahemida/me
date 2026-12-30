@@ -39,17 +39,18 @@
    "pcfpvuh": "ramadan-2027-ads",
    "b0o42r9": "mims-da-award-2026",
    "l35rygu": "alaa-hemida",
-   "3rgxj33": "ai-character-consistency"
+   "3rgxj33": "ai-character-consistency",
+   "yaduj3k": "ai-ads-copyright-labels"
   }
  },
  "pages": {
   "": {
-   "h": "89c67de55b0f",
-   "m": "2026-12-29"
+   "h": "a8639cdf6a5d",
+   "m": "2026-12-30"
   },
   "en/": {
-   "h": "425752b9bb79",
-   "m": "2026-12-27"
+   "h": "068102490e8d",
+   "m": "2026-12-30"
   },
   "services/": {
    "h": "97462d8241a1",
@@ -60,12 +61,12 @@
    "m": "2026-12-29"
   },
   "services/ai-video-ads/": {
-   "h": "b8e6dbb19193",
-   "m": "2026-12-29"
+   "h": "7d3e4f1b72f8",
+   "m": "2026-12-30"
   },
   "en/services/ai-video-ads/": {
-   "h": "3786b6821413",
-   "m": "2026-12-29"
+   "h": "68782869a3ba",
+   "m": "2026-12-30"
   },
   "services/ad-directing-and-shooting/": {
    "h": "636eaa2aad97",
@@ -340,56 +341,64 @@
    "m": "2026-12-27"
   },
   "blog/": {
-   "h": "298dd018e50e",
-   "m": "2026-12-29"
+   "h": "ba70139ddd2d",
+   "m": "2026-12-30"
   },
   "en/blog/": {
-   "h": "3f2ad4a40b11",
-   "m": "2026-12-27"
+   "h": "8cd2534822ce",
+   "m": "2026-12-30"
+  },
+  "blog/ai-ads-copyright-labels/": {
+   "h": "67b3d9ea5205",
+   "m": "2026-12-30"
+  },
+  "en/blog/ai-ads-copyright-labels/": {
+   "h": "a0f651c1f085",
+   "m": "2026-12-30"
   },
   "blog/ai-character-consistency/": {
-   "h": "fcd93b030e8a",
-   "m": "2026-12-29"
+   "h": "f3e910f7107a",
+   "m": "2026-12-30"
   },
   "blog/choose-ai-ad-creator/": {
-   "h": "f55008d2bc53",
-   "m": "2026-12-29"
+   "h": "1d3eac13d1de",
+   "m": "2026-12-30"
   },
   "en/blog/choose-ai-ad-creator/": {
-   "h": "e5ec8a8dc8d6",
-   "m": "2026-12-27"
+   "h": "89596d2e2678",
+   "m": "2026-12-30"
   },
   "blog/ai-video-ad-cost/": {
-   "h": "af32eb7f57bf",
-   "m": "2026-12-29"
+   "h": "35aa10daa6d7",
+   "m": "2026-12-30"
   },
   "en/blog/ai-video-ad-cost/": {
-   "h": "3dbe17a2427f",
-   "m": "2026-12-27"
+   "h": "0bdb53cb3601",
+   "m": "2026-12-30"
   },
   "blog/ramadan-2027-ads/": {
-   "h": "3982cafb831e",
-   "m": "2026-12-29"
+   "h": "3dd4a8ea2ff1",
+   "m": "2026-12-30"
   },
   "en/blog/ramadan-2027-ads/": {
-   "h": "7aeef8bd6037",
-   "m": "2026-12-27"
+   "h": "4e7eaa7f948d",
+   "m": "2026-12-30"
   },
   "blog/mims-da-award-2026/": {
-   "h": "ae926fbc51ef",
-   "m": "2026-12-29"
+   "h": "f56f794ab462",
+   "m": "2026-12-30"
   },
   "en/blog/mims-da-award-2026/": {
-   "h": "addd91be1b7b",
-   "m": "2026-12-27"
+   "h": "3046900bef0a",
+   "m": "2026-12-30"
   },
   "blog/alaa-hemida/": {
-   "h": "f8d17a9dbb31",
-   "m": "2026-12-29"
+   "h": "840173d31d19",
+   "m": "2026-12-30"
   },
   "en/blog/alaa-hemida/": {
-   "h": "5765416dfb21",
-   "m": "2026-12-27"
+   "h": "cc954be56e86",
+   "m": "2026-12-30"
   },
   "courses/": {
    "h": "6253a75e2551",
