@@ -2,7 +2,7 @@
 // Each program written inside a page is allowed by its own fingerprint, so anything added to the page later by somebody else does not run.
 //   node tools/csp.mjs <folder> [extra address ...]      the extra addresses are for local tests only
 import fs from 'fs';import path from 'path';import crypto from 'crypto';
-const NET=['https://script.google.com','https://script.googleusercontent.com','https://plugins.alaahemida.com','https://go.alaahemida.com','https://www.googleapis.com','https://open.er-api.com','https://vimeo.com','https://fonts.googleapis.com','https://fonts.gstatic.com'];
+const NET=['https://script.google.com','https://script.googleusercontent.com','https://plugins.alaahemida.com','https://go.alaahemida.com','https://files.alaahemida.com','https://www.googleapis.com','https://open.er-api.com','https://vimeo.com','https://fonts.googleapis.com','https://fonts.gstatic.com'];
 const FRAMES=['https://www.youtube-nocookie.com','https://www.youtube.com','https://player.vimeo.com','https://drive.google.com','https://drive.usercontent.google.com','https://*.googleusercontent.com','https://www.instagram.com','https://www.tiktok.com','https://assets.pinterest.com'];
 const TAG=/<meta http-equiv="Content-Security-Policy"[^>]*>/g;
 export function csp(html,extra=[]){
