@@ -40,17 +40,18 @@
    "b0o42r9": "mims-da-award-2026",
    "l35rygu": "alaa-hemida",
    "3rgxj33": "ai-character-consistency",
-   "yaduj3k": "ai-ads-copyright-labels"
+   "yaduj3k": "ai-ads-copyright-labels",
+   "35sgcx2": "ai-video-tools-2026"
   }
  },
  "pages": {
   "": {
-   "h": "c5c571bb7bfd",
-   "m": "2027-01-01"
+   "h": "d088606b3124",
+   "m": "2027-01-02"
   },
   "en/": {
-   "h": "74ea60c67761",
-   "m": "2027-01-01"
+   "h": "6d24934e1811",
+   "m": "2027-01-02"
   },
   "services/": {
    "h": "9adaa81e97dd",
@@ -61,8 +62,8 @@
    "m": "2027-01-01"
   },
   "services/ai-video-ads/": {
-   "h": "67745e7dac7a",
-   "m": "2027-01-01"
+   "h": "34d2e6e533a3",
+   "m": "2027-01-02"
   },
   "en/services/ai-video-ads/": {
    "h": "b4192d87a37a",
@@ -117,8 +118,8 @@
    "m": "2027-01-01"
   },
   "book/": {
-   "h": "3ea60818a2e6",
-   "m": "2027-01-01"
+   "h": "a77166999909",
+   "m": "2027-01-02"
   },
   "en/book/": {
    "h": "b73242cd24fe",
@@ -341,76 +342,80 @@
    "m": "2027-01-01"
   },
   "blog/": {
-   "h": "f859fa79b766",
-   "m": "2027-01-01"
+   "h": "6eddf51ccc68",
+   "m": "2027-01-02"
   },
   "en/blog/": {
    "h": "e4cae9f3be18",
    "m": "2027-01-01"
   },
+  "blog/ai-video-tools-2026/": {
+   "h": "40d7f1bab7ec",
+   "m": "2027-01-02"
+  },
   "blog/ai-ads-copyright-labels/": {
-   "h": "e8c06834507a",
-   "m": "2027-01-01"
+   "h": "6c0c1d57c512",
+   "m": "2027-01-02"
   },
   "en/blog/ai-ads-copyright-labels/": {
    "h": "f53de5464eb5",
    "m": "2027-01-01"
   },
   "blog/ai-character-consistency/": {
-   "h": "c8953b82ddb0",
-   "m": "2027-01-01"
+   "h": "723ad1ece512",
+   "m": "2027-01-02"
   },
   "blog/choose-ai-ad-creator/": {
-   "h": "16393b370b16",
-   "m": "2027-01-01"
+   "h": "e525a949a977",
+   "m": "2027-01-02"
   },
   "en/blog/choose-ai-ad-creator/": {
    "h": "4ef996b78bcd",
    "m": "2027-01-01"
   },
   "blog/ai-video-ad-cost/": {
-   "h": "a1bb2363d3bc",
-   "m": "2027-01-01"
+   "h": "ad862078c96f",
+   "m": "2027-01-02"
   },
   "en/blog/ai-video-ad-cost/": {
    "h": "c7bd6890fcca",
    "m": "2027-01-01"
   },
   "blog/ramadan-2027-ads/": {
-   "h": "af64a9523b33",
-   "m": "2027-01-01"
+   "h": "3facc7163dd4",
+   "m": "2027-01-02"
   },
   "en/blog/ramadan-2027-ads/": {
    "h": "62fc3cb4d60e",
    "m": "2027-01-01"
   },
   "blog/mims-da-award-2026/": {
-   "h": "4028896b93c3",
-   "m": "2027-01-01"
+   "h": "0ad2c49b9cb4",
+   "m": "2027-01-02"
   },
   "en/blog/mims-da-award-2026/": {
    "h": "c8aa1d3588e3",
    "m": "2027-01-01"
   },
   "blog/alaa-hemida/": {
-   "h": "df9308408196",
-   "m": "2027-01-01"
+   "h": "90a929727a62",
+   "m": "2027-01-02"
   },
   "en/blog/alaa-hemida/": {
    "h": "008405d4f188",
    "m": "2027-01-01"
   },
   "courses/": {
-   "h": "b0b76d67e3c1",
-   "m": "2027-01-01"
+   "h": "983e2aa02e6f",
+   "m": "2027-01-02"
   },
   "en/courses/": {
-   "h": "de487f1f3afd",
-   "m": "2027-01-01"
+   "h": "c0d95b86271b",
+   "m": "2027-01-02"
   },
   "courses/ai-video-course/": {
-   "h": "63b8fe9af081",
-   "m": "2027-01-01"
+   "h": "036411cead85",
+   "m": "2027-01-02"
   },
   "tools/": {
    "h": "99ab3e2a3fa8",

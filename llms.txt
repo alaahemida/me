@@ -31,6 +31,7 @@
 - [Daftra for shops](https://alaahemida.com/en/work/daftra-for-shops/) (2025)
 
 ## Articles
+- [أفضل أدوات فيديو الذكاء الاصطناعي لصناعة الإعلانات: دليل بداية 2027](https://alaahemida.com/blog/ai-video-tools-2026/): Veo أم Kling أم Seedance أم Gemini Omni؟ أي أداة تناسب أي لقطة في الإعلان، بحسب حالة السوق في ديسمبر 2026، ومعها الأدوات التي نفّذت بها إعلانات منشورة.
 - [Who owns an AI ad in Saudi Arabia? Copyright and AI labels explained](https://alaahemida.com/en/blog/ai-ads-copyright-labels/): Who owns an ad made with AI? What Saudi guidelines say, how TikTok, Meta and YouTube want AI ads labelled, and what to put in your contract.
 - [حقوق إعلانات الذكاء الاصطناعي في السعودية: من يملك الفيديو؟](https://alaahemida.com/blog/ai-ads-copyright-labels/): من يملك إعلانًا صُنع بالذكاء الاصطناعي؟ ما تقوله إرشادات الهيئة السعودية للملكية الفكرية، وقواعد تيك توك وميتا ويوتيوب للوسم، وما تكتبه في العقد.
 - [كيف تحافظ على شكل الشخصية ثابتًا في فيديو الذكاء الاصطناعي؟](https://alaahemida.com/blog/ai-character-consistency/): البطل يتغير وجهه بين لقطة وأخرى؟ طريقة عملية لتثبيت الشخصية والملابس والمكان في إعلانات الذكاء الاصطناعي، من ورقة الشخصية حتى المونتاج.
